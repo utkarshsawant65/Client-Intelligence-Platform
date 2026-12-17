@@ -1,0 +1,2799 @@
+{
+  "request": {
+    "client": "Tidewell Fantasy",
+    "trigger": "meeting_prep",
+    "rep_context": "",
+    "request_id": "eval14"
+  },
+  "as_of": "2026-11-01",
+  "model": "claude-opus-5-5",
+  "prompts": {
+    "planner": {
+      "version": "1.0.0",
+      "sha": "e67d30cfa8fe"
+    },
+    "writer": {
+      "version": "1.5.0",
+      "sha": "ca10732a82cd"
+    },
+    "verifier_l2": {
+      "version": "1.0.0",
+      "sha": "00844be73d6a"
+    }
+  },
+  "resolution": {
+    "query": "Tidewell Fantasy",
+    "status": "resolved",
+    "client_id": "C006",
+    "client_name": "Tidewell Fantasy",
+    "confidence": 1.0,
+    "candidates": [
+      {
+        "client_id": "C006",
+        "client_name": "Tidewell Fantasy",
+        "score": 100.0
+      },
+      {
+        "client_id": "C019",
+        "client_name": "Zephyr Fantasy Sports",
+        "score": 60.869565217391305
+      }
+    ]
+  },
+  "plan": {
+    "trigger": "meeting_prep",
+    "label": "Meeting prep",
+    "ask": "I am meeting the client soon. What do I need to know?",
+    "analyses": [
+      "client_profile",
+      "contract_status",
+      "usage_trend",
+      "support_summary",
+      "meeting_notes",
+      "opportunities"
+    ],
+    "added": [],
+    "rejected": [],
+    "emphasis": [
+      "Give a balanced snapshot the rep can absorb in two minutes.",
+      "Surface recent changes: usage shifts, new tickets, what was said in the last meeting.",
+      "End with talking points and open questions.",
+      "Lead with a quick snapshot the rep can absorb in two minutes: who the client is, contract standing, and overall health.",
+      "Highlight what has changed recently, such as usage shifts, new or open support tickets, and follow-ups promised in the last meeting.",
+      "Close with concrete talking points and open questions, flagging any risks to address before raising opportunities."
+    ],
+    "sections": [
+      "Headline",
+      "Account snapshot",
+      "Usage",
+      "Support health",
+      "Relationship context",
+      "Opportunities",
+      "Talking points",
+      "Questions for the rep"
+    ]
+  },
+  "data_quality": {
+    "tool": "data_quality",
+    "call_id": "data_quality#1",
+    "client_id": "C006",
+    "facts": [],
+    "issues": [
+      {
+        "kind": "duplicate_primary_key",
+        "severity": "low",
+        "dimension": "uniqueness",
+        "message": "contracts row K-0010 appears 2 times; counted once.",
+        "table": "contracts",
+        "source_ids": [
+          "contracts:K-0010"
+        ],
+        "client_id": "C006",
+        "sections": [
+          "contract"
+        ]
+      },
+      {
+        "kind": "duplicate_business_key",
+        "severity": "low",
+        "dimension": "uniqueness",
+        "message": "Duplicate rows for client_id=C006, product_id=LIVE_DATA, month=2026-08 in usage_monthly (U-00422, U-01991); kept U-00422, ignored the rest.",
+        "table": "usage_monthly",
+        "source_ids": [
+          "usage:U-00422",
+          "usage:U-01991"
+        ],
+        "client_id": "C006",
+        "sections": [
+          "usage"
+        ]
+      }
+    ],
+    "source_ids": [
+      "contracts:K-0010",
+      "usage:U-00422",
+      "usage:U-01991"
+    ],
+    "data": {
+      "confidence": {
+        "profile": "high",
+        "contract": "high",
+        "usage": "high",
+        "support": "high",
+        "whitespace": "high",
+        "opportunities": "high",
+        "relationship": "high"
+      }
+    },
+    "none_found": false,
+    "note": ""
+  },
+  "tool_results": [
+    {
+      "tool": "client_profile",
+      "call_id": "client_profile#1",
+      "client_id": "C006",
+      "facts": [
+        {
+          "key": "client_name",
+          "label": "Client name",
+          "value": "Tidewell Fantasy",
+          "unit": "",
+          "display": "Tidewell Fantasy",
+          "source_ids": [
+            "client:C006"
+          ],
+          "fact_id": "F1",
+          "tool_call_id": "client_profile#1"
+        },
+        {
+          "key": "segment",
+          "label": "Segment",
+          "value": "Fantasy & Gaming",
+          "unit": "",
+          "display": "Fantasy & Gaming",
+          "source_ids": [
+            "client:C006"
+          ],
+          "fact_id": "F2",
+          "tool_call_id": "client_profile#1"
+        },
+        {
+          "key": "country",
+          "label": "Country",
+          "value": "IE",
+          "unit": "",
+          "display": "IE",
+          "source_ids": [
+            "client:C006"
+          ],
+          "fact_id": "F3",
+          "tool_call_id": "client_profile#1"
+        },
+        {
+          "key": "account_owner",
+          "label": "Account owner",
+          "value": "Elif Aydin",
+          "unit": "",
+          "display": "Elif Aydin",
+          "source_ids": [
+            "client:C006"
+          ],
+          "fact_id": "F4",
+          "tool_call_id": "client_profile#1"
+        },
+        {
+          "key": "tier",
+          "label": "Tier",
+          "value": "Core",
+          "unit": "",
+          "display": "Core",
+          "source_ids": [
+            "client:C006"
+          ],
+          "fact_id": "F5",
+          "tool_call_id": "client_profile#1"
+        },
+        {
+          "key": "customer_since",
+          "label": "Customer since",
+          "value": "2023-03-01",
+          "unit": "",
+          "display": "2023-03-01",
+          "source_ids": [
+            "client:C006"
+          ],
+          "fact_id": "F6",
+          "tool_call_id": "client_profile#1"
+        },
+        {
+          "key": "tenure_years",
+          "label": "Years as a customer",
+          "value": 3,
+          "unit": "years",
+          "display": "3 years",
+          "source_ids": [
+            "client:C006"
+          ],
+          "fact_id": "F7",
+          "tool_call_id": "client_profile#1"
+        }
+      ],
+      "issues": [],
+      "source_ids": [
+        "client:C006"
+      ],
+      "data": {},
+      "none_found": false,
+      "note": ""
+    },
+    {
+      "tool": "contract_status",
+      "call_id": "contract_status#1",
+      "client_id": "C006",
+      "facts": [
+        {
+          "key": "contract_in_force",
+          "label": "Is a signed contract in force today?",
+          "value": true,
+          "unit": "",
+          "display": "yes",
+          "source_ids": [
+            "contracts:K-0009",
+            "contracts:K-0010"
+          ],
+          "fact_id": "F8",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "contract_id",
+          "label": "Contract in force",
+          "value": "K-0010",
+          "unit": "",
+          "display": "K-0010",
+          "source_ids": [
+            "contracts:K-0010"
+          ],
+          "fact_id": "F9",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "arr_eur",
+          "label": "Current ARR",
+          "value": 176000,
+          "unit": "EUR",
+          "display": "€176,000",
+          "source_ids": [
+            "contracts:K-0010"
+          ],
+          "fact_id": "F10",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "start_date",
+          "label": "Contract start",
+          "value": "2025-03-01",
+          "unit": "",
+          "display": "2025-03-01",
+          "source_ids": [
+            "contracts:K-0010"
+          ],
+          "fact_id": "F11",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "end_date",
+          "label": "Contract end",
+          "value": "2027-02-28",
+          "unit": "",
+          "display": "2027-02-28",
+          "source_ids": [
+            "contracts:K-0010"
+          ],
+          "fact_id": "F12",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "days_to_end",
+          "label": "Days until contract end",
+          "value": 119,
+          "unit": "days",
+          "display": "in 119 days",
+          "source_ids": [
+            "contracts:K-0010"
+          ],
+          "fact_id": "F13",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "notice_period_days",
+          "label": "Notice period",
+          "value": 60,
+          "unit": "days",
+          "display": "60 days",
+          "source_ids": [
+            "contracts:K-0010"
+          ],
+          "fact_id": "F14",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "notice_deadline",
+          "label": "Notice deadline (end minus notice period)",
+          "value": "2026-12-30",
+          "unit": "",
+          "display": "2026-12-30",
+          "source_ids": [
+            "contracts:K-0010"
+          ],
+          "fact_id": "F15",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "days_to_notice_deadline",
+          "label": "Days until notice deadline (negative = passed)",
+          "value": 59,
+          "unit": "days",
+          "display": "in 59 days",
+          "source_ids": [
+            "contracts:K-0010"
+          ],
+          "fact_id": "F16",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "auto_renew",
+          "label": "Auto-renews?",
+          "value": true,
+          "unit": "",
+          "display": "auto-renews for the same term unless notice is given",
+          "source_ids": [
+            "contracts:K-0010"
+          ],
+          "fact_id": "F17",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "products",
+          "label": "Products on the contract",
+          "value": [
+            "LIVE_DATA",
+            "STATS_ARCHIVE",
+            "WIDGETS"
+          ],
+          "unit": "",
+          "display": "Live Match Data Feed (LIVE_DATA), Historical Stats Archive (STATS_ARCHIVE), Match Visualisation Widgets (WIDGETS)",
+          "source_ids": [
+            "contracts:K-0010",
+            "line:L-00031",
+            "line:L-00032",
+            "line:L-00033"
+          ],
+          "fact_id": "F18",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "previous_arr_eur",
+          "label": "ARR of the previous contract",
+          "value": 168500,
+          "unit": "EUR",
+          "display": "€168,500",
+          "source_ids": [
+            "contracts:K-0009",
+            "contracts:K-0010"
+          ],
+          "fact_id": "F19",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "arr_change_at_last_renewal_eur",
+          "label": "ARR change at last renewal",
+          "value": 7500,
+          "unit": "EUR",
+          "display": "+€7,500",
+          "source_ids": [
+            "contracts:K-0009",
+            "contracts:K-0010"
+          ],
+          "fact_id": "F20",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "arr_change_at_last_renewal_pct",
+          "label": "ARR change at last renewal (%)",
+          "value": 4.5,
+          "unit": "%",
+          "display": "+4.5%",
+          "source_ids": [
+            "contracts:K-0009",
+            "contracts:K-0010"
+          ],
+          "fact_id": "F21",
+          "tool_call_id": "contract_status#1"
+        }
+      ],
+      "issues": [],
+      "source_ids": [
+        "contracts:K-0009",
+        "contracts:K-0010",
+        "line:L-00031",
+        "line:L-00032",
+        "line:L-00033"
+      ],
+      "data": {},
+      "none_found": false,
+      "note": ""
+    },
+    {
+      "tool": "usage_trend",
+      "call_id": "usage_trend#1",
+      "client_id": "C006",
+      "facts": [
+        {
+          "key": "recent_window",
+          "label": "Last 3 complete months",
+          "value": "Aug–Oct 2026",
+          "unit": "",
+          "display": "Aug–Oct 2026",
+          "source_ids": [],
+          "fact_id": "F22",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "year_ago_window",
+          "label": "Same 3 months one year earlier",
+          "value": "Aug–Oct 2025",
+          "unit": "",
+          "display": "Aug–Oct 2025",
+          "source_ids": [],
+          "fact_id": "F23",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "previous_window",
+          "label": "The 3 months before the recent window",
+          "value": "May–Jul 2026",
+          "unit": "",
+          "display": "May–Jul 2026",
+          "source_ids": [],
+          "fact_id": "F24",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "LIVE_DATA.months_of_history",
+          "label": "LIVE_DATA: months of usage data",
+          "value": 24,
+          "unit": "",
+          "display": "24 months",
+          "source_ids": [
+            "usage:U-00359",
+            "usage:U-00362",
+            "usage:U-00365",
+            "usage:U-00368",
+            "usage:U-00371",
+            "usage:U-00374",
+            "usage:U-00377",
+            "usage:U-00380",
+            "usage:U-00383",
+            "usage:U-00386",
+            "usage:U-00389",
+            "usage:U-00392",
+            "usage:U-00395",
+            "usage:U-00398",
+            "usage:U-00401",
+            "usage:U-00404",
+            "usage:U-00407",
+            "usage:U-00410",
+            "usage:U-00413",
+            "usage:U-00416",
+            "usage:U-00419",
+            "usage:U-00422",
+            "usage:U-00425",
+            "usage:U-00428"
+          ],
+          "fact_id": "F25",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "LIVE_DATA.latest_month",
+          "label": "LIVE_DATA: latest month with data",
+          "value": "2026-10",
+          "unit": "",
+          "display": "Oct 2026",
+          "source_ids": [
+            "usage:U-00359",
+            "usage:U-00362",
+            "usage:U-00365",
+            "usage:U-00368",
+            "usage:U-00371",
+            "usage:U-00374",
+            "usage:U-00377",
+            "usage:U-00380",
+            "usage:U-00383",
+            "usage:U-00386",
+            "usage:U-00389",
+            "usage:U-00392",
+            "usage:U-00395",
+            "usage:U-00398",
+            "usage:U-00401",
+            "usage:U-00404",
+            "usage:U-00407",
+            "usage:U-00410",
+            "usage:U-00413",
+            "usage:U-00416",
+            "usage:U-00419",
+            "usage:U-00422",
+            "usage:U-00425",
+            "usage:U-00428"
+          ],
+          "fact_id": "F26",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "LIVE_DATA.recent_3m_units",
+          "label": "LIVE_DATA: units used in the last 3 complete months",
+          "value": 7467.0,
+          "unit": "API calls (thousands)",
+          "display": "7,467 API calls (thousands)",
+          "source_ids": [
+            "usage:U-00422",
+            "usage:U-00425",
+            "usage:U-00428"
+          ],
+          "fact_id": "F27",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "LIVE_DATA.yoy_3m_pct",
+          "label": "LIVE_DATA: change vs the same 3 months last year (seasonal comparison)",
+          "value": -10.7,
+          "unit": "%",
+          "display": "-10.7%",
+          "source_ids": [
+            "usage:U-00386",
+            "usage:U-00389",
+            "usage:U-00392",
+            "usage:U-00422",
+            "usage:U-00425",
+            "usage:U-00428"
+          ],
+          "fact_id": "F28",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "LIVE_DATA.vs_prev_3m_pct",
+          "label": "LIVE_DATA: change vs the previous 3 months (not seasonally adjusted)",
+          "value": 5.6,
+          "unit": "%",
+          "display": "+5.6%",
+          "source_ids": [
+            "usage:U-00413",
+            "usage:U-00416",
+            "usage:U-00419",
+            "usage:U-00422",
+            "usage:U-00425",
+            "usage:U-00428"
+          ],
+          "fact_id": "F29",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "LIVE_DATA.utilisation_recent_pct",
+          "label": "LIVE_DATA: used / included volume, last 3 complete months",
+          "value": 62.2,
+          "unit": "%",
+          "display": "62.2%",
+          "source_ids": [
+            "usage:U-00422",
+            "usage:U-00425",
+            "usage:U-00428"
+          ],
+          "fact_id": "F30",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "LIVE_DATA.months_over_included_12m",
+          "label": "LIVE_DATA: months above included volume (last 12 months)",
+          "value": 0,
+          "unit": "months",
+          "display": "0 of the last 12 months",
+          "source_ids": [
+            "usage:U-00395",
+            "usage:U-00398",
+            "usage:U-00401",
+            "usage:U-00404",
+            "usage:U-00407",
+            "usage:U-00410",
+            "usage:U-00413",
+            "usage:U-00416",
+            "usage:U-00419",
+            "usage:U-00422",
+            "usage:U-00425",
+            "usage:U-00428"
+          ],
+          "fact_id": "F31",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "STATS_ARCHIVE.months_of_history",
+          "label": "STATS_ARCHIVE: months of usage data",
+          "value": 24,
+          "unit": "",
+          "display": "24 months",
+          "source_ids": [
+            "usage:U-00360",
+            "usage:U-00363",
+            "usage:U-00366",
+            "usage:U-00369",
+            "usage:U-00372",
+            "usage:U-00375",
+            "usage:U-00378",
+            "usage:U-00381",
+            "usage:U-00384",
+            "usage:U-00387",
+            "usage:U-00390",
+            "usage:U-00393",
+            "usage:U-00396",
+            "usage:U-00399",
+            "usage:U-00402",
+            "usage:U-00405",
+            "usage:U-00408",
+            "usage:U-00411",
+            "usage:U-00414",
+            "usage:U-00417",
+            "usage:U-00420",
+            "usage:U-00423",
+            "usage:U-00426",
+            "usage:U-00429"
+          ],
+          "fact_id": "F32",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "STATS_ARCHIVE.latest_month",
+          "label": "STATS_ARCHIVE: latest month with data",
+          "value": "2026-10",
+          "unit": "",
+          "display": "Oct 2026",
+          "source_ids": [
+            "usage:U-00360",
+            "usage:U-00363",
+            "usage:U-00366",
+            "usage:U-00369",
+            "usage:U-00372",
+            "usage:U-00375",
+            "usage:U-00378",
+            "usage:U-00381",
+            "usage:U-00384",
+            "usage:U-00387",
+            "usage:U-00390",
+            "usage:U-00393",
+            "usage:U-00396",
+            "usage:U-00399",
+            "usage:U-00402",
+            "usage:U-00405",
+            "usage:U-00408",
+            "usage:U-00411",
+            "usage:U-00414",
+            "usage:U-00417",
+            "usage:U-00420",
+            "usage:U-00423",
+            "usage:U-00426",
+            "usage:U-00429"
+          ],
+          "fact_id": "F33",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "STATS_ARCHIVE.recent_3m_units",
+          "label": "STATS_ARCHIVE: units used in the last 3 complete months",
+          "value": 342.0,
+          "unit": "queries (thousands)",
+          "display": "342 queries (thousands)",
+          "source_ids": [
+            "usage:U-00423",
+            "usage:U-00426",
+            "usage:U-00429"
+          ],
+          "fact_id": "F34",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "STATS_ARCHIVE.yoy_3m_pct",
+          "label": "STATS_ARCHIVE: change vs the same 3 months last year (seasonal comparison)",
+          "value": 10.0,
+          "unit": "%",
+          "display": "+10.0%",
+          "source_ids": [
+            "usage:U-00387",
+            "usage:U-00390",
+            "usage:U-00393",
+            "usage:U-00423",
+            "usage:U-00426",
+            "usage:U-00429"
+          ],
+          "fact_id": "F35",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "STATS_ARCHIVE.vs_prev_3m_pct",
+          "label": "STATS_ARCHIVE: change vs the previous 3 months (not seasonally adjusted)",
+          "value": 25.3,
+          "unit": "%",
+          "display": "+25.3%",
+          "source_ids": [
+            "usage:U-00414",
+            "usage:U-00417",
+            "usage:U-00420",
+            "usage:U-00423",
+            "usage:U-00426",
+            "usage:U-00429"
+          ],
+          "fact_id": "F36",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "STATS_ARCHIVE.utilisation_recent_pct",
+          "label": "STATS_ARCHIVE: used / included volume, last 3 complete months",
+          "value": 71.2,
+          "unit": "%",
+          "display": "71.2%",
+          "source_ids": [
+            "usage:U-00423",
+            "usage:U-00426",
+            "usage:U-00429"
+          ],
+          "fact_id": "F37",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "STATS_ARCHIVE.months_over_included_12m",
+          "label": "STATS_ARCHIVE: months above included volume (last 12 months)",
+          "value": 0,
+          "unit": "months",
+          "display": "0 of the last 12 months",
+          "source_ids": [
+            "usage:U-00396",
+            "usage:U-00399",
+            "usage:U-00402",
+            "usage:U-00405",
+            "usage:U-00408",
+            "usage:U-00411",
+            "usage:U-00414",
+            "usage:U-00417",
+            "usage:U-00420",
+            "usage:U-00423",
+            "usage:U-00426",
+            "usage:U-00429"
+          ],
+          "fact_id": "F38",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "WIDGETS.months_of_history",
+          "label": "WIDGETS: months of usage data",
+          "value": 24,
+          "unit": "",
+          "display": "24 months",
+          "source_ids": [
+            "usage:U-00361",
+            "usage:U-00364",
+            "usage:U-00367",
+            "usage:U-00370",
+            "usage:U-00373",
+            "usage:U-00376",
+            "usage:U-00379",
+            "usage:U-00382",
+            "usage:U-00385",
+            "usage:U-00388",
+            "usage:U-00391",
+            "usage:U-00394",
+            "usage:U-00397",
+            "usage:U-00400",
+            "usage:U-00403",
+            "usage:U-00406",
+            "usage:U-00409",
+            "usage:U-00412",
+            "usage:U-00415",
+            "usage:U-00418",
+            "usage:U-00421",
+            "usage:U-00424",
+            "usage:U-00427",
+            "usage:U-00430"
+          ],
+          "fact_id": "F39",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "WIDGETS.latest_month",
+          "label": "WIDGETS: latest month with data",
+          "value": "2026-10",
+          "unit": "",
+          "display": "Oct 2026",
+          "source_ids": [
+            "usage:U-00361",
+            "usage:U-00364",
+            "usage:U-00367",
+            "usage:U-00370",
+            "usage:U-00373",
+            "usage:U-00376",
+            "usage:U-00379",
+            "usage:U-00382",
+            "usage:U-00385",
+            "usage:U-00388",
+            "usage:U-00391",
+            "usage:U-00394",
+            "usage:U-00397",
+            "usage:U-00400",
+            "usage:U-00403",
+            "usage:U-00406",
+            "usage:U-00409",
+            "usage:U-00412",
+            "usage:U-00415",
+            "usage:U-00418",
+            "usage:U-00421",
+            "usage:U-00424",
+            "usage:U-00427",
+            "usage:U-00430"
+          ],
+          "fact_id": "F40",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "WIDGETS.recent_3m_units",
+          "label": "WIDGETS: units used in the last 3 complete months",
+          "value": 75.5,
+          "unit": "widget impressions (millions)",
+          "display": "76 widget impressions (millions)",
+          "source_ids": [
+            "usage:U-00424",
+            "usage:U-00427",
+            "usage:U-00430"
+          ],
+          "fact_id": "F41",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "WIDGETS.yoy_3m_pct",
+          "label": "WIDGETS: change vs the same 3 months last year (seasonal comparison)",
+          "value": -0.5,
+          "unit": "%",
+          "display": "-0.5%",
+          "source_ids": [
+            "usage:U-00388",
+            "usage:U-00391",
+            "usage:U-00394",
+            "usage:U-00424",
+            "usage:U-00427",
+            "usage:U-00430"
+          ],
+          "fact_id": "F42",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "WIDGETS.vs_prev_3m_pct",
+          "label": "WIDGETS: change vs the previous 3 months (not seasonally adjusted)",
+          "value": 23.4,
+          "unit": "%",
+          "display": "+23.4%",
+          "source_ids": [
+            "usage:U-00415",
+            "usage:U-00418",
+            "usage:U-00421",
+            "usage:U-00424",
+            "usage:U-00427",
+            "usage:U-00430"
+          ],
+          "fact_id": "F43",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "WIDGETS.seasonal_pattern",
+          "label": "WIDGETS: change vs previous 3 months looks seasonal (year-on-year is flat)",
+          "value": true,
+          "unit": "",
+          "display": "a seasonal swing: the same months last year show little change",
+          "source_ids": [
+            "usage:U-00388",
+            "usage:U-00391",
+            "usage:U-00394",
+            "usage:U-00415",
+            "usage:U-00418",
+            "usage:U-00421",
+            "usage:U-00424",
+            "usage:U-00427",
+            "usage:U-00430"
+          ],
+          "fact_id": "F44",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "WIDGETS.utilisation_recent_pct",
+          "label": "WIDGETS: used / included volume, last 3 complete months",
+          "value": 78.6,
+          "unit": "%",
+          "display": "78.6%",
+          "source_ids": [
+            "usage:U-00424",
+            "usage:U-00427",
+            "usage:U-00430"
+          ],
+          "fact_id": "F45",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "WIDGETS.months_over_included_12m",
+          "label": "WIDGETS: months above included volume (last 12 months)",
+          "value": 0,
+          "unit": "months",
+          "display": "0 of the last 12 months",
+          "source_ids": [
+            "usage:U-00397",
+            "usage:U-00400",
+            "usage:U-00403",
+            "usage:U-00406",
+            "usage:U-00409",
+            "usage:U-00412",
+            "usage:U-00415",
+            "usage:U-00418",
+            "usage:U-00421",
+            "usage:U-00424",
+            "usage:U-00427",
+            "usage:U-00430"
+          ],
+          "fact_id": "F46",
+          "tool_call_id": "usage_trend#1"
+        }
+      ],
+      "issues": [],
+      "source_ids": [
+        "usage:U-00359",
+        "usage:U-00360",
+        "usage:U-00361",
+        "usage:U-00362",
+        "usage:U-00363",
+        "usage:U-00364",
+        "usage:U-00365",
+        "usage:U-00366",
+        "usage:U-00367",
+        "usage:U-00368",
+        "usage:U-00369",
+        "usage:U-00370",
+        "usage:U-00371",
+        "usage:U-00372",
+        "usage:U-00373",
+        "usage:U-00374",
+        "usage:U-00375",
+        "usage:U-00376",
+        "usage:U-00377",
+        "usage:U-00378",
+        "usage:U-00379",
+        "usage:U-00380",
+        "usage:U-00381",
+        "usage:U-00382",
+        "usage:U-00383",
+        "usage:U-00384",
+        "usage:U-00385",
+        "usage:U-00386",
+        "usage:U-00387",
+        "usage:U-00388",
+        "usage:U-00389",
+        "usage:U-00390",
+        "usage:U-00391",
+        "usage:U-00392",
+        "usage:U-00393",
+        "usage:U-00394",
+        "usage:U-00395",
+        "usage:U-00396",
+        "usage:U-00397",
+        "usage:U-00398",
+        "usage:U-00399",
+        "usage:U-00400",
+        "usage:U-00401",
+        "usage:U-00402",
+        "usage:U-00403",
+        "usage:U-00404",
+        "usage:U-00405",
+        "usage:U-00406",
+        "usage:U-00407",
+        "usage:U-00408",
+        "usage:U-00409",
+        "usage:U-00410",
+        "usage:U-00411",
+        "usage:U-00412",
+        "usage:U-00413",
+        "usage:U-00414",
+        "usage:U-00415",
+        "usage:U-00416",
+        "usage:U-00417",
+        "usage:U-00418",
+        "usage:U-00419",
+        "usage:U-00420",
+        "usage:U-00421",
+        "usage:U-00422",
+        "usage:U-00423",
+        "usage:U-00424",
+        "usage:U-00425",
+        "usage:U-00426",
+        "usage:U-00427",
+        "usage:U-00428",
+        "usage:U-00429",
+        "usage:U-00430"
+      ],
+      "data": {
+        "windows": {
+          "recent": [
+            "2026-08",
+            "2026-09",
+            "2026-10"
+          ],
+          "year_ago": [
+            "2025-08",
+            "2025-09",
+            "2025-10"
+          ],
+          "previous": [
+            "2026-05",
+            "2026-06",
+            "2026-07"
+          ],
+          "last_12": [
+            "2025-11",
+            "2025-12",
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10"
+          ]
+        },
+        "products": {
+          "LIVE_DATA": {
+            "unit": "API calls (thousands)",
+            "unavailable": {},
+            "series": {
+              "2024-11": {
+                "units_used": 2788.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00359"
+              },
+              "2024-12": {
+                "units_used": 3290.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00362"
+              },
+              "2025-01": {
+                "units_used": 2819.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00365"
+              },
+              "2025-02": {
+                "units_used": 3084.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00368"
+              },
+              "2025-03": {
+                "units_used": 2687.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00371"
+              },
+              "2025-04": {
+                "units_used": 2792.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00374"
+              },
+              "2025-05": {
+                "units_used": 2444.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00377"
+              },
+              "2025-06": {
+                "units_used": 2110.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00380"
+              },
+              "2025-07": {
+                "units_used": 2032.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00383"
+              },
+              "2025-08": {
+                "units_used": 2335.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00386"
+              },
+              "2025-09": {
+                "units_used": 3154.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00389"
+              },
+              "2025-10": {
+                "units_used": 2875.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00392"
+              },
+              "2025-11": {
+                "units_used": 2858.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00395"
+              },
+              "2025-12": {
+                "units_used": 3174.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00398"
+              },
+              "2026-01": {
+                "units_used": 2769.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00401"
+              },
+              "2026-02": {
+                "units_used": 2696.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00404"
+              },
+              "2026-03": {
+                "units_used": 2541.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00407"
+              },
+              "2026-04": {
+                "units_used": 2739.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00410"
+              },
+              "2026-05": {
+                "units_used": 2771.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00413"
+              },
+              "2026-06": {
+                "units_used": 2203.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00416"
+              },
+              "2026-07": {
+                "units_used": 2095.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00419"
+              },
+              "2026-08": {
+                "units_used": 2176.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00422"
+              },
+              "2026-09": {
+                "units_used": 2728.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00425"
+              },
+              "2026-10": {
+                "units_used": 2563.0,
+                "included_units": 4000.0,
+                "usage_id": "U-00428"
+              }
+            }
+          },
+          "STATS_ARCHIVE": {
+            "unit": "queries (thousands)",
+            "unavailable": {},
+            "series": {
+              "2024-11": {
+                "units_used": 111.0,
+                "included_units": 160.0,
+                "usage_id": "U-00360"
+              },
+              "2024-12": {
+                "units_used": 111.0,
+                "included_units": 160.0,
+                "usage_id": "U-00363"
+              },
+              "2025-01": {
+                "units_used": 99.0,
+                "included_units": 160.0,
+                "usage_id": "U-00366"
+              },
+              "2025-02": {
+                "units_used": 100.0,
+                "included_units": 160.0,
+                "usage_id": "U-00369"
+              },
+              "2025-03": {
+                "units_used": 89.0,
+                "included_units": 160.0,
+                "usage_id": "U-00372"
+              },
+              "2025-04": {
+                "units_used": 114.0,
+                "included_units": 160.0,
+                "usage_id": "U-00375"
+              },
+              "2025-05": {
+                "units_used": 98.0,
+                "included_units": 160.0,
+                "usage_id": "U-00378"
+              },
+              "2025-06": {
+                "units_used": 83.0,
+                "included_units": 160.0,
+                "usage_id": "U-00381"
+              },
+              "2025-07": {
+                "units_used": 80.0,
+                "included_units": 160.0,
+                "usage_id": "U-00384"
+              },
+              "2025-08": {
+                "units_used": 93.0,
+                "included_units": 160.0,
+                "usage_id": "U-00387"
+              },
+              "2025-09": {
+                "units_used": 111.0,
+                "included_units": 160.0,
+                "usage_id": "U-00390"
+              },
+              "2025-10": {
+                "units_used": 107.0,
+                "included_units": 160.0,
+                "usage_id": "U-00393"
+              },
+              "2025-11": {
+                "units_used": 117.0,
+                "included_units": 160.0,
+                "usage_id": "U-00396"
+              },
+              "2025-12": {
+                "units_used": 133.0,
+                "included_units": 160.0,
+                "usage_id": "U-00399"
+              },
+              "2026-01": {
+                "units_used": 113.0,
+                "included_units": 160.0,
+                "usage_id": "U-00402"
+              },
+              "2026-02": {
+                "units_used": 123.0,
+                "included_units": 160.0,
+                "usage_id": "U-00405"
+              },
+              "2026-03": {
+                "units_used": 105.0,
+                "included_units": 160.0,
+                "usage_id": "U-00408"
+              },
+              "2026-04": {
+                "units_used": 114.0,
+                "included_units": 160.0,
+                "usage_id": "U-00411"
+              },
+              "2026-05": {
+                "units_used": 102.0,
+                "included_units": 160.0,
+                "usage_id": "U-00414"
+              },
+              "2026-06": {
+                "units_used": 87.0,
+                "included_units": 160.0,
+                "usage_id": "U-00417"
+              },
+              "2026-07": {
+                "units_used": 84.0,
+                "included_units": 160.0,
+                "usage_id": "U-00420"
+              },
+              "2026-08": {
+                "units_used": 110.0,
+                "included_units": 160.0,
+                "usage_id": "U-00423"
+              },
+              "2026-09": {
+                "units_used": 114.0,
+                "included_units": 160.0,
+                "usage_id": "U-00426"
+              },
+              "2026-10": {
+                "units_used": 118.0,
+                "included_units": 160.0,
+                "usage_id": "U-00429"
+              }
+            }
+          },
+          "WIDGETS": {
+            "unit": "widget impressions (millions)",
+            "unavailable": {},
+            "series": {
+              "2024-11": {
+                "units_used": 23.1,
+                "included_units": 32.0,
+                "usage_id": "U-00361"
+              },
+              "2024-12": {
+                "units_used": 28.3,
+                "included_units": 32.0,
+                "usage_id": "U-00364"
+              },
+              "2025-01": {
+                "units_used": 24.3,
+                "included_units": 32.0,
+                "usage_id": "U-00367"
+              },
+              "2025-02": {
+                "units_used": 26.0,
+                "included_units": 32.0,
+                "usage_id": "U-00370"
+              },
+              "2025-03": {
+                "units_used": 24.8,
+                "included_units": 32.0,
+                "usage_id": "U-00373"
+              },
+              "2025-04": {
+                "units_used": 29.3,
+                "included_units": 32.0,
+                "usage_id": "U-00376"
+              },
+              "2025-05": {
+                "units_used": 22.1,
+                "included_units": 32.0,
+                "usage_id": "U-00379"
+              },
+              "2025-06": {
+                "units_used": 18.6,
+                "included_units": 32.0,
+                "usage_id": "U-00382"
+              },
+              "2025-07": {
+                "units_used": 16.9,
+                "included_units": 32.0,
+                "usage_id": "U-00385"
+              },
+              "2025-08": {
+                "units_used": 23.5,
+                "included_units": 32.0,
+                "usage_id": "U-00388"
+              },
+              "2025-09": {
+                "units_used": 26.1,
+                "included_units": 32.0,
+                "usage_id": "U-00391"
+              },
+              "2025-10": {
+                "units_used": 26.3,
+                "included_units": 32.0,
+                "usage_id": "U-00394"
+              },
+              "2025-11": {
+                "units_used": 20.4,
+                "included_units": 32.0,
+                "usage_id": "U-00397"
+              },
+              "2025-12": {
+                "units_used": 27.3,
+                "included_units": 32.0,
+                "usage_id": "U-00400"
+              },
+              "2026-01": {
+                "units_used": 23.6,
+                "included_units": 32.0,
+                "usage_id": "U-00403"
+              },
+              "2026-02": {
+                "units_used": 24.4,
+                "included_units": 32.0,
+                "usage_id": "U-00406"
+              },
+              "2026-03": {
+                "units_used": 25.4,
+                "included_units": 32.0,
+                "usage_id": "U-00409"
+              },
+              "2026-04": {
+                "units_used": 26.7,
+                "included_units": 32.0,
+                "usage_id": "U-00412"
+              },
+              "2026-05": {
+                "units_used": 23.3,
+                "included_units": 32.0,
+                "usage_id": "U-00415"
+              },
+              "2026-06": {
+                "units_used": 18.8,
+                "included_units": 32.0,
+                "usage_id": "U-00418"
+              },
+              "2026-07": {
+                "units_used": 19.1,
+                "included_units": 32.0,
+                "usage_id": "U-00421"
+              },
+              "2026-08": {
+                "units_used": 25.0,
+                "included_units": 32.0,
+                "usage_id": "U-00424"
+              },
+              "2026-09": {
+                "units_used": 26.0,
+                "included_units": 32.0,
+                "usage_id": "U-00427"
+              },
+              "2026-10": {
+                "units_used": 24.5,
+                "included_units": 32.0,
+                "usage_id": "U-00430"
+              }
+            }
+          }
+        }
+      },
+      "none_found": false,
+      "note": ""
+    },
+    {
+      "tool": "support_summary",
+      "call_id": "support_summary#1",
+      "client_id": "C006",
+      "facts": [
+        {
+          "key": "window",
+          "label": "Support window",
+          "value": "2026-05-05 to 2026-10-31",
+          "unit": "",
+          "display": "2026-05-05 to 2026-10-31",
+          "source_ids": [],
+          "fact_id": "F47",
+          "tool_call_id": "support_summary#1"
+        },
+        {
+          "key": "tickets_in_window",
+          "label": "Tickets opened in the window",
+          "value": 3,
+          "unit": "tickets",
+          "display": "3",
+          "source_ids": [
+            "ticket:T-0226",
+            "ticket:T-0239",
+            "ticket:T-0277"
+          ],
+          "fact_id": "F48",
+          "tool_call_id": "support_summary#1"
+        },
+        {
+          "key": "tickets_prev_window",
+          "label": "Tickets opened in the previous window",
+          "value": 2,
+          "unit": "tickets",
+          "display": "2",
+          "source_ids": [
+            "ticket:T-0186",
+            "ticket:T-0197"
+          ],
+          "fact_id": "F49",
+          "tool_call_id": "support_summary#1"
+        },
+        {
+          "key": "tickets_change_pct",
+          "label": "Change in ticket volume vs previous window",
+          "value": 50.0,
+          "unit": "%",
+          "display": "+50.0%",
+          "source_ids": [
+            "ticket:T-0186",
+            "ticket:T-0197",
+            "ticket:T-0226",
+            "ticket:T-0239",
+            "ticket:T-0277"
+          ],
+          "fact_id": "F50",
+          "tool_call_id": "support_summary#1"
+        },
+        {
+          "key": "priority.P2",
+          "label": "Tickets in window with priority P2",
+          "value": 1,
+          "unit": "tickets",
+          "display": "1",
+          "source_ids": [
+            "ticket:T-0277"
+          ],
+          "fact_id": "F51",
+          "tool_call_id": "support_summary#1"
+        },
+        {
+          "key": "priority.P3",
+          "label": "Tickets in window with priority P3",
+          "value": 2,
+          "unit": "tickets",
+          "display": "2",
+          "source_ids": [
+            "ticket:T-0226",
+            "ticket:T-0239"
+          ],
+          "fact_id": "F52",
+          "tool_call_id": "support_summary#1"
+        },
+        {
+          "key": "category.Billing",
+          "label": "Tickets in window with category Billing",
+          "value": 1,
+          "unit": "tickets",
+          "display": "1",
+          "source_ids": [
+            "ticket:T-0226"
+          ],
+          "fact_id": "F53",
+          "tool_call_id": "support_summary#1"
+        },
+        {
+          "key": "category.Data accuracy",
+          "label": "Tickets in window with category Data accuracy",
+          "value": 1,
+          "unit": "tickets",
+          "display": "1",
+          "source_ids": [
+            "ticket:T-0277"
+          ],
+          "fact_id": "F54",
+          "tool_call_id": "support_summary#1"
+        },
+        {
+          "key": "category.Latency",
+          "label": "Tickets in window with category Latency",
+          "value": 1,
+          "unit": "tickets",
+          "display": "1",
+          "source_ids": [
+            "ticket:T-0239"
+          ],
+          "fact_id": "F55",
+          "tool_call_id": "support_summary#1"
+        },
+        {
+          "key": "open_tickets",
+          "label": "Tickets currently open",
+          "value": 0,
+          "unit": "tickets",
+          "display": "0",
+          "source_ids": [],
+          "fact_id": "F56",
+          "tool_call_id": "support_summary#1"
+        },
+        {
+          "key": "csat_answered",
+          "label": "Closed tickets in window with a CSAT answer",
+          "value": 2,
+          "unit": "",
+          "display": "2 of 3 closed tickets",
+          "source_ids": [
+            "ticket:T-0226",
+            "ticket:T-0239",
+            "ticket:T-0277"
+          ],
+          "fact_id": "F57",
+          "tool_call_id": "support_summary#1"
+        },
+        {
+          "key": "avg_csat",
+          "label": "Average CSAT in window (1-5, blanks ignored)",
+          "value": 4.0,
+          "unit": "",
+          "display": "4.0 / 5",
+          "source_ids": [
+            "ticket:T-0226",
+            "ticket:T-0277"
+          ],
+          "fact_id": "F58",
+          "tool_call_id": "support_summary#1"
+        },
+        {
+          "key": "avg_csat_prev_window",
+          "label": "Average CSAT in previous window",
+          "value": 5.0,
+          "unit": "",
+          "display": "5.0 / 5",
+          "source_ids": [
+            "ticket:T-0197"
+          ],
+          "fact_id": "F59",
+          "tool_call_id": "support_summary#1"
+        },
+        {
+          "key": "notable_tickets",
+          "label": "High-priority (P1/P2) tickets in window",
+          "value": [
+            "T-0277"
+          ],
+          "unit": "",
+          "display": "T-0277 (P2 Data accuracy, opened 2026-10-09, closed: Incorrect lineup in match feed)",
+          "source_ids": [
+            "ticket:T-0277"
+          ],
+          "fact_id": "F60",
+          "tool_call_id": "support_summary#1"
+        }
+      ],
+      "issues": [],
+      "source_ids": [
+        "ticket:T-0186",
+        "ticket:T-0197",
+        "ticket:T-0226",
+        "ticket:T-0239",
+        "ticket:T-0277"
+      ],
+      "data": {
+        "window_days": 180,
+        "tickets_in_window": [
+          "T-0226",
+          "T-0239",
+          "T-0277"
+        ]
+      },
+      "none_found": false,
+      "note": ""
+    },
+    {
+      "tool": "meeting_notes",
+      "call_id": "meeting_notes#1",
+      "client_id": "C006",
+      "facts": [
+        {
+          "key": "note_count",
+          "label": "Meeting notes found",
+          "value": 1,
+          "unit": "",
+          "display": "1",
+          "source_ids": [
+            "note:N-013"
+          ],
+          "fact_id": "F61",
+          "tool_call_id": "meeting_notes#1"
+        },
+        {
+          "key": "N-013.date",
+          "label": "Date of note N-013",
+          "value": "2026-06-30",
+          "unit": "",
+          "display": "2026-06-30 (124 days ago)",
+          "source_ids": [
+            "note:N-013"
+          ],
+          "fact_id": "F62",
+          "tool_call_id": "meeting_notes#1"
+        }
+      ],
+      "issues": [],
+      "source_ids": [
+        "note:N-013"
+      ],
+      "data": {
+        "notes": [
+          {
+            "note_id": "N-013",
+            "date": "2026-06-30",
+            "age_days": 124,
+            "author": "Elif Aydin",
+            "title": "Account check-in",
+            "body": "# Account check-in: Tidewell Fantasy\n\nDate: 2026-06-30\nAuthor: Elif Aydin\n\nAttendees: Tidewell CTO, Elif Aydin.\n\n- Steady usage; preparing for the new season in August.\n- Asked about bulk historical exports for model training.\n\nActions: Elif to send archive query limits.",
+            "empty": false,
+            "stale": false
+          }
+        ]
+      },
+      "none_found": false,
+      "note": ""
+    },
+    {
+      "tool": "opportunities",
+      "call_id": "opportunities#1",
+      "client_id": "C006",
+      "facts": [
+        {
+          "key": "open_opportunity_count",
+          "label": "Open CRM opportunities",
+          "value": 0,
+          "unit": "",
+          "display": "0",
+          "source_ids": [],
+          "fact_id": "F63",
+          "tool_call_id": "opportunities#1"
+        },
+        {
+          "key": "open_growth_pipeline_eur",
+          "label": "Expected annual value of open upsell/cross-sell/new business",
+          "value": 0,
+          "unit": "EUR",
+          "display": "€0",
+          "source_ids": [],
+          "fact_id": "F64",
+          "tool_call_id": "opportunities#1"
+        }
+      ],
+      "issues": [],
+      "source_ids": [],
+      "data": {
+        "open": [],
+        "recently_closed": []
+      },
+      "none_found": true,
+      "note": "No CRM opportunities found for this client."
+    }
+  ],
+  "facts": [
+    {
+      "key": "client_name",
+      "label": "Client name",
+      "value": "Tidewell Fantasy",
+      "unit": "",
+      "display": "Tidewell Fantasy",
+      "source_ids": [
+        "client:C006"
+      ],
+      "fact_id": "F1",
+      "tool_call_id": "client_profile#1"
+    },
+    {
+      "key": "segment",
+      "label": "Segment",
+      "value": "Fantasy & Gaming",
+      "unit": "",
+      "display": "Fantasy & Gaming",
+      "source_ids": [
+        "client:C006"
+      ],
+      "fact_id": "F2",
+      "tool_call_id": "client_profile#1"
+    },
+    {
+      "key": "country",
+      "label": "Country",
+      "value": "IE",
+      "unit": "",
+      "display": "IE",
+      "source_ids": [
+        "client:C006"
+      ],
+      "fact_id": "F3",
+      "tool_call_id": "client_profile#1"
+    },
+    {
+      "key": "account_owner",
+      "label": "Account owner",
+      "value": "Elif Aydin",
+      "unit": "",
+      "display": "Elif Aydin",
+      "source_ids": [
+        "client:C006"
+      ],
+      "fact_id": "F4",
+      "tool_call_id": "client_profile#1"
+    },
+    {
+      "key": "tier",
+      "label": "Tier",
+      "value": "Core",
+      "unit": "",
+      "display": "Core",
+      "source_ids": [
+        "client:C006"
+      ],
+      "fact_id": "F5",
+      "tool_call_id": "client_profile#1"
+    },
+    {
+      "key": "customer_since",
+      "label": "Customer since",
+      "value": "2023-03-01",
+      "unit": "",
+      "display": "2023-03-01",
+      "source_ids": [
+        "client:C006"
+      ],
+      "fact_id": "F6",
+      "tool_call_id": "client_profile#1"
+    },
+    {
+      "key": "tenure_years",
+      "label": "Years as a customer",
+      "value": 3,
+      "unit": "years",
+      "display": "3 years",
+      "source_ids": [
+        "client:C006"
+      ],
+      "fact_id": "F7",
+      "tool_call_id": "client_profile#1"
+    },
+    {
+      "key": "contract_in_force",
+      "label": "Is a signed contract in force today?",
+      "value": true,
+      "unit": "",
+      "display": "yes",
+      "source_ids": [
+        "contracts:K-0009",
+        "contracts:K-0010"
+      ],
+      "fact_id": "F8",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "contract_id",
+      "label": "Contract in force",
+      "value": "K-0010",
+      "unit": "",
+      "display": "K-0010",
+      "source_ids": [
+        "contracts:K-0010"
+      ],
+      "fact_id": "F9",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "arr_eur",
+      "label": "Current ARR",
+      "value": 176000,
+      "unit": "EUR",
+      "display": "€176,000",
+      "source_ids": [
+        "contracts:K-0010"
+      ],
+      "fact_id": "F10",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "start_date",
+      "label": "Contract start",
+      "value": "2025-03-01",
+      "unit": "",
+      "display": "2025-03-01",
+      "source_ids": [
+        "contracts:K-0010"
+      ],
+      "fact_id": "F11",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "end_date",
+      "label": "Contract end",
+      "value": "2027-02-28",
+      "unit": "",
+      "display": "2027-02-28",
+      "source_ids": [
+        "contracts:K-0010"
+      ],
+      "fact_id": "F12",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "days_to_end",
+      "label": "Days until contract end",
+      "value": 119,
+      "unit": "days",
+      "display": "in 119 days",
+      "source_ids": [
+        "contracts:K-0010"
+      ],
+      "fact_id": "F13",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "notice_period_days",
+      "label": "Notice period",
+      "value": 60,
+      "unit": "days",
+      "display": "60 days",
+      "source_ids": [
+        "contracts:K-0010"
+      ],
+      "fact_id": "F14",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "notice_deadline",
+      "label": "Notice deadline (end minus notice period)",
+      "value": "2026-12-30",
+      "unit": "",
+      "display": "2026-12-30",
+      "source_ids": [
+        "contracts:K-0010"
+      ],
+      "fact_id": "F15",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "days_to_notice_deadline",
+      "label": "Days until notice deadline (negative = passed)",
+      "value": 59,
+      "unit": "days",
+      "display": "in 59 days",
+      "source_ids": [
+        "contracts:K-0010"
+      ],
+      "fact_id": "F16",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "auto_renew",
+      "label": "Auto-renews?",
+      "value": true,
+      "unit": "",
+      "display": "auto-renews for the same term unless notice is given",
+      "source_ids": [
+        "contracts:K-0010"
+      ],
+      "fact_id": "F17",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "products",
+      "label": "Products on the contract",
+      "value": [
+        "LIVE_DATA",
+        "STATS_ARCHIVE",
+        "WIDGETS"
+      ],
+      "unit": "",
+      "display": "Live Match Data Feed (LIVE_DATA), Historical Stats Archive (STATS_ARCHIVE), Match Visualisation Widgets (WIDGETS)",
+      "source_ids": [
+        "contracts:K-0010",
+        "line:L-00031",
+        "line:L-00032",
+        "line:L-00033"
+      ],
+      "fact_id": "F18",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "previous_arr_eur",
+      "label": "ARR of the previous contract",
+      "value": 168500,
+      "unit": "EUR",
+      "display": "€168,500",
+      "source_ids": [
+        "contracts:K-0009",
+        "contracts:K-0010"
+      ],
+      "fact_id": "F19",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "arr_change_at_last_renewal_eur",
+      "label": "ARR change at last renewal",
+      "value": 7500,
+      "unit": "EUR",
+      "display": "+€7,500",
+      "source_ids": [
+        "contracts:K-0009",
+        "contracts:K-0010"
+      ],
+      "fact_id": "F20",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "arr_change_at_last_renewal_pct",
+      "label": "ARR change at last renewal (%)",
+      "value": 4.5,
+      "unit": "%",
+      "display": "+4.5%",
+      "source_ids": [
+        "contracts:K-0009",
+        "contracts:K-0010"
+      ],
+      "fact_id": "F21",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "recent_window",
+      "label": "Last 3 complete months",
+      "value": "Aug–Oct 2026",
+      "unit": "",
+      "display": "Aug–Oct 2026",
+      "source_ids": [],
+      "fact_id": "F22",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "year_ago_window",
+      "label": "Same 3 months one year earlier",
+      "value": "Aug–Oct 2025",
+      "unit": "",
+      "display": "Aug–Oct 2025",
+      "source_ids": [],
+      "fact_id": "F23",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "previous_window",
+      "label": "The 3 months before the recent window",
+      "value": "May–Jul 2026",
+      "unit": "",
+      "display": "May–Jul 2026",
+      "source_ids": [],
+      "fact_id": "F24",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "LIVE_DATA.months_of_history",
+      "label": "LIVE_DATA: months of usage data",
+      "value": 24,
+      "unit": "",
+      "display": "24 months",
+      "source_ids": [
+        "usage:U-00359",
+        "usage:U-00362",
+        "usage:U-00365",
+        "usage:U-00368",
+        "usage:U-00371",
+        "usage:U-00374",
+        "usage:U-00377",
+        "usage:U-00380",
+        "usage:U-00383",
+        "usage:U-00386",
+        "usage:U-00389",
+        "usage:U-00392",
+        "usage:U-00395",
+        "usage:U-00398",
+        "usage:U-00401",
+        "usage:U-00404",
+        "usage:U-00407",
+        "usage:U-00410",
+        "usage:U-00413",
+        "usage:U-00416",
+        "usage:U-00419",
+        "usage:U-00422",
+        "usage:U-00425",
+        "usage:U-00428"
+      ],
+      "fact_id": "F25",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "LIVE_DATA.latest_month",
+      "label": "LIVE_DATA: latest month with data",
+      "value": "2026-10",
+      "unit": "",
+      "display": "Oct 2026",
+      "source_ids": [
+        "usage:U-00359",
+        "usage:U-00362",
+        "usage:U-00365",
+        "usage:U-00368",
+        "usage:U-00371",
+        "usage:U-00374",
+        "usage:U-00377",
+        "usage:U-00380",
+        "usage:U-00383",
+        "usage:U-00386",
+        "usage:U-00389",
+        "usage:U-00392",
+        "usage:U-00395",
+        "usage:U-00398",
+        "usage:U-00401",
+        "usage:U-00404",
+        "usage:U-00407",
+        "usage:U-00410",
+        "usage:U-00413",
+        "usage:U-00416",
+        "usage:U-00419",
+        "usage:U-00422",
+        "usage:U-00425",
+        "usage:U-00428"
+      ],
+      "fact_id": "F26",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "LIVE_DATA.recent_3m_units",
+      "label": "LIVE_DATA: units used in the last 3 complete months",
+      "value": 7467.0,
+      "unit": "API calls (thousands)",
+      "display": "7,467 API calls (thousands)",
+      "source_ids": [
+        "usage:U-00422",
+        "usage:U-00425",
+        "usage:U-00428"
+      ],
+      "fact_id": "F27",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "LIVE_DATA.yoy_3m_pct",
+      "label": "LIVE_DATA: change vs the same 3 months last year (seasonal comparison)",
+      "value": -10.7,
+      "unit": "%",
+      "display": "-10.7%",
+      "source_ids": [
+        "usage:U-00386",
+        "usage:U-00389",
+        "usage:U-00392",
+        "usage:U-00422",
+        "usage:U-00425",
+        "usage:U-00428"
+      ],
+      "fact_id": "F28",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "LIVE_DATA.vs_prev_3m_pct",
+      "label": "LIVE_DATA: change vs the previous 3 months (not seasonally adjusted)",
+      "value": 5.6,
+      "unit": "%",
+      "display": "+5.6%",
+      "source_ids": [
+        "usage:U-00413",
+        "usage:U-00416",
+        "usage:U-00419",
+        "usage:U-00422",
+        "usage:U-00425",
+        "usage:U-00428"
+      ],
+      "fact_id": "F29",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "LIVE_DATA.utilisation_recent_pct",
+      "label": "LIVE_DATA: used / included volume, last 3 complete months",
+      "value": 62.2,
+      "unit": "%",
+      "display": "62.2%",
+      "source_ids": [
+        "usage:U-00422",
+        "usage:U-00425",
+        "usage:U-00428"
+      ],
+      "fact_id": "F30",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "LIVE_DATA.months_over_included_12m",
+      "label": "LIVE_DATA: months above included volume (last 12 months)",
+      "value": 0,
+      "unit": "months",
+      "display": "0 of the last 12 months",
+      "source_ids": [
+        "usage:U-00395",
+        "usage:U-00398",
+        "usage:U-00401",
+        "usage:U-00404",
+        "usage:U-00407",
+        "usage:U-00410",
+        "usage:U-00413",
+        "usage:U-00416",
+        "usage:U-00419",
+        "usage:U-00422",
+        "usage:U-00425",
+        "usage:U-00428"
+      ],
+      "fact_id": "F31",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "STATS_ARCHIVE.months_of_history",
+      "label": "STATS_ARCHIVE: months of usage data",
+      "value": 24,
+      "unit": "",
+      "display": "24 months",
+      "source_ids": [
+        "usage:U-00360",
+        "usage:U-00363",
+        "usage:U-00366",
+        "usage:U-00369",
+        "usage:U-00372",
+        "usage:U-00375",
+        "usage:U-00378",
+        "usage:U-00381",
+        "usage:U-00384",
+        "usage:U-00387",
+        "usage:U-00390",
+        "usage:U-00393",
+        "usage:U-00396",
+        "usage:U-00399",
+        "usage:U-00402",
+        "usage:U-00405",
+        "usage:U-00408",
+        "usage:U-00411",
+        "usage:U-00414",
+        "usage:U-00417",
+        "usage:U-00420",
+        "usage:U-00423",
+        "usage:U-00426",
+        "usage:U-00429"
+      ],
+      "fact_id": "F32",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "STATS_ARCHIVE.latest_month",
+      "label": "STATS_ARCHIVE: latest month with data",
+      "value": "2026-10",
+      "unit": "",
+      "display": "Oct 2026",
+      "source_ids": [
+        "usage:U-00360",
+        "usage:U-00363",
+        "usage:U-00366",
+        "usage:U-00369",
+        "usage:U-00372",
+        "usage:U-00375",
+        "usage:U-00378",
+        "usage:U-00381",
+        "usage:U-00384",
+        "usage:U-00387",
+        "usage:U-00390",
+        "usage:U-00393",
+        "usage:U-00396",
+        "usage:U-00399",
+        "usage:U-00402",
+        "usage:U-00405",
+        "usage:U-00408",
+        "usage:U-00411",
+        "usage:U-00414",
+        "usage:U-00417",
+        "usage:U-00420",
+        "usage:U-00423",
+        "usage:U-00426",
+        "usage:U-00429"
+      ],
+      "fact_id": "F33",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "STATS_ARCHIVE.recent_3m_units",
+      "label": "STATS_ARCHIVE: units used in the last 3 complete months",
+      "value": 342.0,
+      "unit": "queries (thousands)",
+      "display": "342 queries (thousands)",
+      "source_ids": [
+        "usage:U-00423",
+        "usage:U-00426",
+        "usage:U-00429"
+      ],
+      "fact_id": "F34",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "STATS_ARCHIVE.yoy_3m_pct",
+      "label": "STATS_ARCHIVE: change vs the same 3 months last year (seasonal comparison)",
+      "value": 10.0,
+      "unit": "%",
+      "display": "+10.0%",
+      "source_ids": [
+        "usage:U-00387",
+        "usage:U-00390",
+        "usage:U-00393",
+        "usage:U-00423",
+        "usage:U-00426",
+        "usage:U-00429"
+      ],
+      "fact_id": "F35",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "STATS_ARCHIVE.vs_prev_3m_pct",
+      "label": "STATS_ARCHIVE: change vs the previous 3 months (not seasonally adjusted)",
+      "value": 25.3,
+      "unit": "%",
+      "display": "+25.3%",
+      "source_ids": [
+        "usage:U-00414",
+        "usage:U-00417",
+        "usage:U-00420",
+        "usage:U-00423",
+        "usage:U-00426",
+        "usage:U-00429"
+      ],
+      "fact_id": "F36",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "STATS_ARCHIVE.utilisation_recent_pct",
+      "label": "STATS_ARCHIVE: used / included volume, last 3 complete months",
+      "value": 71.2,
+      "unit": "%",
+      "display": "71.2%",
+      "source_ids": [
+        "usage:U-00423",
+        "usage:U-00426",
+        "usage:U-00429"
+      ],
+      "fact_id": "F37",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "STATS_ARCHIVE.months_over_included_12m",
+      "label": "STATS_ARCHIVE: months above included volume (last 12 months)",
+      "value": 0,
+      "unit": "months",
+      "display": "0 of the last 12 months",
+      "source_ids": [
+        "usage:U-00396",
+        "usage:U-00399",
+        "usage:U-00402",
+        "usage:U-00405",
+        "usage:U-00408",
+        "usage:U-00411",
+        "usage:U-00414",
+        "usage:U-00417",
+        "usage:U-00420",
+        "usage:U-00423",
+        "usage:U-00426",
+        "usage:U-00429"
+      ],
+      "fact_id": "F38",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "WIDGETS.months_of_history",
+      "label": "WIDGETS: months of usage data",
+      "value": 24,
+      "unit": "",
+      "display": "24 months",
+      "source_ids": [
+        "usage:U-00361",
+        "usage:U-00364",
+        "usage:U-00367",
+        "usage:U-00370",
+        "usage:U-00373",
+        "usage:U-00376",
+        "usage:U-00379",
+        "usage:U-00382",
+        "usage:U-00385",
+        "usage:U-00388",
+        "usage:U-00391",
+        "usage:U-00394",
+        "usage:U-00397",
+        "usage:U-00400",
+        "usage:U-00403",
+        "usage:U-00406",
+        "usage:U-00409",
+        "usage:U-00412",
+        "usage:U-00415",
+        "usage:U-00418",
+        "usage:U-00421",
+        "usage:U-00424",
+        "usage:U-00427",
+        "usage:U-00430"
+      ],
+      "fact_id": "F39",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "WIDGETS.latest_month",
+      "label": "WIDGETS: latest month with data",
+      "value": "2026-10",
+      "unit": "",
+      "display": "Oct 2026",
+      "source_ids": [
+        "usage:U-00361",
+        "usage:U-00364",
+        "usage:U-00367",
+        "usage:U-00370",
+        "usage:U-00373",
+        "usage:U-00376",
+        "usage:U-00379",
+        "usage:U-00382",
+        "usage:U-00385",
+        "usage:U-00388",
+        "usage:U-00391",
+        "usage:U-00394",
+        "usage:U-00397",
+        "usage:U-00400",
+        "usage:U-00403",
+        "usage:U-00406",
+        "usage:U-00409",
+        "usage:U-00412",
+        "usage:U-00415",
+        "usage:U-00418",
+        "usage:U-00421",
+        "usage:U-00424",
+        "usage:U-00427",
+        "usage:U-00430"
+      ],
+      "fact_id": "F40",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "WIDGETS.recent_3m_units",
+      "label": "WIDGETS: units used in the last 3 complete months",
+      "value": 75.5,
+      "unit": "widget impressions (millions)",
+      "display": "76 widget impressions (millions)",
+      "source_ids": [
+        "usage:U-00424",
+        "usage:U-00427",
+        "usage:U-00430"
+      ],
+      "fact_id": "F41",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "WIDGETS.yoy_3m_pct",
+      "label": "WIDGETS: change vs the same 3 months last year (seasonal comparison)",
+      "value": -0.5,
+      "unit": "%",
+      "display": "-0.5%",
+      "source_ids": [
+        "usage:U-00388",
+        "usage:U-00391",
+        "usage:U-00394",
+        "usage:U-00424",
+        "usage:U-00427",
+        "usage:U-00430"
+      ],
+      "fact_id": "F42",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "WIDGETS.vs_prev_3m_pct",
+      "label": "WIDGETS: change vs the previous 3 months (not seasonally adjusted)",
+      "value": 23.4,
+      "unit": "%",
+      "display": "+23.4%",
+      "source_ids": [
+        "usage:U-00415",
+        "usage:U-00418",
+        "usage:U-00421",
+        "usage:U-00424",
+        "usage:U-00427",
+        "usage:U-00430"
+      ],
+      "fact_id": "F43",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "WIDGETS.seasonal_pattern",
+      "label": "WIDGETS: change vs previous 3 months looks seasonal (year-on-year is flat)",
+      "value": true,
+      "unit": "",
+      "display": "a seasonal swing: the same months last year show little change",
+      "source_ids": [
+        "usage:U-00388",
+        "usage:U-00391",
+        "usage:U-00394",
+        "usage:U-00415",
+        "usage:U-00418",
+        "usage:U-00421",
+        "usage:U-00424",
+        "usage:U-00427",
+        "usage:U-00430"
+      ],
+      "fact_id": "F44",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "WIDGETS.utilisation_recent_pct",
+      "label": "WIDGETS: used / included volume, last 3 complete months",
+      "value": 78.6,
+      "unit": "%",
+      "display": "78.6%",
+      "source_ids": [
+        "usage:U-00424",
+        "usage:U-00427",
+        "usage:U-00430"
+      ],
+      "fact_id": "F45",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "WIDGETS.months_over_included_12m",
+      "label": "WIDGETS: months above included volume (last 12 months)",
+      "value": 0,
+      "unit": "months",
+      "display": "0 of the last 12 months",
+      "source_ids": [
+        "usage:U-00397",
+        "usage:U-00400",
+        "usage:U-00403",
+        "usage:U-00406",
+        "usage:U-00409",
+        "usage:U-00412",
+        "usage:U-00415",
+        "usage:U-00418",
+        "usage:U-00421",
+        "usage:U-00424",
+        "usage:U-00427",
+        "usage:U-00430"
+      ],
+      "fact_id": "F46",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "window",
+      "label": "Support window",
+      "value": "2026-05-05 to 2026-10-31",
+      "unit": "",
+      "display": "2026-05-05 to 2026-10-31",
+      "source_ids": [],
+      "fact_id": "F47",
+      "tool_call_id": "support_summary#1"
+    },
+    {
+      "key": "tickets_in_window",
+      "label": "Tickets opened in the window",
+      "value": 3,
+      "unit": "tickets",
+      "display": "3",
+      "source_ids": [
+        "ticket:T-0226",
+        "ticket:T-0239",
+        "ticket:T-0277"
+      ],
+      "fact_id": "F48",
+      "tool_call_id": "support_summary#1"
+    },
+    {
+      "key": "tickets_prev_window",
+      "label": "Tickets opened in the previous window",
+      "value": 2,
+      "unit": "tickets",
+      "display": "2",
+      "source_ids": [
+        "ticket:T-0186",
+        "ticket:T-0197"
+      ],
+      "fact_id": "F49",
+      "tool_call_id": "support_summary#1"
+    },
+    {
+      "key": "tickets_change_pct",
+      "label": "Change in ticket volume vs previous window",
+      "value": 50.0,
+      "unit": "%",
+      "display": "+50.0%",
+      "source_ids": [
+        "ticket:T-0186",
+        "ticket:T-0197",
+        "ticket:T-0226",
+        "ticket:T-0239",
+        "ticket:T-0277"
+      ],
+      "fact_id": "F50",
+      "tool_call_id": "support_summary#1"
+    },
+    {
+      "key": "priority.P2",
+      "label": "Tickets in window with priority P2",
+      "value": 1,
+      "unit": "tickets",
+      "display": "1",
+      "source_ids": [
+        "ticket:T-0277"
+      ],
+      "fact_id": "F51",
+      "tool_call_id": "support_summary#1"
+    },
+    {
+      "key": "priority.P3",
+      "label": "Tickets in window with priority P3",
+      "value": 2,
+      "unit": "tickets",
+      "display": "2",
+      "source_ids": [
+        "ticket:T-0226",
+        "ticket:T-0239"
+      ],
+      "fact_id": "F52",
+      "tool_call_id": "support_summary#1"
+    },
+    {
+      "key": "category.Billing",
+      "label": "Tickets in window with category Billing",
+      "value": 1,
+      "unit": "tickets",
+      "display": "1",
+      "source_ids": [
+        "ticket:T-0226"
+      ],
+      "fact_id": "F53",
+      "tool_call_id": "support_summary#1"
+    },
+    {
+      "key": "category.Data accuracy",
+      "label": "Tickets in window with category Data accuracy",
+      "value": 1,
+      "unit": "tickets",
+      "display": "1",
+      "source_ids": [
+        "ticket:T-0277"
+      ],
+      "fact_id": "F54",
+      "tool_call_id": "support_summary#1"
+    },
+    {
+      "key": "category.Latency",
+      "label": "Tickets in window with category Latency",
+      "value": 1,
+      "unit": "tickets",
+      "display": "1",
+      "source_ids": [
+        "ticket:T-0239"
+      ],
+      "fact_id": "F55",
+      "tool_call_id": "support_summary#1"
+    },
+    {
+      "key": "open_tickets",
+      "label": "Tickets currently open",
+      "value": 0,
+      "unit": "tickets",
+      "display": "0",
+      "source_ids": [],
+      "fact_id": "F56",
+      "tool_call_id": "support_summary#1"
+    },
+    {
+      "key": "csat_answered",
+      "label": "Closed tickets in window with a CSAT answer",
+      "value": 2,
+      "unit": "",
+      "display": "2 of 3 closed tickets",
+      "source_ids": [
+        "ticket:T-0226",
+        "ticket:T-0239",
+        "ticket:T-0277"
+      ],
+      "fact_id": "F57",
+      "tool_call_id": "support_summary#1"
+    },
+    {
+      "key": "avg_csat",
+      "label": "Average CSAT in window (1-5, blanks ignored)",
+      "value": 4.0,
+      "unit": "",
+      "display": "4.0 / 5",
+      "source_ids": [
+        "ticket:T-0226",
+        "ticket:T-0277"
+      ],
+      "fact_id": "F58",
+      "tool_call_id": "support_summary#1"
+    },
+    {
+      "key": "avg_csat_prev_window",
+      "label": "Average CSAT in previous window",
+      "value": 5.0,
+      "unit": "",
+      "display": "5.0 / 5",
+      "source_ids": [
+        "ticket:T-0197"
+      ],
+      "fact_id": "F59",
+      "tool_call_id": "support_summary#1"
+    },
+    {
+      "key": "notable_tickets",
+      "label": "High-priority (P1/P2) tickets in window",
+      "value": [
+        "T-0277"
+      ],
+      "unit": "",
+      "display": "T-0277 (P2 Data accuracy, opened 2026-10-09, closed: Incorrect lineup in match feed)",
+      "source_ids": [
+        "ticket:T-0277"
+      ],
+      "fact_id": "F60",
+      "tool_call_id": "support_summary#1"
+    },
+    {
+      "key": "note_count",
+      "label": "Meeting notes found",
+      "value": 1,
+      "unit": "",
+      "display": "1",
+      "source_ids": [
+        "note:N-013"
+      ],
+      "fact_id": "F61",
+      "tool_call_id": "meeting_notes#1"
+    },
+    {
+      "key": "N-013.date",
+      "label": "Date of note N-013",
+      "value": "2026-06-30",
+      "unit": "",
+      "display": "2026-06-30 (124 days ago)",
+      "source_ids": [
+        "note:N-013"
+      ],
+      "fact_id": "F62",
+      "tool_call_id": "meeting_notes#1"
+    },
+    {
+      "key": "open_opportunity_count",
+      "label": "Open CRM opportunities",
+      "value": 0,
+      "unit": "",
+      "display": "0",
+      "source_ids": [],
+      "fact_id": "F63",
+      "tool_call_id": "opportunities#1"
+    },
+    {
+      "key": "open_growth_pipeline_eur",
+      "label": "Expected annual value of open upsell/cross-sell/new business",
+      "value": 0,
+      "unit": "EUR",
+      "display": "€0",
+      "source_ids": [],
+      "fact_id": "F64",
+      "tool_call_id": "opportunities#1"
+    }
+  ],
+  "source_rows": {
+    "client:C006": "client_id=C006; client_name=Tidewell Fantasy; segment=Fantasy & Gaming; country=IE; account_owner=Elif Aydin; customer_since=2023-03-01; tier=Core",
+    "contracts:K-0009": "contract_id=K-0009; client_id=C006; contract_type=new; start_date=2023-03-01; end_date=2025-02-28; term_months=24; auto_renew=Y; notice_period_days=60; arr_eur=168500; currency=EUR; status=expired; signed_date=2023-02-09",
+    "contracts:K-0010": "contract_id=K-0010; client_id=C006; contract_type=renewal; start_date=2025-03-01; end_date=2027-02-28; term_months=24; auto_renew=Y; notice_period_days=60; arr_eur=176000; currency=EUR; status=active; signed_date=2025-02-03",
+    "note:N-013": "note_id=N-013; client_id=C006; meeting_date=2026-06-30; author=Elif Aydin; title=Account check-in; body=# Account check-in: Tidewell Fantasy\n\nDate: 2026-06-30\nAuthor: Elif Aydin\n\nAttendees: Tidewell CTO, Elif Aydin.\n\n- Steady usage; preparing for the new season in August.\n- Asked about bulk historical exports for model training.\n\nActions: Elif to send archive query limits.",
+    "ticket:T-0197": "ticket_id=T-0197; client_id=C006; product_id=WIDGETS; opened_date=2026-03-27; closed_date=2026-04-06; status=closed; priority=P3; category=Integration; subject=SDK version upgrade question; csat_score=5",
+    "ticket:T-0226": "ticket_id=T-0226; client_id=C006; product_id=STATS_ARCHIVE; opened_date=2026-05-22; closed_date=2026-05-25; status=closed; priority=P3; category=Billing; subject=Question on overage invoice; csat_score=4",
+    "ticket:T-0277": "ticket_id=T-0277; client_id=C006; product_id=STATS_ARCHIVE; opened_date=2026-10-09; closed_date=2026-10-12; status=closed; priority=P2; category=Data accuracy; subject=Incorrect lineup in match feed; csat_score=4",
+    "usage:U-00422": "usage_id=U-00422; client_id=C006; product_id=LIVE_DATA; month=2026-08; units_used=2176.0; included_units=4000.0; source=metering",
+    "usage:U-01991": null
+  },
+  "verifier": {
+    "writer_mode": "llm",
+    "rule_violations_first_draft": [
+      {
+        "claim_id": "C3",
+        "level": "L3",
+        "reason": "meeting-note content stated as fact (attribute it to the person)",
+        "text": "Your most important action this week is to close the archive follow-up promised at the last check-in and use it to open the renewal conversation [note:N-013].",
+        "section": "Headline"
+      },
+      {
+        "claim_id": "C25",
+        "level": "L3",
+        "reason": "meeting-note content stated as fact (attribute it to the person)",
+        "text": "Deliver or revisit the archive query limits promised after the check-in, and explore the bulk export need for model training [note:N-013].",
+        "section": "Talking points"
+      }
+    ],
+    "rule_violations_after_repair": [],
+    "removed": [],
+    "l2": [
+      {
+        "claim_id": "C16",
+        "level": "L2",
+        "section": "Support health",
+        "text": "The one high-priority ticket was {{F60}}, which matters for a fantasy client that relies on lineups.",
+        "reasons": [
+          "The ticket details match, but the claim that the client relies on lineups is added context not found in the evidence."
+        ],
+        "action": "removed"
+      },
+      {
+        "claim_id": "C25",
+        "level": "L2",
+        "section": "Talking points",
+        "text": "Per {{F4}}'s note, the CTO asked about bulk historical exports for model training and Elif promised archive query limits.",
+        "reasons": [
+          "The note is not cited; only the client record is, which does not show the content attributed to the note."
+        ],
+        "action": "removed"
+      }
+    ],
+    "l2_ran": true,
+    "l2_error": "",
+    "final_rule_violations": [],
+    "drafts": [
+      "## Headline\nTidewell Fantasy looks broadly healthy, with a contract in force at {{F10}} ARR, no open tickets ({{F56}}) and growing archive use. However, the notice deadline is {{F15}} ({{F16}}). Your most important action this week is to close the archive follow-up promised at the last check-in and use it to open the renewal conversation [note:N-013].\n\n## Account snapshot\n- {{F1}} is a {{F5}}-tier {{F2}} client in {{F3}}, a customer since {{F6}} ({{F7}}) and owned by {{F4}}.\n- Contract {{F9}} runs {{F11}} to {{F12}} ({{F13}}) and covers {{F18}}.\n- The contract {{F17}}, with a {{F14}} notice period, so the notice deadline is {{F15}}.\n- ARR changed by {{F20}} ({{F21}}) at the last renewal, from {{F19}}.\n\n## Usage\n- On the Live Match Data Feed, usage was {{F27}} in {{F22}}, at {{F28}} vs {{F23}}. The secondary comparison vs {{F24}} is {{F29}}, and utilisation is {{F30}}.\n- On the Historical Stats Archive, usage was {{F34}}, at {{F35}} vs the same months last year. The secondary comparison vs the previous period is {{F36}}, and utilisation is {{F37}}.\n- Match Visualisation Widgets are flat year on year at {{F42}}. The secondary move of {{F43}} vs the previous period is {{F44}}, and utilisation is {{F45}}.\n- No product exceeded its included volume: Live Match Data Feed {{F31}}, Historical Stats Archive {{F38}}, Match Visualisation Widgets {{F46}}.\n\n## Support health\n- {{F48}} tickets were opened in {{F47}}, a {{F50}} change vs the previous window, and {{F56}} are open now.\n- The one high-priority ticket was {{F60}}, which matters for a fantasy client that relies on lineups.\n- Average CSAT was {{F58}} vs {{F59}} in the previous window, based on {{F57}}.\n\n## Relationship context\n- The only meeting note is dated {{F62}}. In it, {{F4}} recorded the CTO describing steady usage and preparing for the new season in August [note:N-013].\n- According to the note, the CTO asked about bulk historical exports for model training, and Elif committed to send archive query limits [note:N-013].\n\n## Opportunities\n- There are {{F63}} open CRM opportunities and {{F64}} in open growth pipeline.\n- The CTO's reported interest in bulk historical exports [note:N-013] and archive growth of {{F35}} year on year suggest a possible archive or export upsell.\n- Archive utilisation at {{F37}} still leaves headroom, so any upsell may be better framed around export capability than volume.\n\n## Talking points\n- Address the lineup accuracy incident first: confirm the fix held through the season and ask whether it affected their users [ticket:T-0277].\n- Deliver or revisit the archive query limits promised after the check-in, and explore the bulk export need for model training [note:N-013].\n- Ask why Live Match Data Feed usage is at {{F28}} vs last season despite the new-season preparation the CTO mentioned [note:N-013].\n- Agree a renewal timeline before the notice deadline of {{F15}}.\n\n## Questions for the rep\n- Were the archive query limits sent to the CTO after the check-in, and how did they respond?\n- The CTO described usage as steady, but live data usage is below the same months last year. Do you know of a change, such as fewer contests or another feed provider?\n- Was the lineup accuracy ticket resolved to the client's satisfaction, and did it contribute to the lower CSAT?\n- Is there a budget owner for bulk historical exports, or is the interest still exploratory?",
+      "## Headline\nTidewell Fantasy looks broadly healthy, with a contract in force at {{F10}} ARR, no open tickets ({{F56}}) and growing archive use. The notice deadline is {{F15}} ({{F16}}). According to {{F4}}'s check-in note, she committed to send the CTO archive query limits; your most important action this week is to confirm that this went out and use it to open the renewal conversation [note:N-013].\n\n## Account snapshot\n- {{F1}} is a {{F5}}-tier {{F2}} client in {{F3}}, a customer since {{F6}} ({{F7}}) and owned by {{F4}}.\n- Contract {{F9}} runs {{F11}} to {{F12}} ({{F13}}) and covers {{F18}}.\n- The contract {{F17}}, with a {{F14}} notice period, so the notice deadline is {{F15}}.\n- ARR changed by {{F20}} ({{F21}}) at the last renewal, from {{F19}}.\n\n## Usage\n- On the Live Match Data Feed, usage was {{F27}} in {{F22}}, at {{F28}} vs {{F23}}. The secondary comparison vs {{F24}} is {{F29}}, and utilisation is {{F30}}.\n- On the Historical Stats Archive, usage was {{F34}}, at {{F35}} vs the same months last year. The secondary comparison vs the previous period is {{F36}}, and utilisation is {{F37}}.\n- Match Visualisation Widgets are flat year on year at {{F42}}. The secondary move of {{F43}} vs the previous period is {{F44}}, and utilisation is {{F45}}.\n- No product exceeded its included volume: Live Match Data Feed {{F31}}, Historical Stats Archive {{F38}}, Match Visualisation Widgets {{F46}}.\n\n## Support health\n- {{F48}} tickets were opened in {{F47}}, a {{F50}} change vs the previous window, and {{F56}} are open now.\n- The one high-priority ticket was {{F60}}, which matters for a fantasy client that relies on lineups.\n- Average CSAT was {{F58}} vs {{F59}} in the previous window, based on {{F57}}.\n\n## Relationship context\n- {{F61}} meeting note was found, dated {{F62}}. In it, {{F4}} recorded the CTO describing steady usage and preparation for the new season in August [note:N-013].\n- According to the note, the CTO asked about bulk historical exports for model training, and Elif committed to send archive query limits [note:N-013].\n\n## Opportunities\n- There are {{F63}} open CRM opportunities and {{F64}} in open growth pipeline.\n- The CTO's reported interest in bulk historical exports [note:N-013] and archive growth of {{F35}} year on year suggest a possible archive or export upsell.\n- Archive utilisation at {{F37}} still leaves headroom, so any upsell may be better framed around export capability than volume.\n\n## Talking points\n- Address the lineup accuracy incident first: confirm the fix held through the season and ask whether it affected their users [ticket:T-0277].\n- Per {{F4}}'s note, the CTO asked about bulk historical exports for model training and Elif promised archive query limits. Deliver or revisit those limits and explore the export need the CTO described [note:N-013].\n- Ask why Live Match Data Feed usage is at {{F28}} vs last season despite the new-season preparation the CTO mentioned [note:N-013].\n- Agree a renewal timeline before the notice deadline of {{F15}}.\n\n## Questions for the rep\n- Were the archive query limits sent to the CTO after the check-in, and how did they respond?\n- The CTO described usage as steady, but live data usage is below the same months last year. Do you know of a change, such as fewer contests or another feed provider?\n- Was the lineup accuracy ticket resolved to the client's satisfaction, and did it contribute to the lower CSAT?\n- Is there a budget owner for bulk historical exports, or is the interest still exploratory?"
+    ]
+  },
+  "model_fallbacks": [],
+  "trace_summary": {
+    "duration_ms": 46918,
+    "input_tokens": 40665,
+    "output_tokens": 5439,
+    "cost_usd": 0.27144,
+    "llm_calls": 4,
+    "tool_calls": 6
+  }
+}

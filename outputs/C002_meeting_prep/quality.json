@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "trigger_focus": {
+      "criterion": "trigger_focus",
+      "score": 4,
+      "quote": "Corvane looks healthy and growing, with 0 [calc:support_summary#1] open tickets and Live Streaming running at 132.7% [calc:usage_trend#1] of its included volume, but the contract does not auto-renew",
+      "reason": "The headline gives the rep the key meeting context of health, overage and renewal risk, but it does not name the meeting's main agenda: the allowance offer and the visualisation follow-up."
+    },
+    "actionability": {
+      "criterion": "actionability",
+      "score": 4,
+      "quote": "frame a larger allowance as cost predictability rather than an upsell",
+      "reason": "The talking points are concrete and each is tied to a reason, but the renewal step is vague and none of the steps has a timing or owner for this week."
+    },
+    "evidence_use": {
+      "criterion": "evidence_use",
+      "score": 4,
+      "quote": "estimated overage of €98,560 [calc:usage_trend#1] over that period",
+      "reason": "It picks the figures that matter, namely overage, the renewal dates and the untracked promises, but it pads the usage section with seasonal detail on the data products that the meeting does not need."
+    },
+    "clarity": {
+      "criterion": "clarity",
+      "score": 3,
+      "quote": "Its +23.4% change vs May–Jul 2026 is a secondary comparison and reflects a seasonal swing: the same months last year show little change",
+      "reason": "The structure is readable, but the briefing runs longer than a page, and the dense inline citations slow down a two-minute scan."
+    },
+    "honesty": {
+      "criterion": "honesty",
+      "score": 4,
+      "quote": "An older note (2026-03-04 (242 days ago) [note:N-004], possibly out of date)",
+      "reason": "It flags stale notes and the CRM gap clearly, but it calls the overage \"estimated\" without explaining the basis and does not question the \"healthy\" framing."
+    }
+  },
+  "missing": [],
+  "average": 3.8,
+  "strongest_point": "It connects the untracked promises in the notes (the allowance and the visualisations) to an empty CRM pipeline and turns them into specific talking points.",
+  "biggest_gap": "It never states a single clear meeting objective, such as securing an allowance and renewal conversation ahead of the March notice date, and the long usage detail dilutes the focus.",
+  "prompt_version": "1.0.0",
+  "prompt_sha": "409f57a98b19",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.026256,
+  "validated_against_humans": false
+}

@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "trigger_focus": {
+      "criterion": "trigger_focus",
+      "score": 4,
+      "quote": "This week, unblock the data-rights legal review so the draft K-0045 at €200,000 [contracts:K-0045] gets signed [opp:O-0005].",
+      "reason": "The headline directly answers position (lapsed, unsigned) and proposal (sign K-0045), but it is cluttered with citations and a garbled sentence that dilute the key point."
+    },
+    "actionability": {
+      "criterion": "actionability",
+      "score": 4,
+      "quote": "Confirm in writing with Varrow's head of data the interim service arrangement that, per the account owner's note, the client requested, covering usage since 2026-09-30",
+      "reason": "The steps are concrete, timed and tied to reasons, though the first step depends on unknowns the briefing itself raises, such as who owns the legal response."
+    },
+    "evidence_use": {
+      "criterion": "evidence_use",
+      "score": 3,
+      "quote": "INTEGRITY's estimated overage over the last year is only €90",
+      "reason": "The key facts (lapse date, €189k to €200k, unsigned draft, legal review) are present, but the usage section is padded with secondary trends and trivial figures."
+    },
+    "clarity": {
+      "criterion": "clarity",
+      "score": 3,
+      "quote": "It it did not auto-renew; it ended on its end date, so its 90 days [contracts:K-0011] notice period no longer protects either side",
+      "reason": "Repeated phrasing, a typo and dense inline citations make it slower to scan than one clean page."
+    },
+    "honesty": {
+      "criterion": "honesty",
+      "score": 5,
+      "quote": "The note says terms were agreed commercially, but the CRM still shows Negotiation and the contract is unsigned. Which is correct",
+      "reason": "It explicitly surfaces the conflict between the note and the CRM, the unclear governing terms, and the open questions without overstating anything."
+    }
+  },
+  "missing": [],
+  "average": 3.8,
+  "strongest_point": "It clearly identifies the real risk as a lapsed, unsigned contract with service continuing under unclear terms, and gives a concrete path to close it.",
+  "biggest_gap": "Noisy writing (duplicated sentences, a typo, heavy citations) and padded usage detail bury an otherwise sharp renewal position.",
+  "prompt_version": "1.0.0",
+  "prompt_sha": "409f57a98b19",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.026372,
+  "validated_against_humans": false
+}

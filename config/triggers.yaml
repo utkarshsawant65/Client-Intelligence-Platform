@@ -1,0 +1,58 @@
+# Trigger -> analyses, emphasis and briefing sections. Adding a trigger here needs no code change.
+# client_profile and data_quality always run. The planner (LLM) may add analyses from `optional` only, with a reason.
+
+analyses:
+  client_profile: "Segment, country, account owner, tier and tenure."
+  contract_status: "Contract in force, ARR, end date, notice deadline, auto-renew, unsigned contracts, CRM renewal amount vs ARR."
+  usage_trend: "Usage per product: last 3 complete months vs the same months last year and vs the previous 3 months; utilisation of included volume; months over included volume."
+  support_summary: "Ticket volume, priorities, categories, open tickets and CSAT in the last 180 days vs the 180 days before."
+  whitespace: "Products not held that fit the segment, with peer adoption, related products, CRM history and interest tickets."
+  meeting_notes: "Free-text meeting notes. Claims made by people, not facts."
+  opportunities: "Open CRM opportunities and those closed in the last 12 months."
+
+always: [client_profile]
+
+triggers:
+  renewal:
+    label: "Renewal"
+    ask: "The contract is coming up for renewal. What is the position and what should I propose?"
+    required: [contract_status, usage_trend, opportunities, meeting_notes, support_summary]
+    optional: [whitespace]
+    emphasis:
+      - "Lead with the notice deadline, auto-renew terms and the gap between the CRM renewal amount and current ARR."
+      - "Use utilisation and usage trend to argue for the right volume and price at renewal."
+      - "Flag anything that could block signature: support problems, unsigned contracts, notes that contradict the data."
+    sections: ["Headline", "Contract and renewal position", "Usage and value", "Relationship and support", "Risks", "Recommended next steps", "Questions for the rep"]
+
+  meeting_prep:
+    label: "Meeting prep"
+    ask: "I am meeting the client soon. What do I need to know?"
+    required: [contract_status, usage_trend, support_summary, meeting_notes, opportunities]
+    optional: [whitespace]
+    emphasis:
+      - "Give a balanced snapshot the rep can absorb in two minutes."
+      - "Surface recent changes: usage shifts, new tickets, what was said in the last meeting."
+      - "End with talking points and open questions."
+    sections: ["Headline", "Account snapshot", "Usage", "Support health", "Relationship context", "Opportunities", "Talking points", "Questions for the rep"]
+
+  upsell:
+    label: "Upsell"
+    ask: "Where can we grow this account (more volume or new products)?"
+    required: [usage_trend, whitespace, opportunities, contract_status, meeting_notes]
+    optional: [support_summary]
+    emphasis:
+      - "Lead with the strongest growth evidence: products near or over included volume, segment peers' adoption, linked products, stated interest."
+      - "Do not re-pitch a recently lost product without saying it was lost and why."
+      - "Mention support problems only if they would undermine the pitch."
+    sections: ["Headline", "Growth opportunities", "Usage and headroom", "Account context", "Risks to the pitch", "Recommended next steps", "Questions for the rep"]
+
+  at_risk:
+    label: "At risk"
+    ask: "Is this account at risk, why, and what should I do?"
+    required: [usage_trend, support_summary, contract_status, meeting_notes, opportunities]
+    optional: [whitespace]
+    emphasis:
+      - "Give a clear risk view with the evidence behind it: usage decline (seasonal comparison first), support volume and CSAT, contract and notice timing, CRM renewal amount, what the client said."
+      - "Separate hard data from claims in notes."
+      - "Recommend concrete retention actions tied to the evidence."
+    sections: ["Headline", "Risk signals", "Contract position", "Usage trend", "Support health", "Relationship context", "Recommended next steps", "Questions for the rep"]

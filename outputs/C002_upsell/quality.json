@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "trigger_focus": {
+      "criterion": "trigger_focus",
+      "score": 5,
+      "quote": "This week, bring the head of digital a combined proposal: a larger streaming allowance plus WIDGETS, with a demo of the embeddable match trackers",
+      "reason": "The headline directly answers what to grow and ties it to the head-of-digital meeting the rep has next week."
+    },
+    "actionability": {
+      "criterion": "actionability",
+      "score": 5,
+      "quote": "Price a larger STREAM allowance against the €98,560 [calc:usage_trend#1] estimated overage, framed as predictable costs.",
+      "reason": "Each step is concrete, can be done this week, and comes with a stated reason (overage, open request, €0 pipeline, notice deadline)."
+    },
+    "evidence_use": {
+      "criterion": "evidence_use",
+      "score": 4,
+      "quote": "STATS_ARCHIVE is at 87.3% of included volume with a +6.2% change year on year",
+      "reason": "The key figures (132.7%, overage, peer adoption, renewal deadline) are well chosen, but the STATS_ARCHIVE and LIVE_DATA detail and the seasonal-swing aside are padding for this decision."
+    },
+    "clarity": {
+      "criterion": "clarity",
+      "score": 3,
+      "quote": "WIDGETS is often bought with Live Match Data Feed, Historical Stats Archive, Live Streaming [calc:whitespace#1], and the client raised T-0261",
+      "reason": "The structure is clear, but the briefing runs past a page, repeats the T-0261 text, and has dense citation-heavy sentences that slow a two-minute scan."
+    },
+    "honesty": {
+      "criterion": "honesty",
+      "score": 4,
+      "quote": "In an older note, possibly out of date, the head of digital said they were worried about streaming overage bills",
+      "reason": "It flags the stale note, the estimated overage and the seasonal swing, though it does not say how the overage was estimated or that the WIDGETS fit is only rule-based."
+    }
+  },
+  "missing": [],
+  "average": 4.2,
+  "strongest_point": "It pairs a clear volume upsell with a client-requested new product and gives a concrete demo-and-pricing plan for the exact meeting.",
+  "biggest_gap": "Low-value usage detail and repeated ticket text bloat the briefing beyond a quick one-page read.",
+  "prompt_version": "1.0.0",
+  "prompt_sha": "409f57a98b19",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.026404,
+  "validated_against_humans": false
+}

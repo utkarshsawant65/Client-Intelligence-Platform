@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "trigger_focus": {
+      "criterion": "trigger_focus",
+      "score": 5,
+      "quote": "This week, propose a larger In-play Odds Feed allowance to the CEO and use the same conversation to move STREAM forward",
+      "reason": "The headline directly answers what to pitch, covering both the volume and the new-product angle the rep asked about."
+    },
+    "actionability": {
+      "criterion": "actionability",
+      "score": 4,
+      "quote": "Bundle the volume uplift and STREAM into one contract amendment well ahead of the renewal window",
+      "reason": "The steps are concrete and have reasons, but the widgets uplift is not turned into an action and 'citing segment peer adoption' gives no specifics."
+    },
+    "evidence_use": {
+      "criterion": "evidence_use",
+      "score": 3,
+      "quote": "As a secondary, non-seasonal signal, In-play Odds Feed changed by +28.5% and Pre-match by +31.8% vs May–Jul 2026",
+      "reason": "The key figures are there, but the briefing is padded with secondary metrics and an old opportunity history, and it never quantifies the STREAM fit or peer adoption."
+    },
+    "clarity": {
+      "criterion": "clarity",
+      "score": 3,
+      "quote": "the most recent upsell was upsell of LIVE_DATA, Closed Won, €40,000, expected close 2025-12-15; next step: Volume uplift signed",
+      "reason": "It is well structured, but it runs longer than a page, has dense citations, and includes some awkward CRM-dump phrasing."
+    },
+    "honesty": {
+      "criterion": "honesty",
+      "score": 4,
+      "quote": "Overage figures are estimates (excess units x contract rate), not invoiced amounts, so confirm them with billing before quoting them to the client",
+      "reason": "It flags the key gaps: estimated overages, the price mismatch and the timing question; however, the headline still opens with 'strong expansion case' and relies on a single month-old note."
+    }
+  },
+  "missing": [],
+  "average": 3.8,
+  "strongest_point": "The headline gives a clear two-part pitch (In-play volume uplift plus STREAM) that is tied to overage data and the CEO's stated interest.",
+  "biggest_gap": "It carries too much secondary detail (seasonal deltas, near-limit feeds, past opp history) and never turns the widgets overage into a concrete pitch.",
+  "prompt_version": "1.0.0",
+  "prompt_sha": "409f57a98b19",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.025392,
+  "validated_against_humans": false
+}

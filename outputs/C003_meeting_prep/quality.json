@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "trigger_focus": {
+      "criterion": "trigger_focus",
+      "score": 4,
+      "quote": "so the main ask at this lunch is a firm board date and a signature before 2026-12-31",
+      "reason": "The headline directly answers how to close the renewal at this lunch, but later usage and opportunity sections dilute the focus."
+    },
+    "actionability": {
+      "criterion": "actionability",
+      "score": 3,
+      "quote": "Was the renewal paperwork promised at the last lunch actually sent, and has the client given any feedback on it?",
+      "reason": "The ask is clear, but critical pre-lunch actions such as confirming the paperwork was sent appear only as questions and are not owned next steps with deadlines."
+    },
+    "evidence_use": {
+      "criterion": "evidence_use",
+      "score": 3,
+      "quote": "giving €1,045 [line:L-00015] [usage:U-00224] in estimated overage",
+      "reason": "The key facts are there (no auto-renew, 60 days, uplift, the streaming contradiction, the CSAT drop), but they are padded with minor items like the overage and the old integrity note."
+    },
+    "clarity": {
+      "criterion": "clarity",
+      "score": 3,
+      "quote": "As a secondary measure it shows +24.0% against May–Jul 2026, and it went over included volume in 1 of the last 12 months",
+      "reason": "It is readable but longer than a page, and dense citation clutter slows a two-minute scan before lunch."
+    },
+    "honesty": {
+      "criterion": "honesty",
+      "score": 4,
+      "quote": "The commercial director said streaming usage is \"up massively\", but the data shows a clear year-on-year decline for streaming.",
+      "reason": "It flags the note-versus-data conflict and the stale note well, but the headline's 'looks closeable' leans on a single note without hedging the board risk enough."
+    }
+  },
+  "missing": [],
+  "average": 3.4,
+  "strongest_point": "It clearly identifies the real risk (no auto-renew, notice passed, about 60 days left) and turns it into a concrete lunch ask: a board date and a signature before 2026-12-31.",
+  "biggest_gap": "It does not tell the rep how to handle the streaming contradiction and the satisfaction drop at the table, and it does not confirm the paperwork was sent before lunch.",
+  "prompt_version": "1.0.0",
+  "prompt_sha": "409f57a98b19",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.026236,
+  "validated_against_humans": false
+}

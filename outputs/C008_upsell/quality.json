@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "trigger_focus": {
+      "criterion": "trigger_focus",
+      "score": 4,
+      "quote": "This week, use the booked follow-up call to advance the widgets proposal and add a larger STREAM allowance to the same offer",
+      "reason": "The headline directly answers what to propose, but it is labelled 'strong upsell' and diluted by peripheral account context sections."
+    },
+    "actionability": {
+      "criterion": "actionability",
+      "score": 3,
+      "quote": "2. Add a larger STREAM allowance as an option alongside widgets, framed as replacing estimated overage with a predictable fee",
+      "reason": "The steps are concrete and reasoned, but step 1 is missing and the list starts at 2, so the core widgets action is absent from the list."
+    },
+    "evidence_use": {
+      "criterion": "evidence_use",
+      "score": 3,
+      "quote": "FAN_INSIGHTS used 75.4% of its allowance and was over it in 0 of the last 12 months",
+      "reason": "The key facts (€85k vs €30k list, 94.1% STREAM, accuracy tickets) are present, but they are padded with per-product headroom figures and a seasonal STATS_ARCHIVE aside."
+    },
+    "clarity": {
+      "criterion": "clarity",
+      "score": 3,
+      "quote": "STATS_ARCHIVE's +19.7% change vs May–Jul 2026 (secondary comparison) is a seasonal swing",
+      "reason": "It is readable and sectioned but runs longer than a page, with dense citations and tangential detail."
+    },
+    "honesty": {
+      "criterion": "honesty",
+      "score": 4,
+      "quote": "a value above the WIDGETS list price of €30,000 a year, so the deal may already include extra scope worth confirming",
+      "reason": "It flags the stale 109-day note, the value mismatch and the softening usage, though the 'strong upsell' and 'strong fit' framing is somewhat overconfident."
+    }
+  },
+  "missing": [],
+  "average": 3.4,
+  "strongest_point": "It ties the rep's widgets interest to the live €85k proposal and pairs it with a well-evidenced STREAM overage conversion.",
+  "biggest_gap": "The numbered next steps are missing step 1, so the main widgets action never appears, and the brief is padded with non-decision figures.",
+  "prompt_version": "1.0.0",
+  "prompt_sha": "409f57a98b19",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.025708,
+  "validated_against_humans": false
+}

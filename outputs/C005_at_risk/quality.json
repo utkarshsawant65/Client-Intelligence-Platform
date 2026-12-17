@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "trigger_focus": {
+      "criterion": "trigger_focus",
+      "score": 5,
+      "quote": "Low risk: the notice deadline passed 31 days ago and the contract auto-renews for the same term unless notice is given",
+      "reason": "The headline directly answers whether the account is at risk, why, and what to do this week."
+    },
+    "actionability": {
+      "criterion": "actionability",
+      "score": 4,
+      "quote": "This week, call the operations manager to confirm that no notice was given before 2026-10-01 and that K-0008 renews at €363,000",
+      "reason": "The steps are concrete and each has a reason, though steps 2 and 3 lack timing, and the €510 overage is a weak lever for an upsell."
+    },
+    "evidence_use": {
+      "criterion": "evidence_use",
+      "score": 4,
+      "quote": "Widgets are close to capacity, at 97.5% of included volume",
+      "reason": "The key facts are well chosen, but there is some padding, such as the seasonal comparison and the CSAT dip based on only 2 tickets."
+    },
+    "clarity": {
+      "criterion": "clarity",
+      "score": 4,
+      "quote": "Secondary comparison: the rise vs May–Jul 2026 (for example +25.7% on the data feed) is a seasonal swing",
+      "reason": "It is scannable with clear sections, but runs a bit over a page and the dense citations slow reading."
+    },
+    "honesty": {
+      "criterion": "honesty",
+      "score": 5,
+      "quote": "the data does not show whether any notice was received",
+      "reason": "It flags the notice uncertainty, the note-versus-ticket discrepancy, the thin CSAT sample and the stale relationship data."
+    }
+  },
+  "missing": [],
+  "average": 4.4,
+  "strongest_point": "The headline gives a clear risk verdict tied to the auto-renewal mechanics and a specific action for this week.",
+  "biggest_gap": "Calling the account low risk sits uneasily with an unconfirmed notice status and a single meeting note from 165 days ago, so the verdict should be more hedged.",
+  "prompt_version": "1.0.0",
+  "prompt_sha": "409f57a98b19",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.02286,
+  "validated_against_humans": false
+}

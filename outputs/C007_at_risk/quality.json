@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "trigger_focus": {
+      "criterion": "trigger_focus",
+      "score": 5,
+      "quote": "Moderate, mostly administrative risk: usage and support look healthy, but Varrow Racing Authority [client:C007] has had no signed contract in force (no) since 2026-09-30",
+      "reason": "The headline directly answers whether the account is at risk, why, and what to do, and it names the real risk driver, the contract gap, up front."
+    },
+    "actionability": {
+      "criterion": "actionability",
+      "score": 4,
+      "quote": "If it was not, issue a written short-term extension on K-0011 terms covering the period since 2026-09-30",
+      "reason": "The steps are concrete, ordered and tied to reasons, but step 2 repeats the CRM string awkwardly instead of saying who to call and what to propose, and step 4 is soft."
+    },
+    "evidence_use": {
+      "criterion": "evidence_use",
+      "score": 3,
+      "quote": "Secondary: Live Data's change vs the previous window was +24.8% [calc:usage_trend#1], which is not seasonally adjusted.",
+      "reason": "The key facts are there (32-day gap, unsigned K-0045, stale close date), but they are padded with secondary usage swings, utilisation figures and the uplift stated twice."
+    },
+    "clarity": {
+      "criterion": "clarity",
+      "score": 3,
+      "quote": "renewal (whole contract), Negotiation, €200,000, expected close 2026-09-30; next step: Legal review of data-rights clause [opp:O-0005]",
+      "reason": "The structure is scannable, but dense citation clutter, duplicated raw CRM strings and the odd \"(no)\" push it past a two-minute read."
+    },
+    "honesty": {
+      "criterion": "honesty",
+      "score": 4,
+      "quote": "but this rests on a single response (1 of 1 closed tickets [ticket:T-0276])",
+      "reason": "It flags the thin CSAT sample and the conflict between the note and the CRM, but labelling the risk 'mostly administrative' downplays an uncontracted €189k account whose interim status is unconfirmed."
+    }
+  },
+  "missing": [],
+  "average": 3.8,
+  "strongest_point": "It correctly spots that the real risk is 32 days of uncontracted service with an unconfirmed interim arrangement, and it turns that into a clear first action.",
+  "biggest_gap": "Citation clutter and repeated raw CRM text bloat the briefing, and the 'mostly administrative' framing understates the exposure of serving the client without a contract.",
+  "prompt_version": "1.0.0",
+  "prompt_sha": "409f57a98b19",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.027956,
+  "validated_against_humans": false
+}

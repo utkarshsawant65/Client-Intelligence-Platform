@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "trigger_focus": {
+      "criterion": "trigger_focus",
+      "score": 4,
+      "quote": "This is a healthy renewal with room to grow, but contract K-0044 does not auto-renew",
+      "reason": "The headline answers the position and the proposal, but it is crammed into one dense, citation-heavy sentence that dilutes the key point."
+    },
+    "actionability": {
+      "criterion": "actionability",
+      "score": 4,
+      "quote": "move the target close to before the notice deadline of 2027-01-30 [contracts:K-0044] and update CRM from 2027-03-15",
+      "reason": "The steps are concrete and each has a reason, but the proposal gives no target figure or uplift for the near-capacity products, so the rep still has to build the number."
+    },
+    "evidence_use": {
+      "criterion": "evidence_use",
+      "score": 3,
+      "quote": "The secondary comparison vs the previous period (May–Jul 2026) is -7.2%",
+      "reason": "The utilisation and timing facts are the right ones, but the briefing is padded with secondary comparisons and ticket-window detail that don't drive the decision."
+    },
+    "clarity": {
+      "criterion": "clarity",
+      "score": 3,
+      "quote": "(91.1% of included volume used in the last 3 months; 90.3% of included volume used in the last 3 months [calc:whitespace#1])",
+      "reason": "Repeated figures and inline citations make it dense and longer than a two-minute scan."
+    },
+    "honesty": {
+      "criterion": "honesty",
+      "score": 4,
+      "quote": "it is based on only 1 of 3 closed tickets",
+      "reason": "It flags the thin CSAT sample, the lack of meeting notes and the zero overage, though calling it a 'healthy renewal' is asserted with no sentiment data behind it."
+    }
+  },
+  "missing": [],
+  "average": 3.6,
+  "strongest_point": "It catches that the CRM close date falls after the notice deadline on a contract that does not auto-renew, and turns that into a clear action.",
+  "biggest_gap": "It never proposes a concrete renewal figure or volume increase, so the rep's core question of what to propose is only partly answered.",
+  "prompt_version": "1.0.0",
+  "prompt_sha": "409f57a98b19",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.025752,
+  "validated_against_humans": false
+}

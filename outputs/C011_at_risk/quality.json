@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "trigger_focus": {
+      "criterion": "trigger_focus",
+      "score": 4,
+      "quote": "Risk is low to moderate, because usage is broadly stable against Aug–Oct 2025 and support volume is flat, but the contract does not auto-renew",
+      "reason": "The headline answers is-it-at-risk, why, and what to do, but the verdict sentence is overloaded and the timing risk is somewhat diluted behind the stable-usage framing."
+    },
+    "actionability": {
+      "criterion": "actionability",
+      "score": 5,
+      "quote": "Confirm with support that the score-correction fix from the data-accuracy ticket is permanent, so you can address it proactively",
+      "reason": "Each step is concrete, scheduled relative to the 2026-12-02 deadline, and tied to a stated reason."
+    },
+    "evidence_use": {
+      "criterion": "evidence_use",
+      "score": 4,
+      "quote": "That close date is after the notice deadline and close to contract end",
+      "reason": "It picks the decisive facts (deadline, non-auto-renewal, the P2 ticket, low utilisation), but pads with secondary metrics like the three-month view and the prior-renewal precedent."
+    },
+    "clarity": {
+      "criterion": "clarity",
+      "score": 3,
+      "quote": "Use is well below included volume on three products: 64.4% for Integrity Monitoring, 62.9% for Historical Stats Archive and 67.9% [calc:usage_trend#1] for Live Streaming.",
+      "reason": "The structure is clear, but dense citation clutter and length push it past a two-minute scan."
+    },
+    "honesty": {
+      "criterion": "honesty",
+      "score": 5,
+      "quote": "This is the director's claim, not usage data",
+      "reason": "It explicitly flags the note-versus-data conflict, the missing CSAT and the close-date inconsistency without overstating any of them."
+    }
+  },
+  "missing": [],
+  "average": 4.2,
+  "strongest_point": "The briefing identifies the real risk, a non-auto-renewing contract whose expected close falls after the notice deadline, and turns it into a dated action.",
+  "biggest_gap": "The briefing is dense and cluttered with inline citations and secondary usage views that slow a pre-call read, and the softer 'low to moderate' verdict undercuts the urgency of the 31-day deadline.",
+  "prompt_version": "1.0.0",
+  "prompt_sha": "409f57a98b19",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.0266,
+  "validated_against_humans": false
+}

@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "trigger_focus": {
+      "criterion": "trigger_focus",
+      "score": 5,
+      "quote": "Saltmarsh Gaming does not look at risk on the data: usage is above the same months last year on every product and support satisfaction is steady",
+      "reason": "The headline directly answers whether the account is at risk, gives the reason, and names the real exposure and the action."
+    },
+    "actionability": {
+      "criterion": "actionability",
+      "score": 4,
+      "quote": "This week, ask the head of product to agree a renewal kick-off date well before the notice deadline of 2027-05-01",
+      "reason": "The steps are concrete, tied to reasons, and doable this week, though the volume-uplift offer has no proposed volumes or price."
+    },
+    "evidence_use": {
+      "criterion": "evidence_use",
+      "score": 4,
+      "quote": "The CRM renewal's expected close of 2027-06-15 [opp:O-0009] falls after the notice deadline of 2027-05-01",
+      "reason": "It picks the decisive facts (timing gap, utilisation, CSAT), but the per-product percentages and ticket-window details add padding."
+    },
+    "clarity": {
+      "criterion": "clarity",
+      "score": 3,
+      "quote": "The CRM proposes €484,000, a +3.0% change on current ARR, which is in line with the +4.2% [contracts:K-0017] change at the last renewal",
+      "reason": "The briefing is well structured but runs over a page, has dense citations and repeats the T-0270 detail, which slows a two-minute read."
+    },
+    "honesty": {
+      "criterion": "honesty",
+      "score": 4,
+      "quote": "Only 1 meeting note exists, dated 2026-02-11 (263 days ago), and it is possibly out of date",
+      "reason": "It flags the stale note and asks what raised the flag, but the headline's 'does not look at risk' leans confident given the relationship data is thin."
+    }
+  },
+  "missing": [],
+  "average": 4.0,
+  "strongest_point": "It immediately reframes the risk as a process gap, with the CRM close falling after the notice deadline, rather than a sentiment problem, and ties a concrete action to it.",
+  "biggest_gap": "It is too long and repetitive for a pre-call read, and its confident 'not at risk' call rests on a single stale note about the relationship.",
+  "prompt_version": "1.0.0",
+  "prompt_sha": "409f57a98b19",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.025392,
+  "validated_against_humans": false
+}

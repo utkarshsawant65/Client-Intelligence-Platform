@@ -1,0 +1,18 @@
+{"run_id": "eval08", "step": "resolve_client", "name": "resolve_client", "status": "ok", "start_ms": 0, "query": "C003", "duration_ms": 1}
+{"run_id": "eval08", "step": "data_quality", "name": "data_quality", "status": "ok", "start_ms": 1, "duration_ms": 9}
+{"run_id": "eval08", "step": "llm", "name": "planner", "status": "ok", "start_ms": 10, "prompt_version": "1.0.0", "prompt_sha": "e67d30cfa8fe", "model": "claude-opus-5-5", "input_tokens": 899, "output_tokens": 195, "cost_usd": 0.007496, "duration_ms": 2585}
+{"run_id": "eval08", "step": "planner", "name": "planner", "status": "ok", "start_ms": 10, "duration_ms": 2585}
+{"run_id": "eval08", "step": "tool", "name": "client_profile", "status": "ok", "start_ms": 2595, "duration_ms": 9}
+{"run_id": "eval08", "step": "tool", "name": "contract_status", "status": "ok", "start_ms": 2596, "duration_ms": 35}
+{"run_id": "eval08", "step": "tool", "name": "usage_trend", "status": "ok", "start_ms": 2597, "duration_ms": 204}
+{"run_id": "eval08", "step": "tool", "name": "opportunities", "status": "ok", "start_ms": 2598, "duration_ms": 28}
+{"run_id": "eval08", "step": "tool", "name": "meeting_notes", "status": "ok", "start_ms": 2599, "duration_ms": 11}
+{"run_id": "eval08", "step": "tool", "name": "support_summary", "status": "ok", "start_ms": 2600, "duration_ms": 56}
+{"run_id": "eval08", "step": "tool", "name": "whitespace", "status": "ok", "start_ms": 2602, "duration_ms": 221}
+{"run_id": "eval08", "step": "llm", "name": "writer", "status": "ok", "start_ms": 2824, "prompt_version": "1.5.0", "prompt_sha": "ca10732a82cd", "model": "claude-opus-5-5", "input_tokens": 11320, "output_tokens": 3618, "cost_usd": 0.11764, "duration_ms": 33190}
+{"run_id": "eval08", "step": "verifier", "name": "L1+L3 first draft", "status": "ok", "start_ms": 36014, "duration_ms": 0}
+{"run_id": "eval08", "step": "llm", "name": "writer_repair", "status": "ok", "start_ms": 36015, "prompt_version": "1.5.0", "prompt_sha": "ca10732a82cd", "model": "claude-opus-5-5", "input_tokens": 13188, "output_tokens": 1973, "cost_usd": 0.092212, "duration_ms": 13829}
+{"run_id": "eval08", "step": "verifier", "name": "L1+L3 after repair", "status": "ok", "start_ms": 49845, "duration_ms": 0}
+{"run_id": "eval08", "step": "verifier", "name": "L2 claim check", "status": "ok", "start_ms": 49845, "duration_ms": 11856}
+{"run_id": "eval08", "step": "llm", "name": "verifier_l2", "status": "ok", "start_ms": 49937, "prompt_version": "1.0.0", "prompt_sha": "00844be73d6a", "claims": 22, "model": "claude-opus-5-5", "input_tokens": 23721, "output_tokens": 1385, "cost_usd": 0.122584, "duration_ms": 11764}
+{"run_id": "eval08", "step": "summary", "duration_ms": 61714, "input_tokens": 49128, "output_tokens": 7171, "cost_usd": 0.339932, "llm_calls": 4, "tool_calls": 7}

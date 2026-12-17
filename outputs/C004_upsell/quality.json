@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "trigger_focus": {
+      "criterion": "trigger_focus",
+      "score": 5,
+      "quote": "This is a cross-sell account, not a volume upsell: usage of the only product held is at 33.1%",
+      "reason": "The headline directly answers the rep's question on volume vs. new products and names the lead product."
+    },
+    "actionability": {
+      "criterion": "actionability",
+      "score": 4,
+      "quote": "This week, ask the client's main contact for a short discovery call positioning Widgets alongside their Live Match Data Feed",
+      "reason": "The steps are concrete and each has a reason, though the 'main contact' is unnamed and steps 1 and 3 pull in somewhat different directions for a two-month-old client."
+    },
+    "evidence_use": {
+      "criterion": "evidence_use",
+      "score": 4,
+      "quote": "held by 2 of 2 Fantasy & Gaming peers",
+      "reason": "It picks the key facts (usage, peer adoption, price, zero notes), but the peer base of 2 is presented as 'all peers' without noting how thin it is, and the closed-won opp details are padding."
+    },
+    "clarity": {
+      "criterion": "clarity",
+      "score": 4,
+      "quote": "The account came from new-business of LIVE_DATA, Closed Won, €48,000, expected close 2026-08-20; next step: Signed [opp:O-0004].",
+      "reason": "It is well structured and scannable, but dense citations and repeated figures make it longer than needed."
+    },
+    "honesty": {
+      "criterion": "honesty",
+      "score": 4,
+      "quote": "Usage history covers only 2 months (latest month Oct 2026 [usage:U-00265] [usage:U-00266]), so no comparison with Aug–Oct 2025 [calc:usage_trend#1] is available",
+      "reason": "It flags the short usage history and missing notes well, but overstates peer evidence by saying 'held by all peers' when n=2."
+    }
+  },
+  "missing": [],
+  "average": 4.2,
+  "strongest_point": "It clearly reframes the account as cross-sell rather than volume upsell and gives a specific first move on Widgets with a reason.",
+  "biggest_gap": "It treats 2-of-2 peer adoption as strong evidence without caveating the tiny sample, and it underplays the tension of pitching add-ons to a two-month-old client at 33% adoption.",
+  "prompt_version": "1.0.0",
+  "prompt_sha": "409f57a98b19",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.025052,
+  "validated_against_humans": false
+}

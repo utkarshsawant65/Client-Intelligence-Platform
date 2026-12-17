@@ -1,0 +1,44 @@
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Office documents and archives (sources are kept as Markdown / extracted data) ---
+*.docx
+*.zip
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Runtime scratch (outputs/ IS committed: sample briefings are part of the repo) ---
+outputs/_scratch/
+*.log
+data/*.db-journal
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
+.claude/settings.local.json
+
+outputs/_eval_run.log
+outputs/_streamlit.log
+dist/
+
+# Personal files: not part of the project
+docs/*.docx
+docs/*_script.*
+docs/private/
+docs/original/

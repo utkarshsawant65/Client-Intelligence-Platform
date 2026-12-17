@@ -1,0 +1,1460 @@
+{
+  "request": {
+    "client": "Quillon Esports",
+    "trigger": "upsell",
+    "rep_context": "",
+    "request_id": "eval11"
+  },
+  "as_of": "2026-11-01",
+  "model": "claude-opus-5-5",
+  "prompts": {
+    "planner": {
+      "version": "1.0.0",
+      "sha": "e67d30cfa8fe"
+    },
+    "writer": {
+      "version": "1.5.0",
+      "sha": "ca10732a82cd"
+    },
+    "verifier_l2": {
+      "version": "1.0.0",
+      "sha": "00844be73d6a"
+    }
+  },
+  "resolution": {
+    "query": "Quillon Esports",
+    "status": "resolved",
+    "client_id": "C004",
+    "client_name": "Quillon Esports",
+    "confidence": 1.0,
+    "candidates": [
+      {
+        "client_id": "C004",
+        "client_name": "Quillon Esports",
+        "score": 100.0
+      },
+      {
+        "client_id": "C005",
+        "client_name": "Marrowfield Sports Network",
+        "score": 54.0
+      },
+      {
+        "client_id": "C020",
+        "client_name": "Lumen Arc Sport",
+        "score": 53.333333333333336
+      }
+    ]
+  },
+  "plan": {
+    "trigger": "upsell",
+    "label": "Upsell",
+    "ask": "Where can we grow this account (more volume or new products)?",
+    "analyses": [
+      "client_profile",
+      "usage_trend",
+      "whitespace",
+      "opportunities",
+      "contract_status",
+      "meeting_notes",
+      "support_summary"
+    ],
+    "added": [
+      {
+        "name": "support_summary",
+        "reason": "An upsell pitch can be undermined by open or rising support issues, so the rep needs to know whether service friction exists before proposing more volume or new products."
+      }
+    ],
+    "rejected": [],
+    "emphasis": [
+      "Lead with the strongest growth evidence: products near or over included volume, segment peers' adoption, linked products, stated interest.",
+      "Do not re-pitch a recently lost product without saying it was lost and why.",
+      "Mention support problems only if they would undermine the pitch.",
+      "Lead with the strongest growth evidence: products near or over included volume, segment peers' adoption, linked products, and interest the client has stated.",
+      "Do not re-pitch a recently lost product without saying it was lost and why.",
+      "Mention support problems only if they would undermine the pitch."
+    ],
+    "sections": [
+      "Headline",
+      "Growth opportunities",
+      "Usage and headroom",
+      "Account context",
+      "Risks to the pitch",
+      "Recommended next steps",
+      "Questions for the rep"
+    ]
+  },
+  "data_quality": {
+    "tool": "data_quality",
+    "call_id": "data_quality#1",
+    "client_id": "C004",
+    "facts": [],
+    "issues": [
+      {
+        "kind": "short_history",
+        "severity": "medium",
+        "dimension": "completeness",
+        "message": "LIVE_DATA: only 2 month(s) of usage (2026-09 to 2026-10); too short for a trend.",
+        "table": "usage_monthly",
+        "source_ids": [
+          "usage:U-00265",
+          "usage:U-00266"
+        ],
+        "client_id": "C004",
+        "sections": [
+          "usage"
+        ]
+      }
+    ],
+    "source_ids": [
+      "usage:U-00265",
+      "usage:U-00266"
+    ],
+    "data": {
+      "confidence": {
+        "profile": "high",
+        "contract": "high",
+        "usage": "low",
+        "support": "high",
+        "whitespace": "high",
+        "opportunities": "high",
+        "relationship": "high"
+      }
+    },
+    "none_found": false,
+    "note": ""
+  },
+  "tool_results": [
+    {
+      "tool": "client_profile",
+      "call_id": "client_profile#1",
+      "client_id": "C004",
+      "facts": [
+        {
+          "key": "client_name",
+          "label": "Client name",
+          "value": "Quillon Esports",
+          "unit": "",
+          "display": "Quillon Esports",
+          "source_ids": [
+            "client:C004"
+          ],
+          "fact_id": "F1",
+          "tool_call_id": "client_profile#1"
+        },
+        {
+          "key": "segment",
+          "label": "Segment",
+          "value": "Fantasy & Gaming",
+          "unit": "",
+          "display": "Fantasy & Gaming",
+          "source_ids": [
+            "client:C004"
+          ],
+          "fact_id": "F2",
+          "tool_call_id": "client_profile#1"
+        },
+        {
+          "key": "country",
+          "label": "Country",
+          "value": "ES",
+          "unit": "",
+          "display": "ES",
+          "source_ids": [
+            "client:C004"
+          ],
+          "fact_id": "F3",
+          "tool_call_id": "client_profile#1"
+        },
+        {
+          "key": "account_owner",
+          "label": "Account owner",
+          "value": "Elif Aydin",
+          "unit": "",
+          "display": "Elif Aydin",
+          "source_ids": [
+            "client:C004"
+          ],
+          "fact_id": "F4",
+          "tool_call_id": "client_profile#1"
+        },
+        {
+          "key": "tier",
+          "label": "Tier",
+          "value": "Growth",
+          "unit": "",
+          "display": "Growth",
+          "source_ids": [
+            "client:C004"
+          ],
+          "fact_id": "F5",
+          "tool_call_id": "client_profile#1"
+        },
+        {
+          "key": "customer_since",
+          "label": "Customer since",
+          "value": "2026-09-01",
+          "unit": "",
+          "display": "2026-09-01",
+          "source_ids": [
+            "client:C004"
+          ],
+          "fact_id": "F6",
+          "tool_call_id": "client_profile#1"
+        },
+        {
+          "key": "tenure_years",
+          "label": "Years as a customer",
+          "value": 0,
+          "unit": "years",
+          "display": "0 years",
+          "source_ids": [
+            "client:C004"
+          ],
+          "fact_id": "F7",
+          "tool_call_id": "client_profile#1"
+        }
+      ],
+      "issues": [],
+      "source_ids": [
+        "client:C004"
+      ],
+      "data": {},
+      "none_found": false,
+      "note": ""
+    },
+    {
+      "tool": "usage_trend",
+      "call_id": "usage_trend#1",
+      "client_id": "C004",
+      "facts": [
+        {
+          "key": "recent_window",
+          "label": "Last 3 complete months",
+          "value": "Aug–Oct 2026",
+          "unit": "",
+          "display": "Aug–Oct 2026",
+          "source_ids": [],
+          "fact_id": "F8",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "year_ago_window",
+          "label": "Same 3 months one year earlier",
+          "value": "Aug–Oct 2025",
+          "unit": "",
+          "display": "Aug–Oct 2025",
+          "source_ids": [],
+          "fact_id": "F9",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "previous_window",
+          "label": "The 3 months before the recent window",
+          "value": "May–Jul 2026",
+          "unit": "",
+          "display": "May–Jul 2026",
+          "source_ids": [],
+          "fact_id": "F10",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "LIVE_DATA.months_of_history",
+          "label": "LIVE_DATA: months of usage data",
+          "value": 2,
+          "unit": "",
+          "display": "2 months",
+          "source_ids": [
+            "usage:U-00265",
+            "usage:U-00266"
+          ],
+          "fact_id": "F11",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "LIVE_DATA.latest_month",
+          "label": "LIVE_DATA: latest month with data",
+          "value": "2026-10",
+          "unit": "",
+          "display": "Oct 2026",
+          "source_ids": [
+            "usage:U-00265",
+            "usage:U-00266"
+          ],
+          "fact_id": "F12",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "LIVE_DATA.utilisation_recent_pct",
+          "label": "LIVE_DATA: used / included volume, last 3 complete months",
+          "value": 33.1,
+          "unit": "%",
+          "display": "33.1%",
+          "source_ids": [
+            "usage:U-00265",
+            "usage:U-00266"
+          ],
+          "fact_id": "F13",
+          "tool_call_id": "usage_trend#1"
+        },
+        {
+          "key": "LIVE_DATA.months_over_included_12m",
+          "label": "LIVE_DATA: months above included volume (last 12 months)",
+          "value": 0,
+          "unit": "months",
+          "display": "0 of the last 2 months",
+          "source_ids": [
+            "usage:U-00265",
+            "usage:U-00266"
+          ],
+          "fact_id": "F14",
+          "tool_call_id": "usage_trend#1"
+        }
+      ],
+      "issues": [],
+      "source_ids": [
+        "usage:U-00265",
+        "usage:U-00266"
+      ],
+      "data": {
+        "windows": {
+          "recent": [
+            "2026-08",
+            "2026-09",
+            "2026-10"
+          ],
+          "year_ago": [
+            "2025-08",
+            "2025-09",
+            "2025-10"
+          ],
+          "previous": [
+            "2026-05",
+            "2026-06",
+            "2026-07"
+          ],
+          "last_12": [
+            "2025-11",
+            "2025-12",
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10"
+          ]
+        },
+        "products": {
+          "LIVE_DATA": {
+            "unit": "API calls (thousands)",
+            "unavailable": {
+              "recent_3m_units": "no data for 2026-08",
+              "trend": "short history (2 months); no trend reported"
+            },
+            "series": {
+              "2026-09": {
+                "units_used": 523.0,
+                "included_units": 2000.0,
+                "usage_id": "U-00265"
+              },
+              "2026-10": {
+                "units_used": 800.0,
+                "included_units": 2000.0,
+                "usage_id": "U-00266"
+              }
+            }
+          }
+        }
+      },
+      "none_found": false,
+      "note": ""
+    },
+    {
+      "tool": "whitespace",
+      "call_id": "whitespace#1",
+      "client_id": "C004",
+      "facts": [
+        {
+          "key": "held_products",
+          "label": "Products the client holds",
+          "value": [
+            "LIVE_DATA"
+          ],
+          "unit": "",
+          "display": "LIVE_DATA",
+          "source_ids": [
+            "contracts:K-0006",
+            "line:L-00019"
+          ],
+          "fact_id": "F15",
+          "tool_call_id": "whitespace#1"
+        },
+        {
+          "key": "candidate_count",
+          "label": "Products not held that fit the segment",
+          "value": 2,
+          "unit": "",
+          "display": "2",
+          "source_ids": [
+            "client:C004"
+          ],
+          "fact_id": "F16",
+          "tool_call_id": "whitespace#1"
+        },
+        {
+          "key": "WIDGETS.fit",
+          "label": "WIDGETS: why it fits",
+          "value": "sold to Fantasy & Gaming",
+          "unit": "",
+          "display": "typically sold to the Fantasy & Gaming segment",
+          "source_ids": [
+            "client:C004",
+            "product:WIDGETS"
+          ],
+          "fact_id": "F17",
+          "tool_call_id": "whitespace#1"
+        },
+        {
+          "key": "WIDGETS.peer_adoption",
+          "label": "WIDGETS: segment peers holding it",
+          "value": 2,
+          "unit": "",
+          "display": "2 of 2 Fantasy & Gaming peers",
+          "source_ids": [
+            "contracts:K-0010",
+            "contracts:K-0033",
+            "product:WIDGETS"
+          ],
+          "fact_id": "F18",
+          "tool_call_id": "whitespace#1"
+        },
+        {
+          "key": "WIDGETS.list_price_from_eur",
+          "label": "WIDGETS: list price from (per year)",
+          "value": 30000,
+          "unit": "EUR",
+          "display": "€30,000",
+          "source_ids": [
+            "product:WIDGETS"
+          ],
+          "fact_id": "F19",
+          "tool_call_id": "whitespace#1"
+        },
+        {
+          "key": "WIDGETS.related_to_held",
+          "label": "WIDGETS: linked to products held",
+          "value": [
+            "LIVE_DATA"
+          ],
+          "unit": "",
+          "display": "often bought with Live Match Data Feed",
+          "source_ids": [
+            "contracts:K-0006",
+            "product:LIVE_DATA",
+            "product:WIDGETS"
+          ],
+          "fact_id": "F20",
+          "tool_call_id": "whitespace#1"
+        },
+        {
+          "key": "WIDGETS.fit_score",
+          "label": "WIDGETS: rule-based fit score (segment fit; most segment peers hold it; often bought with a held product)",
+          "value": 7,
+          "unit": "",
+          "display": "moderate fit",
+          "source_ids": [
+            "client:C004",
+            "contracts:K-0006",
+            "contracts:K-0010",
+            "contracts:K-0033",
+            "product:LIVE_DATA",
+            "product:WIDGETS"
+          ],
+          "fact_id": "F21",
+          "tool_call_id": "whitespace#1"
+        },
+        {
+          "key": "STATS_ARCHIVE.fit",
+          "label": "STATS_ARCHIVE: why it fits",
+          "value": "sold to Fantasy & Gaming",
+          "unit": "",
+          "display": "typically sold to the Fantasy & Gaming segment",
+          "source_ids": [
+            "client:C004",
+            "product:STATS_ARCHIVE"
+          ],
+          "fact_id": "F22",
+          "tool_call_id": "whitespace#1"
+        },
+        {
+          "key": "STATS_ARCHIVE.peer_adoption",
+          "label": "STATS_ARCHIVE: segment peers holding it",
+          "value": 2,
+          "unit": "",
+          "display": "2 of 2 Fantasy & Gaming peers",
+          "source_ids": [
+            "contracts:K-0010",
+            "contracts:K-0033",
+            "product:STATS_ARCHIVE"
+          ],
+          "fact_id": "F23",
+          "tool_call_id": "whitespace#1"
+        },
+        {
+          "key": "STATS_ARCHIVE.list_price_from_eur",
+          "label": "STATS_ARCHIVE: list price from (per year)",
+          "value": 20000,
+          "unit": "EUR",
+          "display": "€20,000",
+          "source_ids": [
+            "product:STATS_ARCHIVE"
+          ],
+          "fact_id": "F24",
+          "tool_call_id": "whitespace#1"
+        },
+        {
+          "key": "STATS_ARCHIVE.fit_score",
+          "label": "STATS_ARCHIVE: rule-based fit score (segment fit; most segment peers hold it)",
+          "value": 5,
+          "unit": "",
+          "display": "moderate fit",
+          "source_ids": [
+            "client:C004",
+            "contracts:K-0010",
+            "contracts:K-0033",
+            "product:STATS_ARCHIVE"
+          ],
+          "fact_id": "F25",
+          "tool_call_id": "whitespace#1"
+        }
+      ],
+      "issues": [],
+      "source_ids": [
+        "client:C004",
+        "contracts:K-0006",
+        "contracts:K-0010",
+        "contracts:K-0033",
+        "line:L-00019",
+        "product:LIVE_DATA",
+        "product:STATS_ARCHIVE",
+        "product:WIDGETS"
+      ],
+      "data": {
+        "segment": "Fantasy & Gaming",
+        "candidates": [
+          "WIDGETS",
+          "STATS_ARCHIVE"
+        ],
+        "excluded": {
+          "FAN_INSIGHTS": "not typically sold to the Fantasy & Gaming segment",
+          "INTEGRITY": "not typically sold to the Fantasy & Gaming segment",
+          "ODDS_LIVE": "not typically sold to the Fantasy & Gaming segment",
+          "ODDS_PRE": "not typically sold to the Fantasy & Gaming segment",
+          "STREAM": "not typically sold to the Fantasy & Gaming segment"
+        },
+        "fit": {
+          "STATS_ARCHIVE": {
+            "points": 5,
+            "tier": "moderate",
+            "signals": [
+              "segment fit",
+              "most segment peers hold it"
+            ]
+          },
+          "WIDGETS": {
+            "points": 7,
+            "tier": "moderate",
+            "signals": [
+              "segment fit",
+              "most segment peers hold it",
+              "often bought with a held product"
+            ]
+          }
+        },
+        "volume_upsell": [],
+        "scoring": {
+          "segment fit": 3,
+          "most segment peers hold it": 2,
+          "some segment peers hold it": 1,
+          "often bought with a held product": 2,
+          "open CRM opportunity": 3,
+          "client raised tickets about it": 3,
+          "lost in the last 12 months": -2
+        }
+      },
+      "none_found": false,
+      "note": ""
+    },
+    {
+      "tool": "opportunities",
+      "call_id": "opportunities#1",
+      "client_id": "C004",
+      "facts": [
+        {
+          "key": "open_opportunity_count",
+          "label": "Open CRM opportunities",
+          "value": 0,
+          "unit": "",
+          "display": "0",
+          "source_ids": [],
+          "fact_id": "F26",
+          "tool_call_id": "opportunities#1"
+        },
+        {
+          "key": "open_growth_pipeline_eur",
+          "label": "Expected annual value of open upsell/cross-sell/new business",
+          "value": 0,
+          "unit": "EUR",
+          "display": "€0",
+          "source_ids": [],
+          "fact_id": "F27",
+          "tool_call_id": "opportunities#1"
+        },
+        {
+          "key": "O-0004.summary",
+          "label": "CRM opportunity O-0004",
+          "value": "Closed Won",
+          "unit": "",
+          "display": "new-business of LIVE_DATA, Closed Won, €48,000, expected close 2026-08-20; next step: Signed",
+          "source_ids": [
+            "opp:O-0004"
+          ],
+          "fact_id": "F28",
+          "tool_call_id": "opportunities#1"
+        }
+      ],
+      "issues": [],
+      "source_ids": [
+        "opp:O-0004"
+      ],
+      "data": {
+        "open": [],
+        "recently_closed": [
+          "O-0004"
+        ]
+      },
+      "none_found": false,
+      "note": ""
+    },
+    {
+      "tool": "contract_status",
+      "call_id": "contract_status#1",
+      "client_id": "C004",
+      "facts": [
+        {
+          "key": "contract_in_force",
+          "label": "Is a signed contract in force today?",
+          "value": true,
+          "unit": "",
+          "display": "yes",
+          "source_ids": [
+            "contracts:K-0006"
+          ],
+          "fact_id": "F29",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "contract_id",
+          "label": "Contract in force",
+          "value": "K-0006",
+          "unit": "",
+          "display": "K-0006",
+          "source_ids": [
+            "contracts:K-0006"
+          ],
+          "fact_id": "F30",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "arr_eur",
+          "label": "Current ARR",
+          "value": 48000,
+          "unit": "EUR",
+          "display": "€48,000",
+          "source_ids": [
+            "contracts:K-0006"
+          ],
+          "fact_id": "F31",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "start_date",
+          "label": "Contract start",
+          "value": "2026-09-01",
+          "unit": "",
+          "display": "2026-09-01",
+          "source_ids": [
+            "contracts:K-0006"
+          ],
+          "fact_id": "F32",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "end_date",
+          "label": "Contract end",
+          "value": "2027-08-31",
+          "unit": "",
+          "display": "2027-08-31",
+          "source_ids": [
+            "contracts:K-0006"
+          ],
+          "fact_id": "F33",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "days_to_end",
+          "label": "Days until contract end",
+          "value": 303,
+          "unit": "days",
+          "display": "in 303 days",
+          "source_ids": [
+            "contracts:K-0006"
+          ],
+          "fact_id": "F34",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "notice_period_days",
+          "label": "Notice period",
+          "value": 30,
+          "unit": "days",
+          "display": "30 days",
+          "source_ids": [
+            "contracts:K-0006"
+          ],
+          "fact_id": "F35",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "notice_deadline",
+          "label": "Notice deadline (end minus notice period)",
+          "value": "2027-08-01",
+          "unit": "",
+          "display": "2027-08-01",
+          "source_ids": [
+            "contracts:K-0006"
+          ],
+          "fact_id": "F36",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "days_to_notice_deadline",
+          "label": "Days until notice deadline (negative = passed)",
+          "value": 273,
+          "unit": "days",
+          "display": "in 273 days",
+          "source_ids": [
+            "contracts:K-0006"
+          ],
+          "fact_id": "F37",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "auto_renew",
+          "label": "Auto-renews?",
+          "value": true,
+          "unit": "",
+          "display": "auto-renews for the same term unless notice is given",
+          "source_ids": [
+            "contracts:K-0006"
+          ],
+          "fact_id": "F38",
+          "tool_call_id": "contract_status#1"
+        },
+        {
+          "key": "products",
+          "label": "Products on the contract",
+          "value": [
+            "LIVE_DATA"
+          ],
+          "unit": "",
+          "display": "Live Match Data Feed (LIVE_DATA)",
+          "source_ids": [
+            "contracts:K-0006",
+            "line:L-00019"
+          ],
+          "fact_id": "F39",
+          "tool_call_id": "contract_status#1"
+        }
+      ],
+      "issues": [],
+      "source_ids": [
+        "contracts:K-0006",
+        "line:L-00019"
+      ],
+      "data": {},
+      "none_found": false,
+      "note": ""
+    },
+    {
+      "tool": "meeting_notes",
+      "call_id": "meeting_notes#1",
+      "client_id": "C004",
+      "facts": [
+        {
+          "key": "note_count",
+          "label": "Meeting notes found",
+          "value": 0,
+          "unit": "",
+          "display": "0",
+          "source_ids": [],
+          "fact_id": "F40",
+          "tool_call_id": "meeting_notes#1"
+        }
+      ],
+      "issues": [],
+      "source_ids": [],
+      "data": {},
+      "none_found": true,
+      "note": "No meeting notes found for this client."
+    },
+    {
+      "tool": "support_summary",
+      "call_id": "support_summary#1",
+      "client_id": "C004",
+      "facts": [
+        {
+          "key": "window",
+          "label": "Support window",
+          "value": "2026-05-05 to 2026-10-31",
+          "unit": "",
+          "display": "2026-05-05 to 2026-10-31",
+          "source_ids": [],
+          "fact_id": "F41",
+          "tool_call_id": "support_summary#1"
+        },
+        {
+          "key": "tickets_in_window",
+          "label": "Tickets opened in the window",
+          "value": 0,
+          "unit": "tickets",
+          "display": "0",
+          "source_ids": [],
+          "fact_id": "F42",
+          "tool_call_id": "support_summary#1"
+        },
+        {
+          "key": "tickets_prev_window",
+          "label": "Tickets opened in the previous window",
+          "value": 0,
+          "unit": "tickets",
+          "display": "0",
+          "source_ids": [],
+          "fact_id": "F43",
+          "tool_call_id": "support_summary#1"
+        },
+        {
+          "key": "open_tickets",
+          "label": "Tickets currently open",
+          "value": 0,
+          "unit": "tickets",
+          "display": "0",
+          "source_ids": [],
+          "fact_id": "F44",
+          "tool_call_id": "support_summary#1"
+        },
+        {
+          "key": "csat_answered",
+          "label": "Closed tickets in window with a CSAT answer",
+          "value": 0,
+          "unit": "",
+          "display": "0 of 0 closed tickets",
+          "source_ids": [],
+          "fact_id": "F45",
+          "tool_call_id": "support_summary#1"
+        }
+      ],
+      "issues": [],
+      "source_ids": [],
+      "data": {
+        "window_days": 180,
+        "tickets_in_window": []
+      },
+      "none_found": true,
+      "note": "No support tickets found for this client."
+    }
+  ],
+  "facts": [
+    {
+      "key": "client_name",
+      "label": "Client name",
+      "value": "Quillon Esports",
+      "unit": "",
+      "display": "Quillon Esports",
+      "source_ids": [
+        "client:C004"
+      ],
+      "fact_id": "F1",
+      "tool_call_id": "client_profile#1"
+    },
+    {
+      "key": "segment",
+      "label": "Segment",
+      "value": "Fantasy & Gaming",
+      "unit": "",
+      "display": "Fantasy & Gaming",
+      "source_ids": [
+        "client:C004"
+      ],
+      "fact_id": "F2",
+      "tool_call_id": "client_profile#1"
+    },
+    {
+      "key": "country",
+      "label": "Country",
+      "value": "ES",
+      "unit": "",
+      "display": "ES",
+      "source_ids": [
+        "client:C004"
+      ],
+      "fact_id": "F3",
+      "tool_call_id": "client_profile#1"
+    },
+    {
+      "key": "account_owner",
+      "label": "Account owner",
+      "value": "Elif Aydin",
+      "unit": "",
+      "display": "Elif Aydin",
+      "source_ids": [
+        "client:C004"
+      ],
+      "fact_id": "F4",
+      "tool_call_id": "client_profile#1"
+    },
+    {
+      "key": "tier",
+      "label": "Tier",
+      "value": "Growth",
+      "unit": "",
+      "display": "Growth",
+      "source_ids": [
+        "client:C004"
+      ],
+      "fact_id": "F5",
+      "tool_call_id": "client_profile#1"
+    },
+    {
+      "key": "customer_since",
+      "label": "Customer since",
+      "value": "2026-09-01",
+      "unit": "",
+      "display": "2026-09-01",
+      "source_ids": [
+        "client:C004"
+      ],
+      "fact_id": "F6",
+      "tool_call_id": "client_profile#1"
+    },
+    {
+      "key": "tenure_years",
+      "label": "Years as a customer",
+      "value": 0,
+      "unit": "years",
+      "display": "0 years",
+      "source_ids": [
+        "client:C004"
+      ],
+      "fact_id": "F7",
+      "tool_call_id": "client_profile#1"
+    },
+    {
+      "key": "recent_window",
+      "label": "Last 3 complete months",
+      "value": "Aug–Oct 2026",
+      "unit": "",
+      "display": "Aug–Oct 2026",
+      "source_ids": [],
+      "fact_id": "F8",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "year_ago_window",
+      "label": "Same 3 months one year earlier",
+      "value": "Aug–Oct 2025",
+      "unit": "",
+      "display": "Aug–Oct 2025",
+      "source_ids": [],
+      "fact_id": "F9",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "previous_window",
+      "label": "The 3 months before the recent window",
+      "value": "May–Jul 2026",
+      "unit": "",
+      "display": "May–Jul 2026",
+      "source_ids": [],
+      "fact_id": "F10",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "LIVE_DATA.months_of_history",
+      "label": "LIVE_DATA: months of usage data",
+      "value": 2,
+      "unit": "",
+      "display": "2 months",
+      "source_ids": [
+        "usage:U-00265",
+        "usage:U-00266"
+      ],
+      "fact_id": "F11",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "LIVE_DATA.latest_month",
+      "label": "LIVE_DATA: latest month with data",
+      "value": "2026-10",
+      "unit": "",
+      "display": "Oct 2026",
+      "source_ids": [
+        "usage:U-00265",
+        "usage:U-00266"
+      ],
+      "fact_id": "F12",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "LIVE_DATA.utilisation_recent_pct",
+      "label": "LIVE_DATA: used / included volume, last 3 complete months",
+      "value": 33.1,
+      "unit": "%",
+      "display": "33.1%",
+      "source_ids": [
+        "usage:U-00265",
+        "usage:U-00266"
+      ],
+      "fact_id": "F13",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "LIVE_DATA.months_over_included_12m",
+      "label": "LIVE_DATA: months above included volume (last 12 months)",
+      "value": 0,
+      "unit": "months",
+      "display": "0 of the last 2 months",
+      "source_ids": [
+        "usage:U-00265",
+        "usage:U-00266"
+      ],
+      "fact_id": "F14",
+      "tool_call_id": "usage_trend#1"
+    },
+    {
+      "key": "held_products",
+      "label": "Products the client holds",
+      "value": [
+        "LIVE_DATA"
+      ],
+      "unit": "",
+      "display": "LIVE_DATA",
+      "source_ids": [
+        "contracts:K-0006",
+        "line:L-00019"
+      ],
+      "fact_id": "F15",
+      "tool_call_id": "whitespace#1"
+    },
+    {
+      "key": "candidate_count",
+      "label": "Products not held that fit the segment",
+      "value": 2,
+      "unit": "",
+      "display": "2",
+      "source_ids": [
+        "client:C004"
+      ],
+      "fact_id": "F16",
+      "tool_call_id": "whitespace#1"
+    },
+    {
+      "key": "WIDGETS.fit",
+      "label": "WIDGETS: why it fits",
+      "value": "sold to Fantasy & Gaming",
+      "unit": "",
+      "display": "typically sold to the Fantasy & Gaming segment",
+      "source_ids": [
+        "client:C004",
+        "product:WIDGETS"
+      ],
+      "fact_id": "F17",
+      "tool_call_id": "whitespace#1"
+    },
+    {
+      "key": "WIDGETS.peer_adoption",
+      "label": "WIDGETS: segment peers holding it",
+      "value": 2,
+      "unit": "",
+      "display": "2 of 2 Fantasy & Gaming peers",
+      "source_ids": [
+        "contracts:K-0010",
+        "contracts:K-0033",
+        "product:WIDGETS"
+      ],
+      "fact_id": "F18",
+      "tool_call_id": "whitespace#1"
+    },
+    {
+      "key": "WIDGETS.list_price_from_eur",
+      "label": "WIDGETS: list price from (per year)",
+      "value": 30000,
+      "unit": "EUR",
+      "display": "€30,000",
+      "source_ids": [
+        "product:WIDGETS"
+      ],
+      "fact_id": "F19",
+      "tool_call_id": "whitespace#1"
+    },
+    {
+      "key": "WIDGETS.related_to_held",
+      "label": "WIDGETS: linked to products held",
+      "value": [
+        "LIVE_DATA"
+      ],
+      "unit": "",
+      "display": "often bought with Live Match Data Feed",
+      "source_ids": [
+        "contracts:K-0006",
+        "product:LIVE_DATA",
+        "product:WIDGETS"
+      ],
+      "fact_id": "F20",
+      "tool_call_id": "whitespace#1"
+    },
+    {
+      "key": "WIDGETS.fit_score",
+      "label": "WIDGETS: rule-based fit score (segment fit; most segment peers hold it; often bought with a held product)",
+      "value": 7,
+      "unit": "",
+      "display": "moderate fit",
+      "source_ids": [
+        "client:C004",
+        "contracts:K-0006",
+        "contracts:K-0010",
+        "contracts:K-0033",
+        "product:LIVE_DATA",
+        "product:WIDGETS"
+      ],
+      "fact_id": "F21",
+      "tool_call_id": "whitespace#1"
+    },
+    {
+      "key": "STATS_ARCHIVE.fit",
+      "label": "STATS_ARCHIVE: why it fits",
+      "value": "sold to Fantasy & Gaming",
+      "unit": "",
+      "display": "typically sold to the Fantasy & Gaming segment",
+      "source_ids": [
+        "client:C004",
+        "product:STATS_ARCHIVE"
+      ],
+      "fact_id": "F22",
+      "tool_call_id": "whitespace#1"
+    },
+    {
+      "key": "STATS_ARCHIVE.peer_adoption",
+      "label": "STATS_ARCHIVE: segment peers holding it",
+      "value": 2,
+      "unit": "",
+      "display": "2 of 2 Fantasy & Gaming peers",
+      "source_ids": [
+        "contracts:K-0010",
+        "contracts:K-0033",
+        "product:STATS_ARCHIVE"
+      ],
+      "fact_id": "F23",
+      "tool_call_id": "whitespace#1"
+    },
+    {
+      "key": "STATS_ARCHIVE.list_price_from_eur",
+      "label": "STATS_ARCHIVE: list price from (per year)",
+      "value": 20000,
+      "unit": "EUR",
+      "display": "€20,000",
+      "source_ids": [
+        "product:STATS_ARCHIVE"
+      ],
+      "fact_id": "F24",
+      "tool_call_id": "whitespace#1"
+    },
+    {
+      "key": "STATS_ARCHIVE.fit_score",
+      "label": "STATS_ARCHIVE: rule-based fit score (segment fit; most segment peers hold it)",
+      "value": 5,
+      "unit": "",
+      "display": "moderate fit",
+      "source_ids": [
+        "client:C004",
+        "contracts:K-0010",
+        "contracts:K-0033",
+        "product:STATS_ARCHIVE"
+      ],
+      "fact_id": "F25",
+      "tool_call_id": "whitespace#1"
+    },
+    {
+      "key": "open_opportunity_count",
+      "label": "Open CRM opportunities",
+      "value": 0,
+      "unit": "",
+      "display": "0",
+      "source_ids": [],
+      "fact_id": "F26",
+      "tool_call_id": "opportunities#1"
+    },
+    {
+      "key": "open_growth_pipeline_eur",
+      "label": "Expected annual value of open upsell/cross-sell/new business",
+      "value": 0,
+      "unit": "EUR",
+      "display": "€0",
+      "source_ids": [],
+      "fact_id": "F27",
+      "tool_call_id": "opportunities#1"
+    },
+    {
+      "key": "O-0004.summary",
+      "label": "CRM opportunity O-0004",
+      "value": "Closed Won",
+      "unit": "",
+      "display": "new-business of LIVE_DATA, Closed Won, €48,000, expected close 2026-08-20; next step: Signed",
+      "source_ids": [
+        "opp:O-0004"
+      ],
+      "fact_id": "F28",
+      "tool_call_id": "opportunities#1"
+    },
+    {
+      "key": "contract_in_force",
+      "label": "Is a signed contract in force today?",
+      "value": true,
+      "unit": "",
+      "display": "yes",
+      "source_ids": [
+        "contracts:K-0006"
+      ],
+      "fact_id": "F29",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "contract_id",
+      "label": "Contract in force",
+      "value": "K-0006",
+      "unit": "",
+      "display": "K-0006",
+      "source_ids": [
+        "contracts:K-0006"
+      ],
+      "fact_id": "F30",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "arr_eur",
+      "label": "Current ARR",
+      "value": 48000,
+      "unit": "EUR",
+      "display": "€48,000",
+      "source_ids": [
+        "contracts:K-0006"
+      ],
+      "fact_id": "F31",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "start_date",
+      "label": "Contract start",
+      "value": "2026-09-01",
+      "unit": "",
+      "display": "2026-09-01",
+      "source_ids": [
+        "contracts:K-0006"
+      ],
+      "fact_id": "F32",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "end_date",
+      "label": "Contract end",
+      "value": "2027-08-31",
+      "unit": "",
+      "display": "2027-08-31",
+      "source_ids": [
+        "contracts:K-0006"
+      ],
+      "fact_id": "F33",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "days_to_end",
+      "label": "Days until contract end",
+      "value": 303,
+      "unit": "days",
+      "display": "in 303 days",
+      "source_ids": [
+        "contracts:K-0006"
+      ],
+      "fact_id": "F34",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "notice_period_days",
+      "label": "Notice period",
+      "value": 30,
+      "unit": "days",
+      "display": "30 days",
+      "source_ids": [
+        "contracts:K-0006"
+      ],
+      "fact_id": "F35",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "notice_deadline",
+      "label": "Notice deadline (end minus notice period)",
+      "value": "2027-08-01",
+      "unit": "",
+      "display": "2027-08-01",
+      "source_ids": [
+        "contracts:K-0006"
+      ],
+      "fact_id": "F36",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "days_to_notice_deadline",
+      "label": "Days until notice deadline (negative = passed)",
+      "value": 273,
+      "unit": "days",
+      "display": "in 273 days",
+      "source_ids": [
+        "contracts:K-0006"
+      ],
+      "fact_id": "F37",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "auto_renew",
+      "label": "Auto-renews?",
+      "value": true,
+      "unit": "",
+      "display": "auto-renews for the same term unless notice is given",
+      "source_ids": [
+        "contracts:K-0006"
+      ],
+      "fact_id": "F38",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "products",
+      "label": "Products on the contract",
+      "value": [
+        "LIVE_DATA"
+      ],
+      "unit": "",
+      "display": "Live Match Data Feed (LIVE_DATA)",
+      "source_ids": [
+        "contracts:K-0006",
+        "line:L-00019"
+      ],
+      "fact_id": "F39",
+      "tool_call_id": "contract_status#1"
+    },
+    {
+      "key": "note_count",
+      "label": "Meeting notes found",
+      "value": 0,
+      "unit": "",
+      "display": "0",
+      "source_ids": [],
+      "fact_id": "F40",
+      "tool_call_id": "meeting_notes#1"
+    },
+    {
+      "key": "window",
+      "label": "Support window",
+      "value": "2026-05-05 to 2026-10-31",
+      "unit": "",
+      "display": "2026-05-05 to 2026-10-31",
+      "source_ids": [],
+      "fact_id": "F41",
+      "tool_call_id": "support_summary#1"
+    },
+    {
+      "key": "tickets_in_window",
+      "label": "Tickets opened in the window",
+      "value": 0,
+      "unit": "tickets",
+      "display": "0",
+      "source_ids": [],
+      "fact_id": "F42",
+      "tool_call_id": "support_summary#1"
+    },
+    {
+      "key": "tickets_prev_window",
+      "label": "Tickets opened in the previous window",
+      "value": 0,
+      "unit": "tickets",
+      "display": "0",
+      "source_ids": [],
+      "fact_id": "F43",
+      "tool_call_id": "support_summary#1"
+    },
+    {
+      "key": "open_tickets",
+      "label": "Tickets currently open",
+      "value": 0,
+      "unit": "tickets",
+      "display": "0",
+      "source_ids": [],
+      "fact_id": "F44",
+      "tool_call_id": "support_summary#1"
+    },
+    {
+      "key": "csat_answered",
+      "label": "Closed tickets in window with a CSAT answer",
+      "value": 0,
+      "unit": "",
+      "display": "0 of 0 closed tickets",
+      "source_ids": [],
+      "fact_id": "F45",
+      "tool_call_id": "support_summary#1"
+    }
+  ],
+  "source_rows": {
+    "client:C004": "client_id=C004; client_name=Quillon Esports; segment=Fantasy & Gaming; country=ES; account_owner=Elif Aydin; customer_since=2026-09-01; tier=Growth",
+    "contracts:K-0006": "contract_id=K-0006; client_id=C004; contract_type=new; start_date=2026-09-01; end_date=2027-08-31; term_months=12; auto_renew=Y; notice_period_days=30; arr_eur=48000; currency=EUR; status=active; signed_date=2026-08-09",
+    "line:L-00019": "line_id=L-00019; contract_id=K-0006; product_id=LIVE_DATA; annual_fee_eur=48000; included_units_monthly=2000; overage_rate_eur_per_unit=6.0",
+    "opp:O-0004": "opp_id=O-0004; client_id=C004; opp_type=new_business; product_id=LIVE_DATA; stage=Closed Won; amount_eur=48000; created_date=2026-06-02; expected_close_date=2026-08-20; owner=Elif Aydin; next_step=Signed",
+    "product:STATS_ARCHIVE": "product_id=STATS_ARCHIVE; product_name=Historical Stats Archive; category=Data feeds; usage_unit=queries (thousands); list_price_from_eur=20000; typical_segments=Broadcaster;League/Federation;Fantasy & Gaming;Club;Data & Tech Platform; description=Historical results, player and team statistics with query API.; often_bought_with=WIDGETS",
+    "product:WIDGETS": "product_id=WIDGETS; product_name=Match Visualisation Widgets; category=Fan engagement; usage_unit=widget impressions (millions); list_price_from_eur=30000; typical_segments=Broadcaster;Fantasy & Gaming;Club;Sportsbook;Data & Tech Platform; description=Embeddable live match trackers, line-ups and stat widgets for second-screen and web.; often_bought_with=LIVE_DATA;STATS_ARCHIVE",
+    "usage:U-00265": "usage_id=U-00265; client_id=C004; product_id=LIVE_DATA; month=2026-09; units_used=523.0; included_units=2000.0; source=metering",
+    "usage:U-00266": "usage_id=U-00266; client_id=C004; product_id=LIVE_DATA; month=2026-10; units_used=800.0; included_units=2000.0; source=metering"
+  },
+  "verifier": {
+    "writer_mode": "llm",
+    "rule_violations_first_draft": [],
+    "rule_violations_after_repair": null,
+    "removed": [],
+    "l2": [],
+    "l2_ran": true,
+    "l2_error": "",
+    "final_rule_violations": [],
+    "drafts": [
+      "## Headline\nThis is a cross-sell account, not a volume upsell: usage of the only product held is at {{F13}} of included volume, while both segment candidates are held by all peers, {{F18}} for Widgets and {{F23}} for Stats Archive. This week, open a discovery conversation on Widgets as an add-on to the Live Match Data Feed ({{F20}}) and log it in the CRM, where open opportunities currently stand at {{F26}}.\n\n## Growth opportunities\n- **Widgets** is the strongest lead: it is {{F17}}, held by {{F18}}, {{F20}}, and starts at {{F19}} per year (rule-based score: {{F21}}).\n- **Stats Archive** is the second option: it is {{F22}}, held by {{F23}}, and starts at {{F24}} per year (rule-based score: {{F25}}).\n- Neither candidate has any stated client interest on record, because the meeting notes found number {{F40}}.\n\n## Usage and headroom\n- The client uses {{F13}} of included Live Match Data Feed volume, with {{F14}} above the included amount.\n- Usage history covers only {{F11}} (latest month {{F12}}), so no comparison with {{F9}} is available and any trend reading is low confidence.\n- A bigger volume tier is not supported by the current data [calc:usage_trend#1].\n\n## Account context\n- {{F1}} is a {{F5}}-tier {{F2}} client in {{F3}}, a customer since {{F6}}, owned by {{F4}}.\n- The contract in force, {{F30}}, covers {{F39}} at {{F31}} ARR and runs to {{F33}}.\n- It {{F38}}, with a {{F35}} notice period and a notice deadline of {{F36}}.\n- The account came from {{F28}}.\n\n## Risks to the pitch\n- The client is very new (customer since {{F6}}), and pushing an add-on before the core feed is well adopted could feel premature given the {{F13}} usage.\n- Without meeting notes ({{F40}}), there is no recorded evidence of the client's priorities or budget for additional products.\n\n## Recommended next steps\n1. This week, ask the client's main contact for a short discovery call positioning Widgets alongside their Live Match Data Feed, since it is {{F20}}, and create a CRM opportunity for it (open opportunities: {{F26}}).\n2. Use the same call to test interest in Stats Archive, citing that it is held by {{F23}}.\n3. Run an adoption check-in on the core feed with the client's technical users, since usage is at {{F13}}, to understand the ramp-up before any volume discussion.\n4. Aim to land any add-on well ahead of the notice deadline of {{F36}}, so it can be aligned with the renewal.\n\n## Questions for the rep\n- Did Widgets or historical stats come up during the original new-business deal for the live feed, and who raised them?\n- Is the low share of included volume expected because the client is still integrating, or does it signal they bought more than they need?\n- Who is the decision-maker and budget holder for new products at Quillon Esports, and are they the same as for the live feed?\n- Are there any conversations with the client that have not been logged as meeting notes?"
+    ]
+  },
+  "model_fallbacks": [],
+  "trace_summary": {
+    "duration_ms": 29993,
+    "input_tokens": 21505,
+    "output_tokens": 2975,
+    "cost_usd": 0.14552,
+    "llm_calls": 3,
+    "tool_calls": 7
+  }
+}

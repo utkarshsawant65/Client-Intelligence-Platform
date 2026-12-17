@@ -1,0 +1,42 @@
+# Evaluation matrix: clients x triggers, with golden assertions.
+# Client-specific expectations live HERE (and in tests/), never in src/.
+#
+# Assertion types (fact keys are "<tool>.<key>" as in evidence.json):
+#   must_show:        fact keys whose display text must appear in the briefing (did the writer use the key evidence?)
+#   fact_equals:      {fact_key: value} checked in evidence.json (are the tools right?)
+#   fact_exists / fact_absent: fact keys that must / must not be computed
+#   issues:           data-issue kinds that must appear in "Data gaps and confidence"
+#   min_questions:    minimum bullets under "Questions for the rep"
+
+runs:
+  # --- the five sample requests --------------------------------------------------------
+  - {client: "Halden Bet", trigger: at_risk, rep_context: "Usage feels down and they have been complaining. How worried should I be?",
+     golden: {must_show: [contract_status.crm_renewal_vs_arr_pct, usage_trend.ODDS_LIVE.yoy_3m_pct, support_summary.avg_csat],
+              fact_equals: {contract_status.contract_in_force: true, contract_status.days_to_notice_deadline: 31}}}
+  - {client: "Corvane Media", trigger: upsell, rep_context: "Seeing their head of digital next week. What could we grow?",
+     golden: {must_show: [usage_trend.STREAM.utilisation_recent_pct, usage_trend.STREAM.overage_est_12m_eur], fact_exists: [whitespace.FAN_INSIGHTS.recently_lost, whitespace.WIDGETS.fit]}}
+  - {client: "Brenmoor League", trigger: meeting_prep, rep_context: "Lunch with their commercial director to close the renewal.",
+     golden: {must_show: [usage_trend.STREAM.yoy_3m_pct], min_questions: 1}}
+  - {client: "Oakhurst Cricket Board", trigger: renewal, rep_context: "Renewal proposal goes out this month.",
+     golden: {must_show: [contract_status.notice_deadline, contract_status.crm_renewal_amount_eur]}}
+  - {client: "C009", trigger: upsell, rep_context: "They are growing fast. What should I pitch?",
+     golden: {fact_exists: [whitespace.STREAM.open_opportunity], must_show: [usage_trend.ODDS_LIVE.utilisation_recent_pct]}}
+
+  # --- second trigger for the same clients ---------------------------------------------------
+  - {client: "C001", trigger: renewal, golden: {must_show: [contract_status.notice_deadline, contract_status.crm_renewal_amount_eur]}}
+  - {client: "C002", trigger: meeting_prep, golden: {must_show: [usage_trend.STREAM.yoy_3m_pct]}}
+  - {client: "C003", trigger: renewal, golden: {must_show: [contract_status.crm_renewal_amount_eur], min_questions: 1}}
+
+  # --- clients with known data issues ----------------------------------------------------------
+  - {client: "Varrow Racing", trigger: renewal,
+     golden: {fact_equals: {contract_status.contract_in_force: false, contract_status.pending_contract_id: K-0045},
+              must_show: [contract_status.days_since_last_contract_end], issues: [no_contract_coverage, stale_crm_opportunity]}}
+  - {client: "C007", trigger: at_risk, golden: {fact_equals: {contract_status.contract_in_force: false}, issues: [no_contract_coverage]}}
+  - {client: "Quillon Esports", trigger: upsell, golden: {fact_absent: [usage_trend.LIVE_DATA.yoy_3m_pct], issues: [short_history]}}
+  - {client: "C004", trigger: meeting_prep, golden: {fact_absent: [usage_trend.LIVE_DATA.yoy_3m_pct], issues: [short_history]}}
+  - {client: "Marrowfield", trigger: at_risk, golden: {issues: [missing_month]}}
+  - {client: "Tidewell Fantasy", trigger: meeting_prep, golden: {issues: [duplicate_business_key, duplicate_primary_key]}}
+
+  # --- seasonal trap: a quarter-on-quarter dip that is flat year on year must not read as churn ---------
+  - {client: "Oakhurst Cricket Board", trigger: at_risk,
+     golden: {fact_exists: [usage_trend.INTEGRITY.seasonal_pattern, usage_trend.STREAM.seasonal_pattern], must_show: [usage_trend.STREAM.yoy_3m_pct]}}

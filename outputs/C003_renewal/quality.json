@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "trigger_focus": {
+      "criterion": "trigger_focus",
+      "score": 4,
+      "quote": "this week's priority is getting the €258,500 [opp:O-0003] renewal through the client's board and signed",
+      "reason": "The headline directly answers position and proposal, though calling it \"moderately concerning\" and saying \"base the uplift on value\" is a little muddled."
+    },
+    "actionability": {
+      "criterion": "actionability",
+      "score": 4,
+      "quote": "This week, call the commercial director to confirm the board date and that the renewal paperwork promised in the note of 2026-09-18 (44 days ago) [note:N-006] has been received",
+      "reason": "The steps are concrete, timed and reasoned, but the brief never says how to defend the 10% uplift against the CSAT drop and the STREAM decline."
+    },
+    "evidence_use": {
+      "criterion": "evidence_use",
+      "score": 3,
+      "quote": "STREAM exceeded its included volume in 1 of the last 12 months, for an estimated overage of €1,045",
+      "reason": "The key facts are present, but trivial overage counts and the seasonal May–Jul comparison pad the brief, and the CSAT fall is not tied into the proposal."
+    },
+    "clarity": {
+      "criterion": "clarity",
+      "score": 3,
+      "quote": "there are 0 [client:C003] unheld products that fit the segment, so this is a pure renewal with no cross-sell",
+      "reason": "It reads clearly but is long, heavy with citations, and puts unrelated points in the same bullet."
+    },
+    "honesty": {
+      "criterion": "honesty",
+      "score": 4,
+      "quote": "a conflict that could surface during board scrutiny of the uplift",
+      "reason": "It flags the note-versus-data conflict and the stale notes, but it does not question whether the 44-day-old \"basically agreed\" still holds after the CSAT drop."
+    }
+  },
+  "missing": [],
+  "average": 3.6,
+  "strongest_point": "It surfaces the hard risk clearly: no auto-renew, the notice deadline has passed, and a 60-day lapse is possible, all tied to a concrete call to make this week.",
+  "biggest_gap": "It does not reconcile the proposed 10% uplift with falling CSAT, declining STREAM usage and headroom on every product, so the rep has no ready justification if the board pushes back.",
+  "prompt_version": "1.0.0",
+  "prompt_sha": "409f57a98b19",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.026404,
+  "validated_against_humans": false
+}

@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "trigger_focus": {
+      "criterion": "trigger_focus",
+      "score": 5,
+      "quote": "Be seriously worried: the renewal in CRM sits at €541,500, a -28.0% [contracts:K-0002] [opp:O-0001] change on current ARR",
+      "reason": "The headline directly answers how worried to be, why, and what to do before the notice deadline."
+    },
+    "actionability": {
+      "criterion": "actionability",
+      "score": 4,
+      "quote": "This week, escalate the open in-play tickets with engineering and send the head of trading a written latency remediation plan with dates",
+      "reason": "Steps are concrete and tied to reasons, but some, like the streaming question and the credit review, are softer or not time-boxed to this week."
+    },
+    "evidence_use": {
+      "criterion": "evidence_use",
+      "score": 4,
+      "quote": "the head of trading said they have been trialling another in-play odds supplier for some leagues since the summer",
+      "reason": "The key facts are well chosen, including the competitor trial, the CRM figure, CSAT and the deadline, but sections such as the ticket counts and the older ARR increase add padding."
+    },
+    "clarity": {
+      "criterion": "clarity",
+      "score": 3,
+      "quote": "Live data shows a -36.3% change against the same months last year; as a secondary measure, against the previous three months (May–Jul 2026) it changed by -9.7%",
+      "reason": "It is well structured, but it runs longer than a page, and dense inline citations slow scanning."
+    },
+    "honesty": {
+      "criterion": "honesty",
+      "score": 5,
+      "quote": "The client said they are still positive about the live data feed, yet live data usage is well down on the same months last year: do you know why?",
+      "reason": "It flags stale notes, the gap between notes and usage data, and the uncertain origin of the CRM figure."
+    }
+  },
+  "missing": [],
+  "average": 4.2,
+  "strongest_point": "A clear verdict tied to the 2026-12-02 notice deadline and the competitor trial gives the rep urgency and a reason to act.",
+  "biggest_gap": "The briefing is long and citation-heavy, and secondary sections such as the ticket counts and the older notes dilute a message that could fit in half a page.",
+  "prompt_version": "1.0.0",
+  "prompt_sha": "409f57a98b19",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.024228,
+  "validated_against_humans": false
+}

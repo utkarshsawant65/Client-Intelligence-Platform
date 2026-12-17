@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "trigger_focus": {
+      "criterion": "trigger_focus",
+      "score": 4,
+      "quote": "the main job this week is to confirm renewal intent and move the cross-sell demo forward before the notice deadline of 2026-12-30",
+      "reason": "The headline gives a clear meeting agenda, but the snapshot and usage sections that follow are generic rather than meeting-specific."
+    },
+    "actionability": {
+      "criterion": "actionability",
+      "score": 4,
+      "quote": "Lock in a date for the FAN_INSIGHTS intro demo listed as the next step",
+      "reason": "The talking points are concrete and each comes with a reason, but they are few, and some (like 'raise any changes') are vague."
+    },
+    "evidence_use": {
+      "criterion": "evidence_use",
+      "score": 3,
+      "quote": "11,962 API calls (thousands) in Aug–Oct 2026, a -0.3% change vs Aug–Oct 2025, at 79.7% of included volume; vs the previous window (May–Jul 2026) it changed by +10.6%",
+      "reason": "The key facts are there, but usage and support are padded with secondary percentages and counts the rep does not need."
+    },
+    "clarity": {
+      "criterion": "clarity",
+      "score": 3,
+      "quote": "5 tickets were opened in 2026-05-05 to 2026-10-31, vs 4 in the previous window (+25.0%), and 0 [calc:support_summary#1] are open today.",
+      "reason": "The structure is clear, but dense inline citations and stray numbers like '(1)' and '(0)' slow down scanning, and it runs over a page."
+    },
+    "honesty": {
+      "criterion": "honesty",
+      "score": 4,
+      "quote": "No meeting notes are on file (0), so there is no record of what was said or promised at the last meeting",
+      "reason": "Data gaps and the partial CSAT coverage are flagged, but the 'stable, low-concern' headline is confident given there are no notes and data accuracy tickets exist."
+    }
+  },
+  "missing": [],
+  "average": 3.6,
+  "strongest_point": "The headline puts the 59-day notice deadline up front with the renewal and cross-sell agenda, which gives the rep an immediate purpose for the meeting.",
+  "biggest_gap": "There are no meeting notes and no known stakeholders, yet the briefing still calls the account low-concern and does not tell the rep to check with Grace Okafor before the meeting.",
+  "prompt_version": "1.0.0",
+  "prompt_sha": "409f57a98b19",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.025816,
+  "validated_against_humans": false
+}

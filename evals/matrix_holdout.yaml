@@ -1,0 +1,16 @@
+# Held-out generalisation check: clients that appear in NO test and NO other eval case, named the way a rep types
+# them. No golden assertions on purpose (we have not studied these clients); only the general checks apply:
+# L1/L3 clean, every number grounded, "Data gaps and confidence" present. Quality via `python -m evals.judge`.
+#
+#   python -m evals.run --matrix evals/matrix_holdout.yaml --results evals/results_holdout.md
+#   python -m evals.judge --matrix evals/matrix_holdout.yaml --report evals/quality_holdout.md
+
+runs:
+  - {client: "Greyhaven Sports TV", trigger: upsell, rep_context: "Their digital lead liked the widgets demo. What should I propose?"}
+  - {client: "Saltmarsh", trigger: at_risk}
+  - {client: "Velmont Casino", trigger: renewal}
+  - {client: "Lumen Arc", trigger: meeting_prep}
+  - {client: "Novaterra Bet", trigger: upsell}
+  - {client: "Harrowgate Tennis Tour", trigger: renewal}
+  - {client: "Wexley FC", trigger: at_risk}
+  - {client: "Umbra Stats Lab", trigger: meeting_prep}

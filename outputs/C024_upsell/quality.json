@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "trigger_focus": {
+      "criterion": "trigger_focus",
+      "score": 5,
+      "quote": "This account has two clear growth paths: a larger Pre-match Odds Feed allowance, since usage is at 106.2% of included volume with €21,440 [calc:usage_trend#1] in estimated overage, and a cross-sell of WIDGETS",
+      "reason": "The headline directly answers where to grow, naming both a volume path and a new-product path with their key justification."
+    },
+    "actionability": {
+      "criterion": "actionability",
+      "score": 3,
+      "quote": "Plan to fold any expansion into the renewal discussion well ahead of the notice deadline",
+      "reason": "The headline says to propose a bigger pre-match allowance, but the next-steps list omits that main ask, and the renewal step is vague with no timing."
+    },
+    "evidence_use": {
+      "criterion": "evidence_use",
+      "score": 4,
+      "quote": "ran above its allowance in 7 of the last 12 months",
+      "reason": "The figures are well chosen and the seasonal caveat on in-play is useful, but the Integrity Monitoring and secondary comparisons add some padding."
+    },
+    "clarity": {
+      "criterion": "clarity",
+      "score": 4,
+      "quote": "Live Match Data Feed (73.4%) and Live Streaming (82.6%) still have headroom, so a volume pitch there is weak",
+      "reason": "The plain language and sections make it scannable, though it runs slightly over a page and is dense with citations."
+    },
+    "honesty": {
+      "criterion": "honesty",
+      "score": 5,
+      "quote": "its €50,000 value is above the list price of €30,000 [product:WIDGETS], so the deal size is not yet validated",
+      "reason": "It flags the missing meeting notes, the unvalidated deal size and the seasonal swing explicitly without overstating."
+    }
+  },
+  "missing": [],
+  "average": 4.2,
+  "strongest_point": "It clearly separates the strong pre-match volume case from weaker headroom products and warns against presenting seasonal in-play growth as real growth.",
+  "biggest_gap": "The recommended next steps drop the headline's primary action, proposing a larger pre-match allowance, so the rep gets no concrete step for the biggest opportunity.",
+  "prompt_version": "1.0.0",
+  "prompt_sha": "409f57a98b19",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.024364,
+  "validated_against_humans": false
+}

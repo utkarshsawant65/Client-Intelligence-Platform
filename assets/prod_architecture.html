@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Production architecture: the proposed company-wide target system, as a diagram with a guided walkthrough.
+     Static content: everything (zones, components, connections, walkthrough steps) is in the JSON block below,
+     which tests/test_prod_architecture.py checks. Self-contained: no external scripts or fonts. -->
+<style>
+  :root { --bg:#0b1020; --panel:#111a2e; --zone:#0f172a; --line:#24324d; --text:#e2e8f0; --muted:#8a9bb8;
+          --ui:#38bdf8; --access:#f87171; --data:#fbbf24; --core:#f472b6; --code:#2dd4bf; --llm:#a78bfa;
+          --ext:#fb923c; --store:#4ade80; --obs:#a3e635; --gov:#cbd5e1; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; background:var(--bg); color:var(--text); overflow:hidden;
+         font-family:"Source Sans Pro","Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .wrap { height:100vh; display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:8px; padding:8px 6px 8px; }
+  .top { display:flex; align-items:center; gap:14px; }
+  .top > div:first-child { min-width:0; }
+  .top h1, .sub { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .top h1 { font-size:1.05rem; margin:0; letter-spacing:.01em; }
+  .sub { color:var(--muted); font-size:.82rem; margin-top:1px; }
+  .controls { margin-left:auto; display:flex; gap:6px; align-items:center; }
+  button, select { font:inherit; font-size:.82rem; color:var(--text); background:#16213a; border:1px solid var(--line);
+                   border-radius:8px; padding:5px 11px; cursor:pointer; }
+  button:hover { border-color:#3b4f78; background:#1c2a49; }
+  button.primary { background:#6d5dfc; border-color:#6d5dfc; min-width:88px; }
+  button.toggle.on { border-color:#6d5dfc; color:#c7c0ff; }
+  .legend { display:flex; gap:12px; flex-wrap:wrap; font-size:.72rem; color:var(--muted); padding:0 4px 4px; }
+  .legend i { display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:4px; vertical-align:-1px; }
+  .main { display:grid; grid-template-columns:minmax(0,1fr) clamp(300px, 29%, 450px); gap:10px; min-height:0; }
+
+  /* ---- architecture ---- */
+  .arch { background:radial-gradient(circle at 50% 40%, #131d36 0%, var(--bg) 75%); border:1px solid var(--line);
+          border-radius:14px; padding:4px; min-height:0; display:flex; flex-direction:column; }
+  svg { flex:1; min-height:0; width:100%; display:block; }
+  .zone rect { fill:var(--zone); stroke:#1c2742; stroke-dasharray:4 4; rx:12; }
+  .zone text { fill:#5d6f92; font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-weight:700;
+               paint-order:stroke; stroke:var(--zone); stroke-width:6px; stroke-linejoin:round; }
+  .node rect.box { fill:#0e1628; stroke:#223050; stroke-width:1.2; rx:9; transition:all .5s ease; }
+  .node .accent { stroke:none; rx:2; opacity:.45; transition:opacity .5s; }
+  .node text { transition:fill .5s; }
+  .node .t1 { fill:#7f8ca3; font-size:16px; font-weight:700; }
+  .node .t2 { fill:#56657f; font-size:12.5px; font-family:ui-monospace,Consolas,monospace; }
+  .node.on rect.box { stroke:var(--c); stroke-width:2.2; filter:drop-shadow(0 0 7px var(--c)); fill:#121d36; }
+  .node.on .accent { opacity:1; }
+  .node.on .t1 { fill:#fff; }
+  .node.on .t2 { fill:#9fb0cd; }
+  .node.ext rect.box { stroke-dasharray:5 3; }
+  .edge path { fill:none; stroke:#22304d; stroke-width:1.3; transition:stroke .4s, opacity .4s; opacity:.4; }
+  .edge.on path { stroke:var(--c); stroke-width:2.6; opacity:1; stroke-dasharray:8 6; animation:flow 1s linear infinite; }
+  .edge text { fill:var(--c); font-size:12px; font-family:ui-monospace,Consolas,monospace; opacity:0; transition:opacity .4s;
+               paint-order:stroke; stroke:#0b1020; stroke-width:5px; stroke-linejoin:round; }
+  .edge.on text { opacity:1; }
+  @keyframes flow { to { stroke-dashoffset:-14; } }
+
+  /* ---- step panel ---- */
+  .stage { position:relative; overflow:hidden; min-height:0; }
+  .panel { position:absolute; inset:0; overflow-y:auto; display:flex; flex-direction:column; gap:10px; padding-right:2px;
+           transition:transform .55s cubic-bezier(.6,0,.3,1), opacity .55s; scrollbar-width:thin;
+           scrollbar-color:#2a3a5c transparent; }
+  .panel.enter { transform:translateX(60px); opacity:0; }
+  .panel.leave { transform:translateX(-80px); opacity:0; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .head { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .stepno { color:var(--muted); font-size:.78rem; }
+  .card h2 { margin:2px 0 0; font-size:1.1rem; }
+  .badge { font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; font-weight:700; color:#0b1020;
+           padding:3px 8px; border-radius:999px; background:var(--c); }
+  .today { margin-top:8px; background:#0a1222; border:1px solid #1d2a45; border-left:3px solid var(--c);
+           border-radius:8px; padding:7px 9px; font-size:.8rem; color:#c4d3ee; line-height:1.4; }
+  .today b { font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-right:6px; }
+  .summary { margin:8px 0 4px; line-height:1.45; font-size:.9rem; font-weight:600; }
+  ul { margin:4px 0 0; padding-left:18px; }
+  li { margin:4px 0; line-height:1.4; font-size:.82rem; color:#cbd5e1; }
+  li::marker { color:var(--c); }
+  h3 { font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
+  .choice { display:grid; grid-template-columns:86px 1fr; gap:8px; align-items:baseline; padding:5px 0;
+            border-bottom:1px solid #1a2540; font-size:.8rem; line-height:1.4; color:#e2e8f0; }
+  .choice:last-child { border-bottom:0; }
+  .tag { font-size:.6rem; letter-spacing:.08em; text-transform:uppercase; font-weight:700; text-align:center;
+         border-radius:999px; padding:2px 6px; border:1px solid currentColor; }
+  .tag.cost { color:#4ade80; } .tag.speed { color:#38bdf8; } .tag.privacy { color:#f87171; }
+  .tag.security { color:#fb923c; } .tag.reliability { color:#a78bfa; } .tag.quality { color:#2dd4bf; }
+  .tag.scale { color:#fbbf24; }
+  .fade { opacity:0; animation:in .4s ease forwards; }
+  @keyframes in { to { opacity:1; } }
+
+  /* ---- step strip ---- */
+  .bottom { display:flex; align-items:center; gap:14px; background:var(--panel); border:1px solid var(--line);
+            border-radius:12px; padding:8px 14px; }
+  .bottom .now { flex:1; min-width:0; font-size:.78rem; color:var(--muted); white-space:nowrap; overflow:hidden;
+                 text-overflow:ellipsis; }
+  .bottom .now b { color:var(--text); }
+  .dots { display:flex; gap:5px; }
+  .dots span { width:8px; height:8px; border-radius:50%; background:#24324d; cursor:pointer; transition:all .3s; }
+  .dots span.on { background:#a78bfa; width:22px; border-radius:4px; }
+
+  @media (max-width: 900px) {
+    body { overflow:auto; }
+    .wrap { height:auto; display:block; }
+    .main { grid-template-columns:1fr; margin:10px 0; }
+    .stage { min-height:620px; }
+  }
+</style></head>
+<body><div class="wrap">
+  <div class="top">
+    <div><h1>Production architecture · target system (proposal)</h1>
+      <div class="sub">What we believe a company-wide version needs, based on what we know today.</div></div>
+    <div class="controls">
+      <button id="prev" title="Previous step (←)">◀ Prev</button>
+      <button id="play" class="primary" title="Play / pause (space)">▶ Play</button>
+      <button id="next" title="Next step (→)">Next ▶</button>
+      <button id="replay" title="Start again">↺ Replay</button>
+      <select id="speed" title="Seconds per step"><option value="22000">Slow</option>
+        <option value="15000" selected>Normal</option><option value="9000">Fast</option></select>
+      <button id="zoom" class="toggle on" title="Zoom to the part each step is about (z)">⌕ Zoom</button>
+      <button id="full" title="Full screen (f)">⛶</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="arch">
+      <svg id="svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Production architecture"></svg>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="stage" id="stage"></div>
+  </div>
+  <div class="bottom"><div class="now" id="now"></div><div class="dots" id="dots" title="← → space, or click a step"></div></div>
+</div>
+
+<script type="application/json" id="arch">
+{
+  "W": 1400, "H": 1010,
+  "kinds": {"ui": "Users & channels", "access": "Identity & entry", "data": "Data platform", "core": "Briefing service", "code": "Deterministic code", "llm": "AI layer", "ext": "Model provider", "store": "Cache & storage", "obs": "Observability & quality", "gov": "Privacy & governance"},
+  "zones": [
+    ["Users & channels", 10, 10, 1380, 100],
+    ["Identity & entry", 10, 120, 1380, 104],
+    ["Data platform", 10, 234, 320, 506],
+    ["Briefing service", 340, 234, 360, 506],
+    ["AI layer", 710, 234, 340, 506],
+    ["Model providers", 1060, 234, 330, 506],
+    ["Cache & storage", 10, 750, 690, 250],
+    ["Observability & quality", 710, 750, 340, 250],
+    ["Privacy & governance", 1060, 750, 330, 250]],
+  "nodes": {
+    "rep":        [24, 40, 258, 54, "ui", "Sales reps", "own accounts · web / CRM"],
+    "mgr":        [298, 40, 258, 54, "ui", "Managers", "team view · weekly digest"],
+    "admin":      [572, 40, 258, 54, "ui", "Admins & auditors", "config · audit, no extra data"],
+    "crm":        [846, 40, 258, 54, "ui", "CRM side panel", "briefing inside the account"],
+    "chat":       [1120, 40, 256, 54, "ui", "Slack / Teams / email", "scheduled push · links only"],
+    "sso":        [24, 152, 210, 56, "access", "SSO / identity", "OIDC · groups via SCIM"],
+    "apigw":      [252, 152, 210, 56, "access", "API gateway", "auth · rate limits · WAF"],
+    "policy":     [480, 152, 210, 56, "access", "Policy engine", "RBAC + ABAC · deny-all"],
+    "queue":      [708, 152, 210, 56, "access", "Job queue", "async · idempotent · DLQ"],
+    "sched":      [936, 152, 210, 56, "access", "Scheduler & events", "business events → jobs"],
+    "console":    [1164, 152, 212, 56, "access", "Admin console", "roles · triggers · caps"],
+    "sources":    [24, 270, 292, 50, "data", "Source systems", "CRM · billing · support · usage"],
+    "cdc":        [24, 334, 292, 50, "data", "CDC ingest", "inserts · updates · deletes → raw"],
+    "clean":      [24, 398, 292, 50, "data", "Clean & conform", "db.py rules as tested SQL (dbt)"],
+    "dq":         [24, 462, 292, 50, "data", "Data-quality gate", "tests · freshness · quarantine"],
+    "wh":         [24, 526, 292, 54, "data", "Curated warehouse", "row-level security · masking"],
+    "snap":       [24, 596, 292, 50, "data", "Data versions", "data_version per client"],
+    "orch":       [354, 270, 320, 56, "core", "Briefing orchestrator", "stateless workers · autoscaled"],
+    "bcache":     [354, 338, 320, 46, "core", "Briefing cache check", "client · trigger · data · prompt"],
+    "tools":      [354, 394, 320, 46, "code", "Analysis tools", "parameterised SQL as the user"],
+    "facts":      [354, 450, 320, 46, "code", "Fact store", "F-ids · cited source rows"],
+    "verify":     [354, 506, 320, 46, "llm", "Verifier", "L1 / L3 rules · L2 claim check"],
+    "render":     [354, 562, 320, 46, "code", "Render & publish", "markdown · PDF · evidence"],
+    "review":     [354, 618, 320, 46, "core", "Human review", "held drafts · corrections"],
+    "llmgw":      [724, 270, 290, 52, "llm", "LLM gateway", "one door for every model call"],
+    "guard":      [724, 330, 290, 44, "llm", "Guardrails", "injection · PII redaction"],
+    "router":     [724, 382, 290, 44, "llm", "Model routing", "right-size the model per step"],
+    "pcache":     [724, 434, 290, 44, "llm", "Prompt caching", "stable prefix read from cache"],
+    "budget":     [724, 486, 290, 44, "llm", "Cost guard", "budgets · quotas · kill switch"],
+    "prompts":    [724, 538, 290, 44, "llm", "Prompt registry", "versioned · eval-gated · rollback"],
+    "claude":     [1074, 270, 302, 56, "ext", "Claude API", "EU region · no training on data"],
+    "batchapi":   [1074, 342, 302, 50, "ext", "Message Batches API", "async lane · discounted"],
+    "fallbackm":  [1074, 408, 302, 50, "ext", "Fallback route", "second region / provider"],
+    "secrets":    [1074, 474, 302, 50, "ext", "Secrets manager", "keys · rotation"],
+    "redis":      [24, 786, 292, 52, "store", "Cache (Redis)", "briefings · TTL · data version"],
+    "objstore":   [354, 786, 320, 52, "store", "Object storage", "versioned · encrypted"],
+    "history":    [24, 854, 292, 52, "store", "Briefing history", "what changed since last time"],
+    "fcache":     [354, 854, 320, 52, "store", "Fact snapshots", "tool outputs per data version"],
+    "otel":       [724, 786, 150, 52, "obs", "OpenTelemetry", "GenAI spans · cost"],
+    "dash":       [886, 786, 150, 52, "obs", "Dashboards", "SLOs · spend"],
+    "feedback":   [724, 854, 150, 52, "obs", "Rep feedback", "ratings · fixes"],
+    "evals":      [886, 854, 150, 52, "obs", "Eval gate", "golden set · CI"],
+    "audit":      [1074, 786, 145, 52, "gov", "Audit log", "who saw what"],
+    "retention":  [1231, 786, 145, 52, "gov", "Retention", "TTL · erasure"],
+    "pii":        [1074, 854, 145, 52, "gov", "PII catalogue", "tags · masking"],
+    "aigov":      [1231, 854, 145, 52, "gov", "AI governance", "DPA · DPIA"],
+    "contracts":  [24, 660, 292, 50, "data", "Data contracts", "schema checks at the source"],
+    "ckpt":       [354, 674, 320, 46, "core", "Workflow state", "checkpoint per step · resume"],
+    "retriever":  [724, 590, 290, 44, "llm", "Retriever", "hybrid search · permission filter"],
+    "vindex":     [724, 642, 290, 44, "store", "Vector index", "chunks · embeddings · ACL tags"],
+    "textpipe":   [724, 694, 290, 44, "data", "Indexing pipeline", "chunk · embed · tag (RAG)"],
+    "embed":      [1074, 540, 302, 50, "ext", "Embedding model", "managed API or self-hosted"],
+    "session":    [24, 922, 292, 52, "store", "Session store", "open job · last view · drafts"],
+    "logs":       [724, 922, 150, 52, "obs", "Central logs", "trace-ID linked"],
+    "oncall":     [886, 922, 150, 52, "obs", "On-call", "alerts · runbooks"],
+    "dr":         [1074, 922, 302, 52, "gov", "Backups & recovery", "multi-zone · restore drills"]
+  },
+  "edges": [
+    ["rep", "apigw", "", ["b", "t"]], ["mgr", "apigw", ""], ["admin", "apigw", ""], ["crm", "apigw", "API"],
+    ["apigw", "sso", "OIDC"], ["apigw", "policy", "authorise"], ["apigw", "queue", "enqueue", ["b", "b"]], ["sched", "queue", "event"],
+    ["queue", "orch", "job"], ["orch", "bcache", ""], ["bcache", "redis", "lookup", ["l", "r"], 0.8], ["snap", "bcache", "data_version", ["r", "l"], 0.3],
+    ["orch", "tools", "parallel", ["r", "r"]], ["policy", "tools", "user scope", ["b", "r"], 0.35], ["tools", "wh", "SQL · RLS", ["l", "r"]], ["tools", "facts", ""],
+    ["tools", "fcache", "", ["r", "r"]], ["sources", "cdc", ""], ["cdc", "clean", ""], ["clean", "dq", ""],
+    ["dq", "wh", ""], ["wh", "snap", ""], ["orch", "llmgw", ""], ["facts", "llmgw", ""],
+    ["verify", "llmgw", ""], ["facts", "verify", ""], ["verify", "render", ""], ["verify", "review", "held", ["l", "l"]],
+    ["render", "redis", "cache", ["l", "r"], 0.7], ["render", "objstore", "publish", ["r", "r"]], ["objstore", "history", ""], ["llmgw", "guard", ""],
+    ["llmgw", "claude", "HTTPS"], ["llmgw", "batchapi", "batch"], ["llmgw", "fallbackm", "failover"], ["secrets", "llmgw", "key"],
+    ["prompts", "llmgw", "", ["r", "r"]], ["evals", "prompts", "gate", ["r", "r"]], ["review", "feedback", "", ["r", "l"]], ["feedback", "evals", ""],
+    ["orch", "ckpt", "save step", ["l", "l"], 0.5], ["tools", "retriever", "search", ["r", "l"], 0.6], ["retriever", "vindex", ""], ["textpipe", "vindex", ""],
+    ["textpipe", "embed", "embed", ["r", "l"]]
+  ],
+  "steps": [
+    {
+      "id": "overview",
+      "kind": "core",
+      "title": "The target system at a glance",
+      "nodes": [],
+      "edges": [],
+      "today": "One Python process: SQLite read into pandas, Streamlit, Claude called directly, files in outputs/.",
+      "summary": "Keep what makes briefings trustworthy; rebuild everything around it for live data, many users, cost control and governance.",
+      "points": [
+        "Kept as is: the model never produces a number; every figure is computed by code and cited; L1/L3 rule checks plus the L2 claim check; triggers defined in config; missing is never zero; notes are claims, not facts.",
+        "SQLite + pandas → a governed warehouse fed by change data capture; tools query it with SQL, as the signed-in user.",
+        "outputs/ folder → briefing cache, object storage and a briefing history.",
+        "llm.py → an LLM gateway that every model call goes through.",
+        "trace.jsonl → OpenTelemetry traces and dashboards; evals/ → a regression gate in CI.",
+        "New around it: identity and access control, async jobs that resume after a crash, event-driven briefings, retrieval (RAG) for unstructured text, guardrails, human review, disaster recovery, privacy and audit."
+      ],
+      "choices": [
+        [
+          "quality",
+          "Trust guarantees live in code, so they hold at any scale and with any model."
+        ],
+        [
+          "cost",
+          "Cache first: a briefing is only regenerated when its data, prompt or model changed."
+        ],
+        [
+          "privacy",
+          "Access is enforced in the data layer, never in a prompt."
+        ],
+        [
+          "reliability",
+          "Every failure has a defined, labelled outcome; nothing degrades silently."
+        ]
+      ]
+    },
+
+    {
+      "id": "users",
+      "kind": "ui",
+      "title": "Users, roles and channels",
+      "nodes": [
+        "rep",
+        "mgr",
+        "admin",
+        "crm",
+        "chat",
+        "apigw"
+      ],
+      "edges": [
+        "rep-apigw",
+        "mgr-apigw",
+        "admin-apigw",
+        "crm-apigw"
+      ],
+      "today": "One Streamlit app; anyone who can open it can see every client.",
+      "summary": "Briefings reach people where they already work, and each role sees a different slice.",
+      "points": [
+        "Sales rep: their own accounts (owner or account team); generate, read, export and rate briefings.",
+        "Manager: the team's accounts, the portfolio radar and a scheduled team digest.",
+        "Admin: triggers, prompts, budgets and roles; gets no extra client data by default.",
+        "Auditor: read-only access to the audit log and stored evidence; cannot generate.",
+        "Channels: the web app (Streamlit stays for internal use), a CRM side panel, Slack / Teams / email for scheduled briefings, PDF export."
+      ],
+      "choices": [
+        [
+          "speed",
+          "Scheduled briefings are ready before the meeting; nobody waits for generation."
+        ],
+        [
+          "privacy",
+          "Push messages carry a link, not the briefing, so content stays behind login."
+        ],
+        [
+          "scale",
+          "One API serves every channel; no channel has its own business logic."
+        ]
+      ]
+    },
+
+    {
+      "id": "access",
+      "kind": "access",
+      "title": "Identity and access control",
+      "nodes": [
+        "apigw",
+        "sso",
+        "policy",
+        "console",
+        "tools",
+        "wh"
+      ],
+      "edges": [
+        "apigw-sso",
+        "apigw-policy",
+        "policy-tools",
+        "tools-wh"
+      ],
+      "today": "No login and no roles.",
+      "summary": "Who you are decides which rows the tools can read, and the database enforces it, not the model.",
+      "points": [
+        "Single sign-on through the company identity provider (OIDC); groups synced with SCIM become roles.",
+        "Policy engine: role-based (rep, manager, admin, auditor) plus attribute-based rules (account owner, team, region); deny by default.",
+        "Tools query the warehouse with the user's scope; row-level security returns only permitted accounts, and column masking hides restricted fields.",
+        "The model only ever receives data the user could open themselves, so even a manipulated prompt cannot widen access.",
+        "Cached briefings are shared per client, but access is re-checked on every read before anything is served.",
+        "Admin changes (roles, triggers, prompts) are versioned and audited; access is reviewed regularly."
+      ],
+      "choices": [
+        [
+          "security",
+          "Prompts are not security boundaries; permissions live in SQL."
+        ],
+        [
+          "privacy",
+          "Least privilege: tools are read-only and the model has no write access anywhere."
+        ],
+        [
+          "reliability",
+          "Short-lived tokens and a separate service identity per component."
+        ]
+      ]
+    },
+
+    {
+      "id": "entry",
+      "kind": "access",
+      "title": "Requests become jobs",
+      "nodes": [
+        "apigw",
+        "queue",
+        "sched",
+        "orch",
+        "console"
+      ],
+      "edges": [
+        "apigw-queue",
+        "sched-queue",
+        "queue-orch"
+      ],
+      "today": "Generation runs inside the Streamlit request; the page waits for the whole run.",
+      "summary": "The UI returns at once and the briefing arrives when ready; many briefings are produced before anyone asks.",
+      "points": [
+        "API gateway: authentication, rate limits per user and team, request validation and a web application firewall.",
+        "Job queue with an idempotency key (client · trigger · data version · prompt version): double clicks and retries never pay twice.",
+        "Priorities: a rep waiting on screen goes ahead of scheduled background work.",
+        "Scheduler and events: briefings created from business events (notice deadline approaching, CSAT drop, usage decline, new opportunity), configured per trigger in the admin console.",
+        "Retries with backoff; jobs that keep failing go to a dead-letter queue with an alert.",
+        "Progress is streamed to the UI step by step, as today."
+      ],
+      "choices": [
+        [
+          "cost",
+          "Idempotency keys stop duplicate generations."
+        ],
+        [
+          "speed",
+          "Pre-generated briefings open instantly."
+        ],
+        [
+          "reliability",
+          "If a worker crashes its job is picked up again; nothing is lost."
+        ]
+      ]
+    },
+
+    {
+      "id": "data",
+      "kind": "data",
+      "title": "Data platform: live data, cleaned once",
+      "nodes": [
+        "sources",
+        "cdc",
+        "clean",
+        "dq",
+        "wh",
+        "snap"
+      ],
+      "edges": [
+        "sources-cdc",
+        "cdc-clean",
+        "clean-dq",
+        "dq-wh",
+        "wh-snap"
+      ],
+      "today": "A static SQLite file, loaded into pandas when the app starts.",
+      "summary": "Source systems change all day; changes flow into a governed warehouse, and the cleaning rules we already wrote become tested pipeline steps.",
+      "points": [
+        "Sources: CRM, contracts and billing, support desk, product usage, meeting notes.",
+        "Change data capture (log-based, for example Debezium or a managed connector) streams inserts, updates and deletes into a raw zone, so nothing is reloaded in full.",
+        "Clean & conform: today's db.py rules (blank → unknown, type casts, dedup by primary and business key) move into versioned SQL models (dbt).",
+        "Data-quality gate: uniqueness, nulls, accepted values, contract vs line consistency and freshness per source; failing rows are quarantined and become the same DataIssues the briefing already reports.",
+        "Tools may only read curated tables.",
+        "Every client gets a data version that changes whenever any of its source rows change."
+      ],
+      "choices": [
+        [
+          "quality",
+          "'Missing is not zero' and the dedup rules are tested on every load, not only at start-up."
+        ],
+        [
+          "cost",
+          "Incremental CDC processes only what changed."
+        ],
+        [
+          "reliability",
+          "Freshness targets per source: a stale source shows in the briefing instead of silently old data."
+        ]
+      ]
+    },
+
+    {
+      "id": "warehouse",
+      "kind": "data",
+      "title": "Why pandas goes, and what replaces it",
+      "nodes": [
+        "wh",
+        "snap",
+        "tools",
+        "facts",
+        "fcache",
+        "policy"
+      ],
+      "edges": [
+        "tools-wh",
+        "policy-tools",
+        "tools-facts",
+        "tools-fcache"
+      ],
+      "today": "All 8 tables held in memory by every process; each tool filters DataFrames.",
+      "summary": "Tools push their work down to the database: each query reads one client's rows, with security already applied.",
+      "points": [
+        "A warehouse that grows with the data and is shared with the rest of the company (Postgres, or Snowflake / BigQuery if that is the company standard), with a role dedicated to the assistant.",
+        "Tools become parameterised SQL: same pure functions, same outputs, no string-built queries and no model-written SQL.",
+        "Indexes or clustering on client and month, so a query touches one client, not the whole table.",
+        "Fact snapshots: tool outputs stored per client, analysis and data version, so another trigger on unchanged data reuses them.",
+        "AS_OF becomes the request time but is still passed in, never read inside a tool, so any run can be replayed.",
+        "Every fact keeps its source row IDs, so citations work exactly as today."
+      ],
+      "choices": [
+        [
+          "speed",
+          "Per-client queries instead of loading every table into memory."
+        ],
+        [
+          "cost",
+          "Each tool result is computed once per data version and reused across triggers."
+        ],
+        [
+          "security",
+          "Parameterised, read-only SQL; the model never writes queries."
+        ]
+      ]
+    },
+
+    {
+      "id": "rag",
+      "kind": "llm",
+      "title": "RAG for unstructured text at scale",
+      "nodes": [
+        "tools",
+        "retriever",
+        "vindex",
+        "textpipe",
+        "embed",
+        "policy",
+        "facts"
+      ],
+      "edges": [
+        "tools-retriever",
+        "retriever-vindex",
+        "textpipe-vindex",
+        "textpipe-embed"
+      ],
+      "today": "All of a client's meeting notes are loaded into the notes tool: fine for a handful of notes, not for years of notes, tickets, emails and call transcripts.",
+      "summary": "Use retrieval for unstructured text only; every number still comes from SQL and code.",
+      "points": [
+        "Scope: meeting notes, ticket text, emails, call transcripts, contract PDFs, product docs and playbooks. Usage, ARR, dates and other structured facts never come from retrieval.",
+        "Indexing pipeline: split by meaning (one note, one ticket, one contract clause), attach metadata (client, date, author, source row ID, access tags), embed and write to the vector index. Incremental, driven by CDC events; a deletion removes its chunks, so erasure reaches the index too.",
+        "Retrieval: hybrid keyword + vector search, filtered by client and by the user's permissions inside the query (not after it), weighted towards recent items, then reranked; only the top passages are used.",
+        "Retrieved passages enter the fact store as claims with their source IDs, so the writer cites them as today ([note:N-003]) and the L2 check verifies them. Notes stay claims, not facts.",
+        "As data grows the prompt does not: the model reads the few relevant passages instead of everything, so cost and response time stay flat and the context window is never the limit.",
+        "Retrieval quality is evaluated on its own (did the right passages come back?) in the eval set; old notes are still flagged by age."
+      ],
+      "choices": [
+        [
+          "cost",
+          "Smaller prompts: only relevant passages are sent to the model."
+        ],
+        [
+          "privacy",
+          "Permission filters run inside the search, so a rep cannot retrieve another team's notes."
+        ],
+        [
+          "quality",
+          "Numbers never come from retrieved text; passages are cited and checked like any claim."
+        ],
+        [
+          "scale",
+          "Index updates are incremental; no full re-embedding when data changes."
+        ]
+      ]
+    },
+
+    {
+      "id": "cache",
+      "kind": "store",
+      "title": "Cache first: the cheapest model call is the one not made",
+      "nodes": [
+        "orch",
+        "bcache",
+        "redis",
+        "snap",
+        "render",
+        "objstore"
+      ],
+      "edges": [
+        "orch-bcache",
+        "bcache-redis",
+        "snap-bcache",
+        "render-redis",
+        "render-objstore"
+      ],
+      "today": "Every Generate click is a full paid run; saved runs are reused only by exact client and trigger.",
+      "summary": "Before any model call, check whether anything this briefing depends on has changed.",
+      "points": [
+        "Cache key: client · trigger · data version · prompt and model version · hash of the rep's context (if any).",
+        "Hit: served straight away, with no model cost, after the access check.",
+        "Miss: the full pipeline runs, and the result is written to the cache and to object storage.",
+        "Invalidation is driven by events: a CDC change bumps the data version, and a prompt or model release changes the key, so stale briefings are never served.",
+        "A time-to-live per trigger is the backstop, because some facts move with the calendar (days to the notice deadline).",
+        "Scheduled briefings use stale-while-revalidate: show the last version with its date while the new one runs.",
+        "Exact keys, not semantic similarity: a briefing for a similar client is never an acceptable answer."
+      ],
+      "choices": [
+        [
+          "cost",
+          "Unchanged data means no new model spend, however many reps open the briefing."
+        ],
+        [
+          "speed",
+          "Cache hits open instantly."
+        ],
+        [
+          "quality",
+          "Exact keys rule out serving another client's facts."
+        ]
+      ]
+    },
+
+    {
+      "id": "service",
+      "kind": "core",
+      "title": "The briefing service",
+      "nodes": [
+        "queue",
+        "orch",
+        "tools",
+        "facts",
+        "verify",
+        "render"
+      ],
+      "edges": [
+        "queue-orch",
+        "orch-tools",
+        "tools-facts",
+        "facts-verify",
+        "verify-render"
+      ],
+      "today": "One Python process runs the pipeline from start to finish.",
+      "summary": "The same pipeline, packaged as a stateless service that scales out with demand.",
+      "points": [
+        "Stateless workers (containers) take jobs from the queue and scale on queue depth.",
+        "Tools run in parallel, as today, each with a timeout; a failing tool gives a 'not available' section instead of failing the briefing.",
+        "The planner, writer and verifier keep their contracts: fact IDs in, placeholders out, code checks after.",
+        "Pipeline code, prompts and trigger config are versioned together and released through CI behind the eval gate.",
+        "Deterministic steps stay pure functions, so they remain easy to unit-test, metamorphic-test and replay."
+      ],
+      "choices": [
+        [
+          "scale",
+          "More workers when the queue grows; none when it is empty."
+        ],
+        [
+          "reliability",
+          "A partial briefing with labelled gaps beats no briefing."
+        ],
+        [
+          "speed",
+          "Parallel tools, and model calls only where judgement is needed."
+        ]
+      ]
+    },
+
+    {
+      "id": "resume",
+      "kind": "core",
+      "title": "Resume where it stopped",
+      "nodes": [
+        "queue",
+        "orch",
+        "ckpt",
+        "session",
+        "fcache",
+        "objstore",
+        "rep"
+      ],
+      "edges": [
+        "queue-orch",
+        "orch-ckpt",
+        "tools-fcache"
+      ],
+      "today": "If the app, the server or the rep's computer dies mid-run, the run is lost and starts again from the beginning; nothing is saved until the end.",
+      "summary": "Every finished step is saved, so a crash on either side resumes from the last completed step, not from the start.",
+      "points": [
+        "Durable workflow: each step (resolve, data quality, plan, each tool, write, verify, render) saves its output to the workflow state store under the job ID before the next step starts. A durable-execution engine such as Temporal, or a state table plus the queue, provides this.",
+        "Server or worker dies → the job's lease expires, another worker picks it up, reads the checkpoint and continues with the next step. Tool results and a finished writer draft are reused, so no model call is paid twice.",
+        "Steps are idempotent: re-running a step with the same inputs gives the same output; model calls carry an idempotency key, so a retry after a timeout is not billed twice.",
+        "Rep's laptop dies or the browser closes → the job keeps running on the server. On reload the session store returns the open job; the UI reattaches to its progress or shows the finished briefing.",
+        "The rep's own work is autosaved: typed context, the briefing that was open, review notes and draft edits.",
+        "An interrupted run is never shown as finished: the UI says 'resuming from step N'.",
+        "Checkpoints record the data version: if the data changed in the meantime, the steps that depend on it run again. Checkpoints expire with the job."
+      ],
+      "choices": [
+        [
+          "cost",
+          "Finished steps, especially model calls, are never repeated."
+        ],
+        [
+          "speed",
+          "Recovery starts at the failed step, not at the beginning."
+        ],
+        [
+          "reliability",
+          "A crash on the rep's side or the server's side loses no work."
+        ]
+      ]
+    },
+
+    {
+      "id": "gateway",
+      "kind": "llm",
+      "title": "LLM gateway: model efficiency",
+      "nodes": [
+        "orch",
+        "llmgw",
+        "router",
+        "pcache",
+        "budget",
+        "claude",
+        "batchapi",
+        "fallbackm",
+        "secrets"
+      ],
+      "edges": [
+        "orch-llmgw",
+        "llmgw-claude",
+        "llmgw-batchapi",
+        "llmgw-fallbackm",
+        "secrets-llmgw"
+      ],
+      "today": "llm.py calls one Claude model directly, with a local Ollama model as fallback.",
+      "summary": "Every model call goes through one gateway that picks the model, reuses cached prompt prefixes, enforces budgets and fails over.",
+      "points": [
+        "Model routing per step: the writer keeps the strongest model; structured work (planner, L2 claim check) can move to a smaller model, decided by eval results rather than guesswork.",
+        "Prompt caching: system prompts, output schemas and the fact table form a stable prefix, so the repair call and the claim check read it from cache at a fraction of the input price.",
+        "Batch API for scheduled overnight briefings (discounted, asynchronous); on-demand requests stay real-time.",
+        "Effort and max_tokens set per step, and the planner call skipped when a trigger has nothing optional (both already in place).",
+        "Budgets per team and per day, alerts near the limit, then downgrade to a cheaper model or the cached briefing; a global kill switch.",
+        "Retries with backoff and jitter on rate limits, failover to a second region or provider, and the code-only briefing as a last resort (exists today).",
+        "API keys live in a secrets manager and are rotated; never in code or config files."
+      ],
+      "choices": [
+        [
+          "cost",
+          "Right-sized models, cached prefixes and batch pricing all reduce spend without touching quality checks."
+        ],
+        [
+          "speed",
+          "Prompt caching also shortens response time on long prompts."
+        ],
+        [
+          "reliability",
+          "Provider outage → failover → code-only briefing, each step labelled."
+        ]
+      ]
+    },
+
+    {
+      "id": "guardrails",
+      "kind": "llm",
+      "title": "Guardrails and AI security",
+      "nodes": [
+        "guard",
+        "llmgw",
+        "verify",
+        "pii",
+        "facts"
+      ],
+      "edges": [
+        "llmgw-guard",
+        "facts-llmgw",
+        "facts-verify"
+      ],
+      "today": "Notes are treated as claims, numbers are placeholders, and L1/L3/L2 check the draft.",
+      "summary": "Protect the model's inputs and outputs against the OWASP LLM risks that matter for this product.",
+      "points": [
+        "Prompt injection (OWASP LLM01): meeting notes and ticket text are untrusted; they are passed as clearly delimited data, never as instructions, and no tool takes model-written arguments.",
+        "Sensitive information disclosure (LLM02): only the fields a section needs are sent; personal data such as emails and phone numbers is redacted or replaced with tokens before the model sees it.",
+        "Output checks: the existing L1/L3 rules and the L2 claim check; numbers only through placeholders, so the model cannot invent or leak figures.",
+        "Excessive agency: the model has no tools that write; CRM write-back needs a person to approve it.",
+        "System prompt leakage: prompts hold no secrets and no access rules.",
+        "A red-team set of injection attempts is part of the eval suite."
+      ],
+      "choices": [
+        [
+          "security",
+          "Untrusted text never becomes an instruction."
+        ],
+        [
+          "privacy",
+          "Data minimisation before the model, not after."
+        ],
+        [
+          "quality",
+          "The trust checks we have today stay the last gate before publishing."
+        ]
+      ]
+    },
+
+    {
+      "id": "review",
+      "kind": "core",
+      "title": "Verification and human review",
+      "nodes": [
+        "verify",
+        "review",
+        "feedback",
+        "facts",
+        "render",
+        "evals"
+      ],
+      "edges": [
+        "facts-verify",
+        "verify-review",
+        "verify-render",
+        "review-feedback",
+        "feedback-evals"
+      ],
+      "today": "Failing sentences are removed and listed; there is no person in the loop.",
+      "summary": "Automatic checks decide what can publish; uncertain briefings go to a person first.",
+      "points": [
+        "L1/L3 rule checks with one repair, then the L2 claim check, exactly as today.",
+        "Hold rules: L2 did not run, many claims removed, contradictions found, or low data confidence → 'needs review' instead of auto-publish. High-stakes triggers can always require review.",
+        "Reviewers see each claim with its evidence and verdict side by side, as the 'How it was checked' tab does today.",
+        "Corrections and rep ratings flow back into the eval set."
+      ],
+      "choices": [
+        [
+          "quality",
+          "No briefing with known problems reaches a rep unreviewed."
+        ],
+        [
+          "cost",
+          "Only uncertain briefings use human time."
+        ],
+        [
+          "reliability",
+          "Review is a defined state, not a manual workaround."
+        ]
+      ]
+    },
+
+    {
+      "id": "delivery",
+      "kind": "store",
+      "title": "Storage, history and delivery",
+      "nodes": [
+        "render",
+        "objstore",
+        "history",
+        "redis",
+        "chat",
+        "crm",
+        "rep"
+      ],
+      "edges": [
+        "render-objstore",
+        "render-redis",
+        "objstore-history"
+      ],
+      "today": "Files written to outputs/ on the local disk.",
+      "summary": "Every briefing is an immutable, versioned record with its evidence attached.",
+      "points": [
+        "Object storage keeps the markdown, PDF and evidence for every version, encrypted at rest, with retention rules.",
+        "Briefing history: compare with the previous version, so 'what changed since last time' becomes a section of the briefing.",
+        "Delivery: in the app, in the CRM side panel, and as Slack / Teams / email notifications with a link; PDF generated on demand, as today.",
+        "CRM write-back (summary, follow-up tasks) only after the rep approves it."
+      ],
+      "choices": [
+        [
+          "speed",
+          "Reps read what changed instead of the whole briefing again."
+        ],
+        [
+          "privacy",
+          "Notifications carry links, not content."
+        ],
+        [
+          "quality",
+          "Evidence is stored with each version, so any claim can be checked later."
+        ]
+      ]
+    },
+
+    {
+      "id": "observability",
+      "kind": "obs",
+      "title": "Observability: cost, speed and quality in one view",
+      "nodes": [
+        "otel",
+        "dash",
+        "llmgw",
+        "orch",
+        "budget"
+      ],
+      "edges": [],
+      "today": "One trace.jsonl per run, readable in the UI.",
+      "summary": "One trace per briefing across every service, plus the cost and quality signals the team steers by.",
+      "points": [
+        "OpenTelemetry with the GenAI semantic conventions: model, tokens, latency and cost on every span. Prompt content capture is off by default, or redacted.",
+        "Dashboards: cost per briefing, team and trigger; cache hit rate; response-time percentiles; queue depth; failure and fallback rate; claims removed by L2; ungrounded numbers (must stay at zero).",
+        "Alerts on budget thresholds, error spikes, fallback surges and stale data sources.",
+        "Service-level objectives for availability and time-to-briefing, agreed with sales operations."
+      ],
+      "choices": [
+        [
+          "cost",
+          "Spend is visible per team and trigger, so savings can be targeted."
+        ],
+        [
+          "reliability",
+          "Problems are seen on a dashboard before a rep reports them."
+        ],
+        [
+          "privacy",
+          "Traces record metadata by default, not customer content."
+        ]
+      ]
+    },
+
+    {
+      "id": "logs",
+      "kind": "obs",
+      "title": "Logs, incidents and debugging",
+      "nodes": [
+        "logs",
+        "otel",
+        "dash",
+        "oncall",
+        "audit",
+        "orch",
+        "llmgw"
+      ],
+      "edges": [],
+      "today": "One trace.jsonl per run; errors go to the console of whoever runs the app.",
+      "summary": "Any problem can be followed from a rep's report to the exact step, data version and model call.",
+      "points": [
+        "Structured logs from every service go to one central store. Every line carries the job ID and trace ID, so logs, traces and the briefing's evidence link up.",
+        "Full detail for errors, sampling for successful requests, which keeps log cost in check.",
+        "No customer content or personal data in operational logs; prompts and responses live only in the access-controlled evidence store.",
+        "Operational logs are not the audit log: they are for engineers and expire quickly, while the audit log is append-only and kept for compliance.",
+        "Alerts go to the on-call engineer with a runbook per failure type; every incident ends with a postmortem and a new test or eval case.",
+        "'Report a problem' on a briefing attaches its job ID automatically."
+      ],
+      "choices": [
+        [
+          "reliability",
+          "Problems are found from a job ID in minutes, not reconstructed by hand."
+        ],
+        [
+          "privacy",
+          "Operational logs carry IDs, not customer content."
+        ],
+        [
+          "cost",
+          "Sampling and short retention keep log storage cheap."
+        ]
+      ]
+    },
+
+    {
+      "id": "quality",
+      "kind": "obs",
+      "title": "Quality loop: nothing ships worse than today",
+      "nodes": [
+        "feedback",
+        "evals",
+        "prompts",
+        "review",
+        "llmgw",
+        "router"
+      ],
+      "edges": [
+        "review-feedback",
+        "feedback-evals",
+        "evals-prompts",
+        "prompts-llmgw"
+      ],
+      "today": "The eval matrix and judge are run by hand; results are kept in evals/.",
+      "summary": "A prompt or model change ships only if it is at least as good as the current version on the eval set.",
+      "points": [
+        "The golden set and held-out clients (both exist today) grow with reviewed real cases and red-team cases.",
+        "CI gate: numbers 100% grounded, zero rule violations, judge scores not below the current version, cost and latency within budget.",
+        "Canary release: a new prompt or model version serves a small share of traffic first and is compared on live metrics; rollback is one switch in the prompt registry.",
+        "Online sampling: the judge scores a sample of real briefings; alerts fire when scores or removal rates drift.",
+        "Input drift checks: new products, segments or note formats are flagged before they degrade output."
+      ],
+      "choices": [
+        [
+          "quality",
+          "Every change is measured before it reaches reps."
+        ],
+        [
+          "cost",
+          "A cheaper model is adopted only when the evals prove it is good enough."
+        ],
+        [
+          "reliability",
+          "Rollback is instant and versioned."
+        ]
+      ]
+    },
+
+    {
+      "id": "errors",
+      "kind": "core",
+      "title": "Error handling and resilience",
+      "nodes": [
+        "apigw",
+        "queue",
+        "orch",
+        "llmgw",
+        "fallbackm",
+        "redis",
+        "dq",
+        "wh",
+        "tools",
+        "ckpt"
+      ],
+      "edges": [
+        "queue-orch",
+        "llmgw-fallbackm",
+        "dq-wh",
+        "bcache-redis"
+      ],
+      "today": "Model failure → local model → code-only briefing, each labelled.",
+      "summary": "Every failure has a defined, visible outcome: degrade, never guess silently.",
+      "points": [
+        "Source stale or data-quality gate failing → briefing still built; affected sections show 'data as of <date>' and lower confidence.",
+        "Warehouse unavailable → serve the last cached briefing, labelled with its date; new requests wait in the queue.",
+        "Model rate limit or server error → retry with backoff → failover route → code-only briefing (labelled).",
+        "Tool timeout or error → that section says 'not available'; the rest publishes.",
+        "Claim check cannot run → hold for review, or publish with 'L2 did not run' as today.",
+        "Cache unavailable → bypass it: costs more but stays correct.",
+        "Worker or server crash → the job is redelivered and resumes from its last checkpoint; the idempotency key prevents paying twice. Jobs that keep failing → dead-letter queue and an alert.",
+        "Circuit breakers stop hammering a failing dependency; separate worker pools keep scheduled batch work from starving on-demand requests."
+      ],
+      "choices": [
+        [
+          "reliability",
+          "Graceful degradation, always labelled for the rep."
+        ],
+        [
+          "cost",
+          "No retry storms: backoff, circuit breakers and idempotency."
+        ],
+        [
+          "quality",
+          "A degraded briefing says what it is missing."
+        ]
+      ]
+    },
+
+    {
+      "id": "dr",
+      "kind": "gov",
+      "title": "System down: availability and disaster recovery",
+      "nodes": [
+        "dr",
+        "apigw",
+        "queue",
+        "orch",
+        "ckpt",
+        "wh",
+        "redis",
+        "objstore",
+        "fallbackm",
+        "oncall"
+      ],
+      "edges": [
+        "llmgw-fallbackm"
+      ],
+      "today": "One process on one machine: if it stops, everything stops.",
+      "summary": "No single machine or zone failure takes the service down, and every store can be restored to a known point.",
+      "points": [
+        "Every tier runs in at least two availability zones behind health checks; failed stateless workers are replaced automatically.",
+        "Managed databases with replicas and point-in-time recovery; versioned, replicated object storage; a durable queue and workflow store, which are what make resume possible.",
+        "Recovery objectives (how much data may be lost, how long recovery may take) are agreed with the business per component, and restores are rehearsed: an untested backup is not a backup.",
+        "Region outage: warm standby in a second region; model calls fail over to a second region or provider.",
+        "Read-only mode: if generation is down, reps can still open stored and cached briefings, labelled with their date.",
+        "Releases: infrastructure as code, canary or blue/green deployments, automatic rollback when error rates rise, backward-compatible schema changes.",
+        "A status page and an on-call rotation with runbooks."
+      ],
+      "choices": [
+        [
+          "reliability",
+          "No single point of failure, and recovery is rehearsed."
+        ],
+        [
+          "cost",
+          "Warm standby sized to need, not a full duplicate."
+        ],
+        [
+          "speed",
+          "Read-only mode keeps briefings available during an outage."
+        ]
+      ]
+    },
+
+    {
+      "id": "risks",
+      "kind": "core",
+      "title": "Other risks we plan for",
+      "nodes": [
+        "contracts",
+        "queue",
+        "bcache",
+        "prompts",
+        "router",
+        "apigw",
+        "budget",
+        "retriever"
+      ],
+      "edges": [
+        "orch-bcache",
+        "prompts-llmgw"
+      ],
+      "today": "A single user and a fixed dataset hide most of these.",
+      "summary": "Problems that only appear with many users, changing sources and changing models.",
+      "points": [
+        "Concurrency: two reps request the same briefing at the same moment → a lock on the cache key; one run, both get the result.",
+        "Source schema changes: data contracts with the source teams; breaking changes are caught at ingest, not in a briefing.",
+        "Model changes: model versions are pinned, provider deprecations tracked, and a new model passes the same eval gate as a prompt change.",
+        "Context limits: each section's input is bounded (retrieval, summaries of long histories), so data growth never breaks a call.",
+        "Abuse and data exfiltration: rate limits, alerts on bulk exports or unusual access patterns, watermarked PDF downloads.",
+        "Load peaks (for example quarter-end renewals): load tests beforehand; the queue applies back-pressure instead of timing out.",
+        "Time and money: dates stored in UTC and shown in the user's time zone; currency always labelled.",
+        "Test environments use synthetic or masked data, never production personal data."
+      ],
+      "choices": [
+        [
+          "cost",
+          "One run per cache key, even under concurrent requests."
+        ],
+        [
+          "reliability",
+          "Upstream and model changes are caught before reps see them."
+        ],
+        [
+          "security",
+          "Unusual access and bulk exports raise alerts."
+        ],
+        [
+          "privacy",
+          "No production personal data in test environments."
+        ]
+      ]
+    },
+
+    {
+      "id": "privacy",
+      "kind": "gov",
+      "title": "Privacy, GDPR and governance",
+      "nodes": [
+        "pii",
+        "audit",
+        "retention",
+        "aigov",
+        "claude",
+        "policy",
+        "redis",
+        "objstore",
+        "wh"
+      ],
+      "edges": [],
+      "today": "Local files; no retention rules and no access logging.",
+      "summary": "Privacy by design: minimise what reaches the model, prove who saw what, delete on time.",
+      "points": [
+        "Lawful basis and purpose recorded in a data protection impact assessment (DPIA): business contact data processed for account management only.",
+        "Data minimisation: the model receives computed facts and only the notes a section needs, never whole tables; personal data is tagged in the catalogue and masked by default.",
+        "Data residency: EU processing region for the model and storage where required; data processing agreement with the provider, limited or zero retention, no training on our data.",
+        "Retention: briefings, evidence, caches, traces and audit logs each have a defined retention period; caches also expire by time-to-live.",
+        "Right to erasure: deleting a person reaches the warehouse, fact snapshots, cached briefings, object storage and eval sets. Lineage comes from the source row IDs every fact already carries.",
+        "Audit log: who generated, viewed, exported or shared which briefing; append-only; access reviews.",
+        "Transparency: briefings are labelled as AI-generated, with the checks they passed; EU AI Act obligations reviewed with legal."
+      ],
+      "choices": [
+        [
+          "privacy",
+          "Personal data is minimised, masked, located and deletable end to end."
+        ],
+        [
+          "security",
+          "Encryption in transit and at rest; keys managed centrally."
+        ],
+        [
+          "quality",
+          "Every briefing can be traced back to the rows and checks behind it."
+        ]
+      ]
+    },
+
+    {
+      "id": "levers",
+      "kind": "store",
+      "title": "Saving cost and time: all levers in one place",
+      "nodes": [
+        "bcache",
+        "redis",
+        "fcache",
+        "router",
+        "pcache",
+        "batchapi",
+        "budget",
+        "queue",
+        "sched",
+        "ckpt",
+        "retriever"
+      ],
+      "edges": [],
+      "today": "Every run calls the model several times, even when nothing changed.",
+      "summary": "Where money and waiting go, and what removes them.",
+      "points": [
+        "Don't call at all: briefing cache keyed on the data version; fact snapshots reused across triggers; planner skipped when nothing is optional.",
+        "Call a cheaper model: smaller model for the planner and claim check where evals allow; effort and max_tokens set per step.",
+        "Pay less per token: prompt caching of the stable prefix; Batch API for scheduled runs.",
+        "Send less: computed facts instead of raw tables; notes trimmed to the window the section needs.",
+        "Never redo finished work: checkpoints mean a crash resumes at the failed step; completed model calls are reused.",
+        "Retrieve, don't stuff: RAG sends the few relevant passages instead of every note.",
+        "Never pay twice: idempotency keys, and at most one repair call (as today).",
+        "Don't make people wait: pre-generation from events, parallel tools, streamed progress, instant cache hits.",
+        "Stay within budget: per-team budgets, alerts, graceful downgrade and a kill switch."
+      ],
+      "choices": [
+        [
+          "cost",
+          "Savings come from design, not from lowering quality checks."
+        ],
+        [
+          "speed",
+          "The fastest briefing is one already prepared."
+        ]
+      ]
+    },
+
+    {
+      "id": "beyond",
+      "kind": "ui",
+      "title": "Further ideas for a company-wide rollout",
+      "nodes": [
+        "mgr",
+        "chat",
+        "crm",
+        "history",
+        "feedback",
+        "dash"
+      ],
+      "edges": [],
+      "today": "One briefing per client and trigger, on request.",
+      "summary": "What a company-wide rollout would also need or enable.",
+      "points": [
+        "Manager digest: a weekly summary of at-risk and renewing accounts per team (portfolio radar, scheduled).",
+        "Outcome tracking: link briefings to renewals won, churn and upsell closed, to measure business value and tune triggers.",
+        "Change alerts: notify the account owner when an account's risk posture changes.",
+        "Multi-language briefings for regional teams: facts stay rendered by code, only the prose is translated.",
+        "Next best actions, approved by the rep, written back to the CRM as tasks.",
+        "Self-service triggers: sales operations add a trigger in the admin console (triggers are already config-driven).",
+        "Follow-up questions in chat, answered from the same fact store under the same rule: the model never produces a number."
+      ],
+      "choices": [
+        [
+          "quality",
+          "Measured business outcomes, not just briefing scores."
+        ],
+        [
+          "scale",
+          "New triggers and channels without code changes."
+        ]
+      ]
+    }
+  ]
+}
+</script>
+<script>
+const SPEC = JSON.parse(document.getElementById("arch").textContent);
+const {W, H, kinds: KINDS, zones: ZONES, nodes: NODES, edges: EDGES, steps: STEPS} = SPEC;
+const C = Object.fromEntries(Object.keys(KINDS).map(k => [k, `var(--${k})`]));
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+// ---- diagram (same drawing rules as the developer portal) ----
+function anchor(n, toward, side) {
+  const [x, y, w, h] = n, cx = x + w / 2, cy = y + h / 2, [tx, ty] = toward;
+  const dx = tx - cx, dy = ty - cy;
+  const s = side || (Math.abs(dx) * h > Math.abs(dy) * w ? (dx > 0 ? "r" : "l") : (dy > 0 ? "b" : "t"));
+  return {r:[x + w, cy, "r"], l:[x, cy, "l"], b:[cx, y + h, "b"], t:[cx, y, "t"]}[s];
+}
+function edgePath(a, b, sides) {
+  const na = NODES[a], nb = NODES[b], [sa, sb] = sides || [];
+  const ca = [na[0] + na[2] / 2, na[1] + na[3] / 2], cb = [nb[0] + nb[2] / 2, nb[1] + nb[3] / 2];
+  const [x1, y1, s1] = anchor(na, cb, sa), [x2, y2, s2] = anchor(nb, ca, sb);
+  const k = 0.45, bend = (s, x, y, ox, oy) => s === "r" || s === "l"
+    ? [x + (s === "r" ? 1 : -1) * Math.max(30, Math.abs(ox - x) * k), y]
+    : [x, y + (s === "b" ? 1 : -1) * Math.max(24, Math.abs(oy - y) * k)];
+  const [c1x, c1y] = bend(s1, x1, y1, x2, y2), [c2x, c2y] = bend(s2, x2, y2, x1, y1);
+  return `M${x1},${y1} C${c1x},${c1y} ${c2x},${c2y} ${x2},${y2}`;
+}
+function buildArch() {
+  const svg = $("svg");
+  const zones = el("g", {class:"zone"}, svg), edges = el("g", {}, svg);
+  const zoneNames = el("g", {class:"zone"}, svg), labels = el("g", {}, svg);
+  ZONES.forEach(([label, x, y, w, h]) => {
+    el("rect", {x, y, width:w, height:h}, zones);
+    el("text", {x:x + 12, y:y + 18}, zoneNames).textContent = label;
+  });
+  EDGES.forEach(([a, b, label, sides, at]) => {
+    const id = `${a}-${b}`, g = el("g", {class:"edge", id:`e-${id}`}, edges);
+    g.style.setProperty("--c", C[NODES[b][4]]);
+    const path = el("path", {d:edgePath(a, b, sides)}, g);
+    if (!label) return;
+    const len = path.getTotalLength(), t = len * (at || 0.5);
+    const pt = path.getPointAtLength(t), ahead = path.getPointAtLength(Math.min(len, t + 2));
+    const upright = Math.abs(ahead.y - pt.y) > Math.abs(ahead.x - pt.x);
+    const lg = el("g", {class:"edge", "data-for":id}, labels);
+    lg.style.setProperty("--c", C[NODES[b][4]]);
+    el("text", upright ? {x:pt.x + 7, y:pt.y + 4, "text-anchor":"start"} : {x:pt.x, y:pt.y - 5, "text-anchor":"middle"},
+       lg).textContent = label;
+  });
+  Object.entries(NODES).forEach(([id, [x, y, w, h, kind, t1, t2]]) => {
+    const g = el("g", {class:`node${kind === "ext" ? " ext" : ""}`, id:`n-${id}`}, svg);
+    g.style.setProperty("--c", C[kind]);
+    el("rect", {class:"box", x, y, width:w, height:h}, g);
+    el("rect", {class:"accent", x:x + 8, y:y + 9, width:3, height:h - 18, fill:C[kind]}, g);
+    el("text", {class:"t1", x:x + 18, y:y + h / 2 - 2}, g).textContent = t1;
+    el("text", {class:"t2", x:x + 18, y:y + h / 2 + 15}, g).textContent = t2;
+  });
+  svg.appendChild(labels);
+}
+
+// ---- layout: stretch sideways to the space available; zoom to the step's components ----
+const NODES0 = JSON.parse(JSON.stringify(NODES)), ZONES0 = JSON.parse(JSON.stringify(ZONES));
+let stretch = 0, view = null, zoomOn = true, anim = null;
+function layout() {
+  const r = $("svg").getBoundingClientRect();
+  const sx = r.height ? Math.min(1.6, Math.max(1, (r.width / r.height) / (W / H))) : 1;
+  if (Math.abs(sx - stretch) < 0.02) { setView(targetView(), false); return; }
+  stretch = sx;
+  for (const id in NODES) { NODES[id][0] = NODES0[id][0] * sx; NODES[id][2] = NODES0[id][2] * sx; }
+  ZONES.forEach((z, i) => { z[1] = ZONES0[i][1] * sx; z[3] = ZONES0[i][3] * sx; });
+  $("svg").replaceChildren();
+  buildArch();
+  highlight();
+  setView(targetView(), false);
+}
+function targetView() {
+  const full = [0, 0, W * stretch, H], s = STEPS[cur];
+  if (!zoomOn || !s || !s.nodes.length) return full;
+  const r = $("svg").getBoundingClientRect(), aspect = r.width / Math.max(1, r.height);
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  s.nodes.forEach(id => { const [x, y, w, h] = NODES[id];
+    x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + w); y1 = Math.max(y1, y + h); });
+  const pad = 46;
+  let w = Math.max(x1 - x0 + 2 * pad, full[2] * 0.5), h = Math.max(y1 - y0 + 2 * pad, H * 0.5);
+  if (w / h < aspect) w = h * aspect; else h = w / aspect;
+  if (w >= full[2] || h >= H) return full;
+  const x = Math.min(Math.max(0, (x0 + x1) / 2 - w / 2), full[2] - w);
+  const y = Math.min(Math.max(0, (y0 + y1) / 2 - h / 2), H - h);
+  return [x, y, w, h];
+}
+function setView(to, animate = true) {
+  cancelAnimationFrame(anim);
+  const from = view || to, t0 = performance.now(), dur = animate ? 800 : 0;
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const step = now => {
+    const t = dur ? Math.min(1, (now - t0) / dur) : 1, e = ease(t);
+    view = from.map((v, i) => v + (to[i] - v) * e);
+    $("svg").setAttribute("viewBox", view.join(" "));
+    if (t < 1) anim = requestAnimationFrame(step);
+  };
+  step(t0);
+}
+
+// ---- walkthrough ----
+let cur = 0, playing = false, timer = null;
+function highlight() {
+  const s = STEPS[cur];
+  document.querySelectorAll(".node").forEach(n => n.classList.toggle("on", s.nodes.includes(n.id.slice(2))));
+  document.querySelectorAll(".edge").forEach(e =>
+    e.classList.toggle("on", s.edges.includes(e.id ? e.id.slice(2) : e.dataset.for)));
+}
+function panelHtml(s) {
+  const items = (list, f) => list.map((x, i) => f(x, `animation-delay:${250 + i * 90}ms`)).join("");
+  return `<div class="card"><div class="head"><span class="stepno">Step ${cur + 1} / ${STEPS.length}</span>
+      <span class="badge">${esc(KINDS[s.kind])}</span></div><h2>${esc(s.title)}</h2>
+      <div class="today"><b>Today</b>${esc(s.today)}</div><div class="summary">${esc(s.summary)}</div>
+      <ul>${items(s.points, (p, d) => `<li class="fade" style="${d}">${esc(p)}</li>`)}</ul></div>
+    <div class="card"><h3>Design choices</h3>${items(s.choices, ([tag, text], d) =>
+      `<div class="choice fade" style="${d}"><span class="tag ${tag}">${esc(tag)}</span><span>${esc(text)}</span></div>`)}</div>`;
+}
+function showPanel(s) {
+  const stage = $("stage"), old = stage.querySelector(".panel");
+  if (old) { old.classList.add("leave"); setTimeout(() => old.remove(), 560); }
+  const p = document.createElement("div");
+  p.className = "panel enter"; p.style.setProperty("--c", C[s.kind]); p.innerHTML = panelHtml(s);
+  stage.appendChild(p);
+  requestAnimationFrame(() => requestAnimationFrame(() => p.classList.remove("enter")));
+}
+function render() {
+  const s = STEPS[cur];
+  highlight();
+  setView(targetView());
+  document.querySelectorAll("#dots span").forEach((d, i) => d.classList.toggle("on", i === cur));
+  $("now").innerHTML = `<b>${esc(s.title)}</b> · ${esc(KINDS[s.kind])}`;
+  showPanel(s);
+  if (playing) schedule();
+}
+function schedule() {
+  clearTimeout(timer);
+  timer = setTimeout(() => { if (cur < STEPS.length - 1) go(cur + 1); else setPlaying(false); }, +$("speed").value);
+}
+function go(i, manual) {
+  cur = Math.max(0, Math.min(STEPS.length - 1, i));
+  if (manual) setPlaying(false);
+  render();
+}
+function setPlaying(p) {
+  playing = p; clearTimeout(timer);
+  $("play").textContent = p ? "❚❚ Pause" : "▶ Play";
+  if (p) schedule();
+}
+function toggleZoom() {
+  zoomOn = !zoomOn; $("zoom").classList.toggle("on", zoomOn); setView(targetView());
+}
+
+// ---- frame: fit the window; full screen ----
+function fitFrame() {
+  const f = window.frameElement;
+  if (!f || document.fullscreenElement) return;
+  try {
+    const h = Math.max(600, Math.round(parent.innerHeight - f.getBoundingClientRect().top - 12));
+    if (Math.abs(f.offsetHeight - h) > 4) f.style.height = h + "px";
+  } catch (err) { /* cross-origin host: keep the height Streamlit gave */ }
+}
+function toggleFull() {
+  let doc = document, target = document.documentElement;
+  try { if (window.frameElement) { doc = parent.document; target = window.frameElement; } } catch (err) { /* alone */ }
+  if (doc.fullscreenElement) doc.exitFullscreen();
+  else target.requestFullscreen?.();
+}
+
+$("legend").innerHTML = Object.entries(KINDS).map(([k, label]) =>
+  `<span><i style="background:${C[k]}"></i>${esc(label)}</span>`).join("");
+STEPS.forEach((s, i) => {
+  const d = document.createElement("span"); d.title = s.title; d.onclick = () => go(i, true); $("dots").appendChild(d);
+});
+$("prev").onclick = () => go(cur - 1, true);
+$("next").onclick = () => go(cur + 1, true);
+$("play").onclick = () => {
+  if (!playing && cur === STEPS.length - 1) { cur = 0; render(); }
+  setPlaying(!playing);
+};
+$("replay").onclick = () => { cur = 0; setPlaying(true); render(); };
+$("speed").onchange = () => { if (playing) schedule(); };
+$("zoom").onclick = toggleZoom;
+$("full").onclick = toggleFull;
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") go(cur + 1, true);
+  else if (e.key === "ArrowLeft") go(cur - 1, true);
+  else if (e.key === " ") { e.preventDefault(); $("play").click(); }
+  else if (e.key === "f") toggleFull();
+  else if (e.key === "z") toggleZoom();
+});
+fitFrame();
+layout();
+render();
+window.addEventListener("resize", layout);
+try { parent.addEventListener("resize", fitFrame); } catch (err) { /* not embedded */ }
+</script></body></html>

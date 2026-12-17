@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "trigger_focus": {
+      "criterion": "trigger_focus",
+      "score": 4,
+      "quote": "This week, take a right-sized in-play offer to the head of trading and procurement, paired with a fix plan for in-play latency",
+      "reason": "The headline directly states the risk, the deadline and what to propose, but the proposal itself is never specified in scope or price."
+    },
+    "actionability": {
+      "criterion": "actionability",
+      "score": 3,
+      "quote": "2. Have the solutions engineer resolve the open tickets and present an in-play latency fix plan before the notice deadline",
+      "reason": "The steps are tied to reasons, but step 1 is missing, which is presumably the core offer, so the rep has no concrete proposal to take in."
+    },
+    "evidence_use": {
+      "criterion": "evidence_use",
+      "score": 3,
+      "quote": "Its +24.2% change vs the previous period is a seasonal swing: the same months last year show little change",
+      "reason": "The key facts are present (gap to ARR, notice date, latency, competitor trial, CSAT), but the usage section is padded with secondary metrics on every product."
+    },
+    "clarity": {
+      "criterion": "clarity",
+      "score": 3,
+      "quote": "Its amount is -€210,500 (-28.0% [contracts:K-0002] [opp:O-0001]) against current ARR.",
+      "reason": "The structure is clear, but dense inline citations, the over-one-page length and the numbering that starts at 2 slow down scanning."
+    },
+    "honesty": {
+      "criterion": "honesty",
+      "score": 4,
+      "quote": "How was the CRM renewal amount set? Is it a modelled reduced in-play scope or a placeholder?",
+      "reason": "It flags the stale note, the conflict between the client's live-data comments and the usage figures, and unknown credits, though causal links like the competitor trial explaining the drop are only lightly hedged."
+    }
+  },
+  "missing": [],
+  "average": 3.4,
+  "strongest_point": "It identifies that the expected close falls after the 2026-12-02 notice deadline and combines this with the competitor trial and latency complaints into a clear risk picture.",
+  "biggest_gap": "The actual recommended proposal (step 1: scope, price, and how it compares to €541,500) is missing, so the rep still doesn't know what to propose.",
+  "prompt_version": "1.0.0",
+  "prompt_sha": "409f57a98b19",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.026028,
+  "validated_against_humans": false
+}

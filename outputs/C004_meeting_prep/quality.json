@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "trigger_focus": {
+      "criterion": "trigger_focus",
+      "score": 4,
+      "quote": "This week, use the meeting to understand their rollout plan and what is holding back fuller use of the feed",
+      "reason": "The headline directly frames the meeting purpose for a new account, though the sections that follow repeat many zero-value facts that dilute the focus."
+    },
+    "actionability": {
+      "criterion": "actionability",
+      "score": 4,
+      "quote": "Explore why usage sits at 33.1% [usage:U-00265] [usage:U-00266] of included volume: is it ramp-up, a limited launch scope, or integration blockers?",
+      "reason": "Talking points are concrete and each has a reason, but they are mostly in-meeting questions rather than prep steps like checking with the deal owner about sales promises."
+    },
+    "evidence_use": {
+      "criterion": "evidence_use",
+      "score": 4,
+      "quote": "There are only 2 months of usage data (latest month Oct 2026 [usage:U-00265] [usage:U-00266]), so no year-on-year comparison",
+      "reason": "It picks the key facts (utilisation, tenure, ARR, no notes), but it pads the brief with repeated zeros and renewal-date detail that is irrelevant 273 days out."
+    },
+    "clarity": {
+      "criterion": "clarity",
+      "score": 3,
+      "quote": "The deal came in through new-business of LIVE_DATA, Closed Won, €48,000, expected close 2026-08-20; next step: Signed [opp:O-0004].",
+      "reason": "It is readable and about a page, but dense citation tags and CRM-field phrasing slow the two-minute scan."
+    },
+    "honesty": {
+      "criterion": "honesty",
+      "score": 4,
+      "quote": "Treat any trend read as low confidence [calc:usage_trend#1].",
+      "reason": "It flags the data gaps well, but the 'Aug–Oct' window is cited against only 2 months of data, and calling 33.1% 'ramping up' is somewhat presumptive."
+    }
+  },
+  "missing": [],
+  "average": 3.8,
+  "strongest_point": "It honestly flags the thin data and avoids overreading a quiet support queue, noting that it 'may reflect low usage rather than a smooth experience.'",
+  "biggest_gap": "It never tells the rep to recover the undocumented sales-stage commitments from the deal team before the meeting, which is the most actionable prep step for a two-month-old account.",
+  "prompt_version": "1.0.0",
+  "prompt_sha": "409f57a98b19",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.025064,
+  "validated_against_humans": false
+}

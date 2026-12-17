@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "trigger_focus": {
+      "criterion": "trigger_focus",
+      "score": 4,
+      "quote": "propose a renewal at or above the current €378,000 [contracts:K-0028] with STREAM bundled in",
+      "reason": "The headline answers both the position and the proposal directly, but 'Low concern' is asserted despite a 4x ticket rise, a P1 outage and no stakeholder notes."
+    },
+    "actionability": {
+      "criterion": "actionability",
+      "score": 4,
+      "quote": "This week, book a renewal meeting with the client's decision-maker, well ahead of the notice deadline",
+      "reason": "The steps are concrete and each has a reason, but 'at or above' leaves the price ask unquantified, and the CRM step is loosely timed as 'before 2026-12-30' rather than this week."
+    },
+    "evidence_use": {
+      "criterion": "evidence_use",
+      "score": 3,
+      "quote": "(0 of the last 12 months, 0 of the last 12 months, 0 of the last 12 months, 0 of the last 12 months)",
+      "reason": "It picks the right facts (notice date, LMD growth, STREAM pricing) but pads with repeated figures and the opportunity text copied in twice."
+    },
+    "clarity": {
+      "criterion": "clarity",
+      "score": 3,
+      "quote": "the open opportunity reads cross-sell of STREAM, Proposal, €70,000, expected close 2026-12-20; next step: Pricing agreed in principle [opp:O-0013]",
+      "reason": "It is readable, but dense citations, duplicated text and a length above one page slow down a two-minute scan."
+    },
+    "honesty": {
+      "criterion": "honesty",
+      "score": 3,
+      "quote": "0 meeting notes are on record, so there is no documented stakeholder view of the renewal",
+      "reason": "It flags the missing notes and the CRM gap, but the 'Low concern' label overstates confidence given those gaps and the support spike."
+    }
+  },
+  "missing": [],
+  "average": 3.4,
+  "strongest_point": "The briefing clearly anchors the renewal on the 2026-12-30 notice deadline and ties a concrete bundle (keep or raise LMD volume, add STREAM, trim Widgets) to usage evidence.",
+  "biggest_gap": "It labels the renewal 'Low concern' and gives no specific price target, despite no stakeholder intel, a 400% ticket rise and a P1 outage that could shape the negotiation.",
+  "prompt_version": "1.0.0",
+  "prompt_sha": "409f57a98b19",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.027036,
+  "validated_against_humans": false
+}

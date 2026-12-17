@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "trigger_focus": {
+      "criterion": "trigger_focus",
+      "score": 4,
+      "quote": "Your main job this week is discovery, since there are 0 [calc:meeting_notes#1] meeting notes on file",
+      "reason": "The headline directly frames the meeting goal and key angle, though some snapshot detail dilutes the rest."
+    },
+    "actionability": {
+      "criterion": "actionability",
+      "score": 4,
+      "quote": "Ask about their seasonal peaks: Live Match Data Feed is near its included volume (90.1%), and a right-sized tier could avoid surprise overage",
+      "reason": "Talking points are concrete and each has a reason, but none is a prep action to complete before the meeting, such as confirming contacts with the owner."
+    },
+    "evidence_use": {
+      "criterion": "evidence_use",
+      "score": 3,
+      "quote": "The secondary comparison against May–Jul 2026 shows changes of +26.4%, +25.2% and +30.9%",
+      "reason": "The right facts are selected, but there is padding such as the seasonal QoQ numbers without interpretation, a trivial €246 overage, and repeated zero counts."
+    },
+    "clarity": {
+      "criterion": "clarity",
+      "score": 3,
+      "quote": "Contract K-0026 is in force (yes [contracts:K-0025])",
+      "reason": "The briefing is readable and well sectioned, but dense citations, awkward phrasing like \"another in 425 days\" and its length slow a two-minute scan."
+    },
+    "honesty": {
+      "criterion": "honesty",
+      "score": 4,
+      "quote": "suggest a volume uplift may be worth exploring, but this has not been qualified",
+      "reason": "It flags the missing notes, the lack of recent CSAT and the unqualified opportunity, but \"healthy and stable\" overstates confidence given there is no relationship record, and it leaves the large QoQ swings unexplained."
+    }
+  },
+  "missing": [],
+  "average": 3.6,
+  "strongest_point": "It clearly states the absence of meeting notes and turns that gap into a concrete discovery agenda with targeted questions.",
+  "biggest_gap": "It reports the +25–31% quarter-on-quarter swings without explaining them as seasonality and pads the briefing with low-value numbers, which weakens the focus on the one uplift opportunity.",
+  "prompt_version": "1.0.0",
+  "prompt_sha": "409f57a98b19",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.024884,
+  "validated_against_humans": false
+}

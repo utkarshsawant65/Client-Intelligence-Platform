@@ -1,0 +1,14 @@
+# Runtime
+pandas>=2.1
+pydantic>=2.5
+pyyaml>=6.0
+rapidfuzz>=3.5
+anthropic>=2.17,<3
+
+# Tests / evals
+pytest>=8.0
+
+# UI
+streamlit>=1.45          # selectbox accept_new_options (one client box)
+fpdf2>=2.8               # briefing PDF download (font bundled in assets/fonts)
+markdown>=3.5
